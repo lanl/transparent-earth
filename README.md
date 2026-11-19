@@ -34,15 +34,15 @@ sbatch configs/bigbase5/v06_2node.slurm
 
 The two-node job uses 16 GPUs with 16 examples per GPU, for a global batch of 256. It shares the training config and output directory `runs/bigbase5/v06_4node/` with the [original four-node launcher](configs/bigbase5/v06_4node.slurm), so either launcher produces the checkpoint where the paper scripts expect it. Choose one launcher per checkout.
 
-All training scripts request one Slurm task per node, 104 CPUs per task, eight `nvidia_h100_80gb_hbm3` GPUs per node, 220 GB of host memory per GPU, and eight hours. The node counts below follow the corresponding HPC launchers.
+All training scripts request one Slurm task per node, 104 CPUs per task, eight `nvidia_h100_80gb_hbm3` GPUs per node, 220 GB of host memory per GPU, and eight hours. Submit each paper training on two nodes. For launchers originally written for one or four nodes, the submission command below sets the allocation to two. Each launcher passes the allocated node count to both `srun` and `torchrun`.
 
-| Training family | Slurm scripts | Nodes per run | Runs |
+| Training family | Slurm scripts | Nodes per run in this workflow | Runs |
 | --- | --- | ---: | ---: |
 | Main v06 and FORCE fold 1 | [v06 two-node launcher](configs/bigbase5/v06_2node.slurm) | 2 | 1 |
 | FORCE folds 2–5 | [One launcher per fold](configs/bigbase5/v06_force_cv) | 2 | 4 |
-| Single-modality models | [One launcher per target](configs/single_modality/v01) | 1 | 4 |
-| All modalities as context, one prediction target | [One launcher per target](configs/multimodal_single_target/bigbase5_v06) | 1 | 4 |
-| Training ablations | [v08](configs/bigbase5/v08_4node_v06_ablation_no_adaptive_query_sampling.slurm), [v09](configs/bigbase5/v09_4node_v06_ablation_uniform_query_sampling.slurm), [v10](configs/bigbase5/v10_4node_v06_ablation_no_modality_text.slurm) | 4 | 3 |
+| Single-modality models | [One launcher per target](configs/single_modality/v01) | 2 | 4 |
+| All modalities as context, one prediction target | [One launcher per target](configs/multimodal_single_target/bigbase5_v06) | 2 | 4 |
+| Training ablations | [v08](configs/bigbase5/v08_4node_v06_ablation_no_adaptive_query_sampling.slurm), [v09](configs/bigbase5/v09_4node_v06_ablation_uniform_query_sampling.slurm), [v10](configs/bigbase5/v10_4node_v06_ablation_no_modality_text.slurm) | 2 | 3 |
 
 To prepare and submit the other 15 runs, use Bash in the same environment. Preparation is sequential because multiple runs share caches.
 
@@ -53,7 +53,7 @@ for config in configs/bigbase5/v06_force_cv/*_materialized.yaml \
               configs/multimodal_single_target/bigbase5_v06/*_materialized.yaml \
               configs/bigbase5/v{08,09,10}*_materialized.yaml; do
   uv run --no-sync python scripts/prepare_training_data.py --config "$config" --device cuda
-  sbatch "${config%_materialized.yaml}.slurm"
+  sbatch --nodes=2 "${config%_materialized.yaml}.slurm"
 done
 ```
 
