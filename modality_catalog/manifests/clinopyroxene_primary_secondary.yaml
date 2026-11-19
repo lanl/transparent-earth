@@ -1,0 +1,39 @@
+schema_version: 1
+id: clinopyroxene_primary_secondary
+display_name: Clinopyroxene primary or secondary origin
+property:
+  name: clinopyroxene primary or secondary classification
+  interpretation: Whether an analyzed clinopyroxene grain is reported as primary or secondary.
+  quantity_kind: categorical
+  unit: categorical paragenetic status
+  value_transform: trimmed source text
+  periodic_period: null
+measurement:
+  method: Mineral-grain description reported in the GEOROC Minerals clinopyroxene compilation.
+  spatial_support: Analyzed mineral grain at the midpoint of reported coordinate bounds and, when available,
+    drilling-depth bounds.
+  uncertainty: Classification conventions and reporting detail vary among contributed studies; no harmonized
+    per-row classification uncertainty is supplied.
+dataset:
+  provenance: GEOROC Minerals clinopyroxene compilation, version 10.0.
+  preprocessing:
+  - Coordinate-bound midpoints are used for latitude and longitude.
+  - Drilling-depth bounds are represented by their midpoint when available; otherwise the specimen is
+    placed at local surface depth zero.
+  - Blank targets and rows with invalid coordinates or depths are removed.
+  documentation:
+  - data/modalities/clinopyroxene_primary_secondary/README.md
+training_mapping:
+  target_col: clinopyroxene_primary_or_secondary
+  target_kind: categorical
+categories:
+  description: Primary denotes a mineral reported as part of the original mineral assemblage; secondary
+    denotes a mineral reported as formed or modified during a later process.
+  definitions:
+    primary: reported as a primary mineral in the source rock assemblage
+    secondary: reported as a secondary mineral formed or modified after the primary assemblage
+audit:
+  status: verified
+  notes:
+  - The target preserves GEOROC's reported primary/secondary classification rather than inferring origin
+    from chemistry.

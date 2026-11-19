@@ -1,0 +1,27 @@
+schema_version: 1
+id: swot_workshop_bathymetry
+display_name: "SWOT workshop ship-sounding bathymetry"
+property:
+  name: "seafloor bathymetry"
+  interpretation: "Observed seafloor elevation from the workshop ship-sounding training release."
+  quantity_kind: continuous
+  unit: "meter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Ship soundings assembled for the SWOT Bathymetry Workshop."
+  spatial_support: "Irregular marine sounding locations at source surface depth zero."
+  uncertainty: "Survey instrumentation, navigation, sound-speed correction, and source harmonization affect values."
+dataset:
+  provenance: "Sandwell et al. SWOT Bathymetry Workshop public Figshare release, topo_ship.xyz."
+  preprocessing:
+    - "Only the published training soundings are retained; GEBCO, summit, and deeps evaluation tables are excluded."
+    - "Longitudes are wrapped to [-180, 180], finite values are cast to float32, and no filtering or subsampling is applied."
+  documentation:
+    - data/modalities/swot_workshop_bathymetry/README.md
+training_mapping:
+  target_col: bathymetry_m
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

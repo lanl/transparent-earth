@@ -1,0 +1,27 @@
+schema_version: 1
+id: midas_velocity_up
+display_name: "MIDAS IGS GNSS up velocity"
+property:
+  name: "GNSS up velocity"
+  interpretation: "Station up-component velocity estimated from the MIDAS IGS GNSS solution."
+  quantity_kind: continuous
+  unit: "meter per year"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "MIDAS robust GNSS station-velocity estimation for the IGS solution."
+  spatial_support: "GNSS station point at the reported coordinates and source height."
+  uncertainty: "Time-series duration, epochs, offsets, steps, outliers, and component scatter affect uncertainty."
+dataset:
+  provenance: "MIDAS IGS station velocity solution used by the repository Base7 experiments."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/midas_igs/README.md
+training_mapping:
+  target_col: vel_u_myr
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

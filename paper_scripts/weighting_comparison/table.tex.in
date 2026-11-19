@@ -1,0 +1,35 @@
+% Requires \usepackage{booktabs,tabularx}.
+\begin{table*}[t]
+\centering
+\caption{Published reference results and Transparent Earth 2 weighting ablations. Arrows indicate the preferred direction.}
+\label{tab:weighting-benchmarks}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}X l r r r@{}}
+\toprule
+Benchmark & Metric & \shortstack{Published\\reference} & \shortstack{Transparent Earth 2\\w/fixed weighting} & \shortstack{Transparent Earth 2\\w/adaptive weighting} \\
+\midrule
+Bottom-hole temperature & MAE (${}^\circ$C) $\downarrow$ & 6.40$^{a}$ & @@fixed_bottom_hole_temperature@@ & \textbf{@@adaptive_bottom_hole_temperature@@} \\
+Geothermal gradient & MAE (${}^\circ$C/km) $\downarrow$ & 2.68$^{b}$ & @@fixed_geothermal_gradient_colombia@@ & \textbf{@@adaptive_geothermal_gradient_colombia@@} \\
+Vertical heat flux & RMSE (mW/m$^2$) $\downarrow$ & 19.60$^{c}$ & @@fixed_vertical_heat_flux@@ & \textbf{@@adaptive_vertical_heat_flux@@} \\
+\addlinespace[3pt]
+Filtered GEBCO bathymetry & P60 error (m) $\downarrow$ & 79.00$^{d}$ & @@fixed_gebco@@ & \textbf{@@adaptive_gebco@@} \\
+Seamount summits$^{\dagger}$ & P60 error (m) $\downarrow$ & 90.00$^{d}$ & @@fixed_seamounts@@ & \textbf{@@adaptive_seamounts@@} \\
+Ocean deeps & P60 error (m) $\downarrow$ & 208.00$^{d}$ & @@fixed_deeps@@ & \textbf{@@adaptive_deeps@@} \\
+\addlinespace[3pt]
+FORCE lithology & Accuracy (\%) $\uparrow$ & 72.00$^{e}$ & @@fixed_force_lithology@@ & \textbf{@@adaptive_force_lithology@@} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{References:} $^{a}$Aljubran \& Horne (2024); $^{b}$Mej\'ia-Fragoso et al.\ (2024); $^{c}$Al-Aghbary et al.\ (2022); $^{d}$Sandwell et al.\ (2026); $^{e}$Carvalho et al.\ (2026).
+\par\smallskip
+\textit{Protocol:} Both Transparent Earth 2 runs use the same benchmark queries (up to 100,000 per benchmark), 32 target-modality context observations and up to 8 per other modality. Target test labels are withheld; other-modality test observations are available. Fixed weighting uses uniform modality sampling ($\alpha=0$), without adaptation; adaptive weighting uses $n^{0.375}$ weighting plus adaptive query sampling. P60 is the 60th percentile of absolute error.
+\par\smallskip
+Published scores retain their original evaluation protocols; the bottom-hole-temperature reference uses a different split. GEBCO uses the $\geq4$\,km filtering criterion. $^{\dagger}$Seamount observations overlap training data, so this row is not a clean held-out comparison.
+\end{minipage}
+\endgroup
+\end{table*}

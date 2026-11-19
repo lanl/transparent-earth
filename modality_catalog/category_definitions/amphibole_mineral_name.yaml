@@ -1,0 +1,37 @@
+schema_version: 1
+modality_id: amphibole_mineral_name
+definitions:
+  ACTINOLITE: Actinolite, retained as a distinct amphibole mineral-name label from GEOROC
+  AMPHIBOLE: unspecified amphibole-group mineral in the GEOROC source nomenclature
+  ANTHOPHYLLITE: Anthophyllite, retained as a distinct amphibole mineral-name label from GEOROC
+  ARFVEDSONITE: Arfvedsonite, retained as a distinct amphibole mineral-name label from GEOROC
+  BARROISITE: Barroisite, retained as a distinct amphibole mineral-name label from GEOROC
+  CUMMINGTONITE: Cummingtonite, retained as a distinct amphibole mineral-name label from GEOROC
+  ECKERMANNITE: Eckermannite, retained as a distinct amphibole mineral-name label from GEOROC
+  EDENITE: Edenite, retained as a distinct amphibole mineral-name label from GEOROC
+  FE-TI-TSCHERMAKITE: Fe-Ti-Tschermakite, retained as a distinct amphibole mineral-name label from GEOROC
+  FERRI-TSCHERMAKITE: Ferri-Tschermakite, retained as a distinct amphibole mineral-name label from GEOROC
+  FERRI-TSCHERMAKITIC HORNBLENDE: Ferri-Tschermakitic Hornblende, retained as a distinct amphibole mineral-name label from
+    GEOROC
+  FERRICNYBÖITE: Ferricnyböite, retained as a distinct amphibole mineral-name label from GEOROC
+  FERRORICHTERITE: Ferrorichterite, retained as a distinct amphibole mineral-name label from GEOROC
+  GEDRITE: Gedrite, retained as a distinct amphibole mineral-name label from GEOROC
+  GLAUCOPHANE: Glaucophane, retained as a distinct amphibole mineral-name label from GEOROC
+  HASTINGSITE: Hastingsite, retained as a distinct amphibole mineral-name label from GEOROC
+  HORNBLENDE: Hornblende, retained as a distinct amphibole mineral-name label from GEOROC
+  KAERSUTITE: Kaersutite, retained as a distinct amphibole mineral-name label from GEOROC
+  KATOPHORITE: Katophorite, retained as a distinct amphibole mineral-name label from GEOROC
+  MAGNESIO-HASTINGSITE: Magnesio-Hastingsite, retained as a distinct amphibole mineral-name label from GEOROC
+  MAGNESIO-HORNBLENDE: Magnesio-Hornblende, retained as a distinct amphibole mineral-name label from GEOROC
+  MAGNESIOARFVEDSONITE: Magnesioarfvedsonite, retained as a distinct amphibole mineral-name label from GEOROC
+  MAGNESIOKATOPHORITE: Magnesiokatophorite, retained as a distinct amphibole mineral-name label from GEOROC
+  OXYKAERSUTITE: Oxykaersutite, retained as a distinct amphibole mineral-name label from GEOROC
+  PARGASITE: Pargasite, retained as a distinct amphibole mineral-name label from GEOROC
+  RICHTERITE: Richterite, retained as a distinct amphibole mineral-name label from GEOROC
+  RIEBECKITE: Riebeckite, retained as a distinct amphibole mineral-name label from GEOROC
+  SMARAGDITE: Smaragdite, retained as a distinct amphibole mineral-name label from GEOROC
+  STILPNOMELANE: Stilpnomelane, retained as a distinct amphibole mineral-name label from GEOROC
+  TITAN-MAGNESIO-HASTINGSITE: Titan-Magnesio-Hastingsite, retained as a distinct amphibole mineral-name label from GEOROC
+  TREMOLITE: Tremolite, retained as a distinct amphibole mineral-name label from GEOROC
+  TSCHERMAKITE: Tschermakite, retained as a distinct amphibole mineral-name label from GEOROC
+  WINCHITE: Winchite, retained as a distinct amphibole mineral-name label from GEOROC

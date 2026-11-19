@@ -1,0 +1,27 @@
+schema_version: 1
+id: density
+display_name: "Global subsurface bulk density"
+property:
+  name: "subsurface bulk density"
+  interpretation: "Bulk density measured in boreholes, sediment cores, and soil profiles."
+  quantity_kind: continuous
+  unit: "gram per cubic centimeter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Compiled direct density measurements from multiple subsurface sampling programs."
+  spatial_support: "Point sample at the reported geographic location and depth below the local surface."
+  uncertainty: "Measurement state, method, source program, and sample support vary."
+dataset:
+  provenance: "Global Subsurface Density Dataset compilation."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/density/README.md
+training_mapping:
+  target_col: density_g_cm3
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

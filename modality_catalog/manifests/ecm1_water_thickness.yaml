@@ -1,0 +1,28 @@
+schema_version: 1
+id: ecm1_water_thickness
+display_name: ECM1 water thickness
+property:
+  name: water thickness
+  interpretation: Thickness of the water layer in the ECM1 ice-and-water component.
+  quantity_kind: continuous
+  unit: meter
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Modeled water thickness in ECM1, modified from ETOPO2022.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: ECM1 does not provide a per-cell uncertainty field for this target.
+dataset:
+  provenance: ECM1 global crustal model and its merged auxiliary tables.
+  preprocessing:
+  - ECM1 base and auxiliary tables are merged by longitude and latitude.
+  - The ECM1_IceWater__WaterThickness field is selected without a value transformation.
+  - The model has no observation depth, so training fills the common depth field with zero.
+  documentation:
+  - data/modalities/ecm1/README.md
+training_mapping:
+  target_col: ECM1_IceWater__WaterThickness
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

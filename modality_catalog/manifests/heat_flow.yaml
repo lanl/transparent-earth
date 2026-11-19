@@ -1,0 +1,24 @@
+schema_version: 1
+id: heat_flow
+display_name: Terrestrial heat flow
+property:
+  name: vertical terrestrial heat flow
+  interpretation: Vertical conductive or observed heat flux through the land surface or seafloor.
+  quantity_kind: continuous
+  unit: base-10 logarithm of milliwatts per square meter
+  value_transform: base-10 logarithm of positive heat-flow values
+  periodic_period: null
+measurement:
+  method: Published heat-flow determinations compiled by the 2024 Global Heat Flow Database.
+  spatial_support: Surface or seafloor point represented at zero model depth.
+  uncertainty: Reported heat-flow uncertainty is retained in the table when available but is not used by the current target.
+dataset:
+  provenance: International Heat Flow Commission Global Heat Flow Database release 2024.
+  preprocessing:
+    - Coordinates and heat-flow values are standardized; rows with missing required values are removed.
+    - Nonpositive raw heat flow has no logarithmic target and is excluded by training.
+  documentation: [data/modalities/heat_flow/README.md]
+training_mapping: {target_col: log10_heat_flow_mW_m2, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

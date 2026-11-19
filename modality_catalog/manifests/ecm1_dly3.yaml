@@ -1,0 +1,30 @@
+schema_version: 1
+id: ecm1_dly3
+display_name: ECM1 crustal layer 3 depth
+property:
+  name: depth to crustal layer 3
+  interpretation: Depth to crustal layer 3, including overlying sediment, in the ECM1 model.
+  quantity_kind: continuous
+  unit: kilometer
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Modeled depth to crustal layer 3 from the ECM1 base grid.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: ECM1 does not provide a per-cell uncertainty field for this target.
+dataset:
+  provenance: ECM1 global crustal model and its merged auxiliary tables.
+  preprocessing:
+  - ECM1 base and auxiliary tables are merged by longitude and latitude.
+  - The DLy3 field is selected without a value transformation.
+  - The model has no observation depth, so training fills the common depth field with zero.
+  documentation:
+  - data/modalities/ecm1/README.md
+training_mapping:
+  target_col: DLy3
+  target_kind: continuous
+audit:
+  status: verified
+  notes:
+  - The source notes that layer-3 depth should equal total crustal thickness.
+  - DLy3 equals Hc at all 64,800 grid cells.

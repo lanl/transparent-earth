@@ -1,0 +1,14 @@
+schema_version: 1
+modality_id: force_lithology
+definitions:
+  Anhydrite: "FORCE lithology: anhydrite evaporite."
+  Chalk: "FORCE lithology: chalk carbonate rock."
+  Coal: "FORCE lithology: coal organic sedimentary rock."
+  Dolomite: "FORCE lithology: dolomite carbonate rock."
+  Halite: "FORCE lithology: halite evaporite."
+  Limestone: "FORCE lithology: limestone carbonate rock."
+  Marl: "FORCE lithology: marl, a carbonate-rich mudstone."
+  Sandstone: "FORCE lithology: sandstone siliciclastic rock."
+  Sandstone/Shale: "FORCE lithology: interbedded or mixed sandstone and shale."
+  Shale: "FORCE lithology: shale fine-grained siliciclastic rock."
+  Tuff: "FORCE lithology: tuff volcaniclastic rock."

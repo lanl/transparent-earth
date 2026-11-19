@@ -1,0 +1,502 @@
+- title: Regional bottom-hole temperatures
+  kind: Borehole measurement
+  preparation: We combine the US bottom-hole observations compiled by Aljubran and
+    Horne, the UK Onshore Geophysical Library temperature records, the Alberta Geological
+    Survey data and Geoscience Australia’s OzTemp compilation.
+  links:
+    US compilation: https://doi.org/10.15121/2324793
+    UK archive: https://ukogl.org.uk/blog/archives/
+    Alberta DIG 2021-0029: https://ags.aer.ca/publications/all-publications/dig-2021-0029
+    OzTemp: https://pid.geoscience.gov.au/dataset/ga/70604
+  names:
+  - bht_temperature
+- title: Geothermal gradient compilations
+  kind: Gradient estimate
+  preparation: We combine the Colombian benchmark training partition with the Kolawole
+    and Evenick compilation. Its sources include SMU, Hasterok, Jessop et al., Geoscience
+    Australia, BOEM and Tanaka et al. We take the base-10 logarithm of positive gradients.
+  links:
+    Global compilation: https://www.sciencedirect.com/science/article/pii/S1674987123001524
+    Colombian benchmark: https://doi.org/10.1016/j.geothermics.2024.103074
+  names:
+  - geothermal_gradient
+- title: Global Heat Flow Database and African heat-flow benchmark
+  kind: Measurement
+  preparation: The 2024 Global Heat Flow Database supplies heat flow and thermal conductivity.
+    The heat-flow target combines 71,706 usable records from this compilation with
+    1,588 from the African NGHF benchmark training partition. We use the base-10 logarithm
+    of positive heat flow.
+  links:
+    GHFDB 2024: https://doi.org/10.5880/fidgeo.2024.014
+  names:
+  - heat_flow
+  - thermal_conductivity
+- title: NASA GLDAS 2.1 Noah
+  kind: Model grid
+  preparation: We extract four soil layers from the GLDAS 2.1 Noah land-surface model
+    at 21:00 UTC on 31 May 2025.
+  links:
+    GLDAS Noah: https://doi.org/10.5067/E7TYRXPJKWOQ
+  names:
+  - soil_temperature
+- title: World geologic maps
+  kind: Mapped geology
+  preparation: We standardize age labels from the USGS World Geologic Maps, the Generalized
+    Geology of the World and Macrostrat-derived inputs on a 0.1-degree grid.
+  links:
+    Generalized Geology: https://doi.org/10.4095/223767
+    Macrostrat: https://macrostrat.org/
+  names:
+  - world_geologic_age
+- title: Evenick sedimentary basins
+  kind: Mapped geology
+  preparation: We sample the Evenick basin polygons on a 0.1-degree grid.
+  links:
+    Basin map: https://doi.org/10.1016/j.earscirev.2021.103564
+  names:
+  - basin_age
+  - basin_type
+- title: World Stress Map 2025
+  kind: Stress indicator
+  preparation: We retain the indicator methods and all World Stress Map quality codes,
+    including grades D and E and the unranked X codes. The stress map in the main
+    text uses a subset of these observations.
+  links:
+    Data release: https://doi.org/10.5880/WSM.2025.001
+  names:
+  - stress_azi
+- title: Legacy permeability compilation
+  kind: Measurement
+  preparation: We retain the horizontal component from the global crystalline-rock,
+    intrinsic permeability, P3 and regional horizontal-permeability tables and express
+    it on a base-10 logarithmic scale.
+  links:
+    P3 database: https://doi.org/10.5194/essd-12-2485-2020
+  names:
+  - permeability_h
+- title: Legacy porosity compilation
+  kind: Measurement
+  preparation: We combine porosity measurements from the P3 database and regional
+    sources including BOEM, the Los Angeles Basin and the Appalachian Basin. This
+    row counts measurements reported without a distinction between effective and total
+    porosity.
+  links:
+    P3 database: https://doi.org/10.5194/essd-12-2485-2020
+  names:
+  - porosity
+- title: CRUST1.0
+  kind: Model grid
+  preparation: We use sediment thickness from the CRUST1.0 global crustal model at
+    its original grid locations.
+  links:
+    CRUST1.0: https://igppweb.ucsd.edu/~gabi/crust1.html
+  names:
+  - sediment_thickness
+- title: ECM1
+  kind: Model grid
+  preparation: We join ECM1 base and auxiliary tables on the global one-degree grid.
+    Total crustal thickness (Hc) and depth to the base of layer 3 (DLy3) share the
+    same values throughout the grid.
+  links:
+    ECM1 model and data: https://www.earthcrustmodel1.com/
+  names:
+  - ecm1_type
+  - ecm1_sediment_thickness
+  - ecm1_hcc
+  - ecm1_hc
+  - ecm1_dly1
+  - ecm1_dly2
+  - ecm1_dly3
+  - ecm1_tly1
+  - ecm1_tly2
+  - ecm1_tly3
+  - ecm1_vp1
+  - ecm1_vp2
+  - ecm1_vp3
+  - ecm1_vpn
+  - ecm1_vs1
+  - ecm1_vs2
+  - ecm1_vs3
+  - ecm1_vsn
+  - ecm1_rho1
+  - ecm1_rho2
+  - ecm1_rho3
+  - ecm1_rhon
+  - ecm1_depth_to_moho
+  - ecm1_total_thickness
+  - ecm1_water_thickness
+  - ecm1_ice_thickness
+  - ecm1_sediment_t1
+  - ecm1_sediment_t2
+  - ecm1_sediment_t3
+  - ecm1_sediment_vp1
+  - ecm1_sediment_vp2
+  - ecm1_sediment_vp3
+  - ecm1_sediment_vs1
+  - ecm1_sediment_vs2
+  - ecm1_sediment_vs3
+  - ecm1_sediment_rho1
+  - ecm1_sediment_rho2
+  - ecm1_sediment_rho3
+- title: USGS ComCat moment tensors
+  kind: Event solution
+  preparation: We use event locations and moment-tensor solutions from the USGS ANSS
+    Comprehensive Earthquake Catalog (ComCat). Each solution supplies the P- and T-axis
+    azimuths and the strikes of its two nodal planes.
+  links:
+    USGS ComCat: https://earthquake.usgs.gov/data/comcat/
+  names:
+  - mt_t_azimuth
+  - mt_p_azimuth
+  - mt_np1_strike
+  - mt_np2_strike
+- title: ISC focal mechanisms
+  kind: Event solution
+  preparation: International Seismological Centre focal mechanisms from 1970 onward
+    supply principal-axis azimuths and nodal-plane strike.
+  links:
+    ISC catalogue: https://www.isc.ac.uk/iscbulletin/search/fmechanisms/
+  names:
+  - fm_t_azimuth
+  - fm_p_azimuth
+  - fm_strike
+- title: EarthChem
+  kind: Laboratory assay
+  preparation: We use specimen assays and coordinates from the EarthChem Portal. Thorium
+    assays come from the NAVDAT collection for western North America. For elemental
+    titanium, we use the values in EarthChem’s trace-element compilation without unit
+    conversion.
+  links:
+    EarthChem Portal: https://portal.earthchem.org/
+  names:
+  - lanthanum
+  - cerium
+  - neodymium
+  - ytterbium
+  - samarium
+  - europium
+  - gadolinium
+  - dysprosium
+  - tantalum
+  - hafnium
+  - lutetium
+  - copper
+  - nickel
+  - cobalt
+  - chromium
+  - zinc
+  - lead
+  - uranium
+  - niobium
+  - zirconium
+  - yttrium
+  - gallium
+  - potassium_oxide
+  - alumina_geochemistry
+  - barium_geochemistry
+  - beryllium_geochemistry
+  - calcium_oxide_geochemistry
+  - ferric_oxide_geochemistry
+  - ferrous_oxide_geochemistry
+  - magnesium_oxide_geochemistry
+  - manganese_oxide_geochemistry
+  - phosphorus_pentoxide_geochemistry
+  - rubidium_geochemistry
+  - scandium_geochemistry
+  - silica_geochemistry
+  - sodium_oxide_geochemistry
+  - strontium_geochemistry
+  - terbium_geochemistry
+  - titanium_dioxide_geochemistry
+  - titanium_trace_geochemistry
+  - total_iron_as_feo_geochemistry
+  - vanadium_geochemistry
+  - silver_geochemistry
+  - arsenic_geochemistry
+  - bismuth_geochemistry
+  - cesium_geochemistry
+  - molybdenum_geochemistry
+  - antimony_geochemistry
+  - tin_geochemistry
+  - tungsten_geochemistry
+  - erbium_geochemistry
+  - holmium_geochemistry
+  - praseodymium_geochemistry
+  - thulium_geochemistry
+  - fluorine_geochemistry
+  - chlorine_geochemistry
+  - iridium_geochemistry
+  - rhenium_geochemistry
+  - osmium_geochemistry
+  - tellurium_geochemistry
+  - selenium_geochemistry
+  - palladium_geochemistry
+  - platinum_geochemistry
+  - gold_geochemistry
+  - thallium_geochemistry
+  - sulfur_geochemistry
+  - cadmium_geochemistry
+  - lithium_geochemistry
+  - boron_geochemistry
+  - thorium_geochemistry
+  - mercury_geochemistry
+  - germanium_geochemistry
+  labels:
+    potassium_oxide: Potassium oxide concentration
+    calcium_oxide_geochemistry: Calcium oxide concentration
+    ferric_oxide_geochemistry: Ferric oxide concentration
+    ferrous_oxide_geochemistry: Ferrous oxide concentration
+    magnesium_oxide_geochemistry: Magnesium oxide concentration
+    manganese_oxide_geochemistry: Manganese oxide concentration
+    phosphorus_pentoxide_geochemistry: Phosphorus pentoxide concentration
+    sodium_oxide_geochemistry: Sodium oxide concentration
+    titanium_dioxide_geochemistry: Titanium dioxide concentration
+    titanium_trace_geochemistry: Titanium trace concentration
+    total_iron_as_feo_geochemistry: Total iron as FeO concentration
+- title: GEOROC
+  kind: Mineral analysis
+  preparation: GEOROC Minerals v10. Amphibole and clinopyroxene records retain the
+    reported analyte, mineral name or classification and use the midpoint of available
+    coordinate bounds.
+  links:
+    GEOROC Minerals: https://doi.org/10.25625/SGFTFN
+  names:
+  - amphibole_alumina
+  - amphibole_calcium_oxide
+  - amphibole_magnesium_oxide
+  - amphibole_manganese_oxide
+  - amphibole_mineral_name
+  - amphibole_potassium_oxide
+  - amphibole_primary_secondary
+  - amphibole_silica
+  - amphibole_sodium_oxide
+  - amphibole_titanium_dioxide
+  - amphibole_total_iron
+  - clinopyroxene_alumina
+  - clinopyroxene_calcium_oxide
+  - clinopyroxene_chromium_oxide
+  - clinopyroxene_enstatite
+  - clinopyroxene_ferrosilite
+  - clinopyroxene_magnesium_oxide
+  - clinopyroxene_manganese_oxide
+  - clinopyroxene_mineral_name
+  - clinopyroxene_nickel_oxide
+  - clinopyroxene_potassium_oxide
+  - clinopyroxene_primary_secondary
+  - clinopyroxene_silica
+  - clinopyroxene_sodium_oxide
+  - clinopyroxene_titanium_dioxide
+  - clinopyroxene_total_iron
+  - clinopyroxene_wollastonite
+  types:
+    amphibole_mineral_name: Reported class
+    amphibole_primary_secondary: Reported class
+    clinopyroxene_mineral_name: Reported class
+    clinopyroxene_primary_secondary: Reported class
+- title: WoSIS
+  kind: Soil measurement
+  preparation: WoSIS December 2023 snapshot. Targets retain the property and laboratory
+    method of the sampled soil layer.
+  links:
+    Snapshot: https://doi.org/10.17027/isric-wdcsoils-20231130
+  names:
+  - soil_bulk_density_33kpa
+  - soil_bulk_density
+  - soil_calcium_carbonate
+  - soil_cation_exchange_capacity
+  - soil_clay_fraction
+  - soil_coarse_fragments
+  - soil_coarse_fragments_gravimetric
+  - soil_effective_cation_exchange_capacity
+  - soil_electrical_conductivity
+  - soil_organic_carbon
+  - soil_ph
+  - soil_ph_cacl2
+  - soil_ph_kcl
+  - soil_sand_fraction
+  - soil_silt_fraction
+  - soil_total_carbon
+  - soil_total_nitrogen
+  - soil_water_retention_1500kpa
+  - soil_water_retention_33kpa
+  - soil_whole_bulk_density
+- title: Compiled subsurface density measurements
+  kind: Measurement
+  preparation: We combine marine drill-core, soil and other subsurface density measurements,
+    including 86,333 firn and ice-core measurements from Greenland and Antarctica.
+    Measurement conditions include saturated, field-state and dry density.
+  links:
+    WoSIS: https://doi.org/10.5194/essd-16-4735-2024
+    LILY: https://doi.org/10.1029/2023GC011287
+    PANGAEA: https://www.pangaea.de/
+  names:
+  - density
+- title: World Gravity Map 2012
+  kind: Gridded product
+  preparation: We sample the 2-arc-minute complete spherical Bouguer anomaly of Bonvalot
+    et al. (2012) on a global 0.1-degree grid.
+  labels:
+    gravity_anomaly: Complete spherical Bouguer anomaly
+  links:
+    WGM2012 grids: https://doi.org/10.18168/bgi.23
+  names:
+  - gravity_anomaly
+- title: Mapped faults
+  kind: Augmented labels
+  preparation: The compiled traces include geometry from the GEM Global Active Faults
+    Database. We retain mapped kinematic labels and add synthetic off-trace points
+    for the no-fault class.
+  links:
+    GEM fault traces: https://github.com/GEMScienceTools/gem-global-active-faults
+  names:
+  - fault_type
+  - fault_presence
+- title: Macrostrat
+  kind: Interpreted unit
+  preparation: Macrostrat API v2 projects 1 through 8 supply compiled unit descriptions,
+    ages and thicknesses.
+  links:
+    Macrostrat: https://doi.org/10.1029/2018GC007467
+  names:
+  - macrostrat_lithology
+  - macrostrat_environment
+  - macrostrat_unit_age
+  - macrostrat_unit_thickness
+- title: MIDAS station velocities
+  kind: GNSS estimate
+  preparation: East, north and vertical rates come from the MIDAS IGS station velocity
+    solution.
+  links:
+    MIDAS velocity estimation: https://doi.org/10.1002/2015JB012552
+  names:
+  - midas_velocity_east
+  - midas_velocity_north
+  - midas_velocity_up
+- title: Netherlands BRO cone penetration tests
+  kind: In situ test
+  preparation: U2 pore pressures are selected from registered soundings near 12 sampling
+    centers. Depth follows reported penetration length. The BRO feed uses CC0 1.0.
+  links:
+    BRO registry documentation: https://www.bro-productomgeving.nl/bpo/latest/bodem-en-grondonderzoek/geotechnisch-sondeeronderzoek-cpt
+  names:
+  - bro_cpt_pore_pressure_u2
+- title: USGS cone penetration tests
+  kind: In situ test
+  preparation: Bennett et al. (2025) report cone-tip resistance and sleeve friction
+    by penetration depth.
+  links:
+    USGS release: https://doi.org/10.5066/P13M3WVY
+  names:
+  - usgs_cpt_sleeve_friction
+  - usgs_cpt_tip_resistance
+- title: usSEABED
+  kind: Sediment analysis
+  preparation: USGS usSEABED 2020 extracted data supply gravel, mud and sand fractions
+    from US marine sediment samples.
+  links:
+    Data release: https://doi.org/10.5066/P9H3LGWM
+  names:
+  - usseabed_gravel_fraction
+  - usseabed_mud_fraction
+  - usseabed_sand_fraction
+- title: AI-agent permeability compilation
+  kind: Measurement or hydraulic estimate
+  preparation: We used an AI coding agent to assemble the records and source-specific
+    scripts to check coordinates, units and hydraulic ranges. RealPore contributes
+    490,824 core-plug measurements (47%). Most remaining records are hydraulic estimates
+    from well tests, including specific-capacity estimates from Brazil, Denmark and
+    US state registries. Korea contributes field permeability tests. Each record retains
+    its source and method. RealPore data are © GeoProvider https://geoprovider.no/
+    and licensed CC-BY 4.0. Contains data supplied by UKRI.
+  links:
+    RealPore: https://doi.org/10.5281/zenodo.4723018
+    CSIRO: https://doi.org/10.25919/kfvt-2197
+    SoilKsatDB: https://doi.org/10.5281/zenodo.4384592
+    Brazil SIAGAS: https://geoportal.sgb.gov.br/server/rest/services/Hosted/siagas_web/FeatureServer/1
+    Denmark Jupiter: https://eng.geus.dk/products-services-facilities/data-and-maps/national-well-database-jupiter/
+    USGS Minnesota: https://doi.org/10.5066/P9ME4BO7
+    Korea MOLIT: https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003259885&fileDetailSn=1&insertDataPrcus=N
+  names:
+  - ai_agent_permeability
+  labels:
+    ai_agent_permeability: Core, soil and well-test permeability
+- title: AI-agent porosity compilation
+  kind: Measurement or density-derived
+  preparation: We used an AI coding agent to compile IODP marine core assays, CSIRO
+    petrophysical records and USDA NCSS soil measurements. USDA porosity equals one
+    minus the ratio of co-measured bulk to particle density. We convert percentages
+    to fractions, enforce the physical range from zero to one and remove exact duplicates.
+    FORCE is excluded. The well count covers the CSIRO records.
+  links:
+    IODP LILY: https://doi.org/10.5281/zenodo.10425539
+    CSIRO: https://doi.org/10.25919/kfvt-2197
+  names:
+  - ai_agent_porosity
+- title: FORCE and GeoLink well logs
+  kind: Downhole log
+  preparation: FORCE and GeoLink both contribute measured well logs. We exclude GeoLink
+    lithology labels because the two collections share wells. We use the neutron porosity
+    and bulk density curves as supplied and list their nominal log units.
+  links:
+    Benchmark: https://doi.org/10.1007/s11004-026-10300-1
+    GeoLink archive: https://drive.google.com/file/d/1ZvLG1SRBQB4mDUmPHSc_6kP-ubS5uNCv/view
+  names:
+  - benchmark_gamma_ray
+  - benchmark_neutron_porosity
+  - benchmark_bulk_density
+  - benchmark_compressional_slowness
+  labels:
+    benchmark_gamma_ray: Norwegian-well gamma ray
+    benchmark_neutron_porosity: Norwegian-well neutron porosity
+    benchmark_bulk_density: Norwegian-well bulk density
+    benchmark_compressional_slowness: Norwegian-well compressional slowness
+- title: FORCE 2020 lithology
+  kind: Interpreted label
+  preparation: The count covers the development wells in fold 1, which holds out the
+    20 competition test wells. Folds 2–5 include those 20 wells in training and each
+    hold out 23 or 24 of the original 93 training wells. Two validation wells and
+    three internal holdout wells are reserved throughout, giving 113 of 118 wells
+    an out-of-fold prediction.
+  links:
+    Benchmark: https://doi.org/10.1007/s11004-026-10300-1
+  names:
+  - force_lithology
+- title: ETOPO1
+  kind: Relief grid
+  preparation: We sample every sixth node of the one-arc-minute ETOPO1 Ice Surface
+    grid. The resulting 0.1-degree grid includes both poles and both longitude endpoints
+    at the antimeridian.
+  links:
+    ETOPO1: https://doi.org/10.7289/V5C8276M
+  names:
+  - elevation
+- title: Low-pass gravity anomaly grid
+  kind: Filtered grid
+  preparation: We applied a low-pass filter to the gravity anomaly grid from the SWOT
+    bathymetry workshop. The resulting one-arc-minute grid spans all longitudes from
+    80°S to 80°N.
+  links:
+    Workshop gravity data: https://doi.org/10.1029/2025JB032798
+  names:
+  - sandro_low_pass_gravity_anomaly
+  labels:
+    sandro_low_pass_gravity_anomaly: Low-pass gravity anomaly
+- title: SWOT Bathymetry Workshop
+  kind: Gridded product
+  preparation: Ship soundings compiled by Sandwell et al. supply the bathymetry target.
+    The remaining fields use finite values from the released one-arc-minute grids.
+    The Figshare release uses CC BY 4.0.
+  links:
+    Workshop paper: https://doi.org/10.1029/2025JB032798
+    Data release: https://figshare.com/articles/dataset/Files_for_the_SWOT_Bathymetry_Workshop/30971977
+  names:
+  - swot_workshop_bathymetry
+  - swot_workshop_low_pass_topography
+  - swot_workshop_gravity_anomaly
+  - swot_workshop_band_pass_gravity
+  - swot_workshop_vertical_gravity_gradient
+  - swot_workshop_band_pass_vertical_gravity_gradient
+  - swot_workshop_east_vertical_deflection
+  - swot_workshop_north_vertical_deflection
+  types:
+    swot_workshop_bathymetry: Ship sounding

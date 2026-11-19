@@ -1,0 +1,35 @@
+schema_version: 1
+id: scandium_geochemistry
+display_name: Scandium concentration
+property:
+  name: scandium concentration
+  interpretation: Parts per million by mass of scandium reported for a rock or other geological specimen.
+  quantity_kind: continuous
+  unit: parts per million by mass
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Direct laboratory assay values reported in EarthChem's observation-level Trace_Element layer;
+    analytical techniques vary by record.
+  spatial_support: Point support at the reported geological specimen collection location; the specimen
+    may represent an outcrop, surface sample, or seafloor sample.
+  uncertainty: Analytical method, detection limit, sample preparation, and reporting quality vary among
+    contributing records and are not represented by one harmonized uncertainty value.
+dataset:
+  provenance: EarthChem Portal observation-level ECP:Trace_Element WFS export of geological specimen measurements
+    containing scandium.
+  preprocessing:
+  - Point geometry and the reported assay value are converted to numeric coordinates and concentration.
+  - Rows with missing, negative, non-finite, or geographically invalid values are removed.
+  - Depth is set to zero because the WFS layer locates specimens but does not report within-ground sampling
+    depth.
+  documentation:
+  - data/modalities/scandium_geochemistry/README.md
+training_mapping:
+  target_col: scandium_ppm
+  target_kind: continuous
+audit:
+  status: needs_review
+  notes:
+  - Family-templated description derived from the modality README and AI-ready conversion; verify analyte-specific
+    wording during scientific review.

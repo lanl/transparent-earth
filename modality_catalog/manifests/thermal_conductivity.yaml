@@ -1,0 +1,24 @@
+schema_version: 1
+id: thermal_conductivity
+display_name: Rock thermal conductivity
+property:
+  name: thermal conductivity
+  interpretation: Mean ability of a sampled geologic material to conduct heat.
+  quantity_kind: continuous
+  unit: watt per meter-kelvin
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Laboratory or in-situ thermal-conductivity determinations recorded by the Global Heat Flow Database.
+  spatial_support: Sample or interval observation placed at the interval midpoint when a valid interval exists, otherwise at zero model depth.
+  uncertainty: Reported uncertainty, method, saturation, pressure, and temperature conditions vary by record and are not used in phase A.
+dataset:
+  provenance: Thermal-conductivity records extracted from the 2024 Global Heat Flow Database.
+  preprocessing:
+    - Conductivities outside 0.2 to 10.0 watts per meter-kelvin are removed.
+    - Valid top and bottom intervals are represented by their midpoint.
+  documentation: [data/modalities/thermal_conductivity/README.md]
+training_mapping: {target_col: thermal_conductivity_W_mK, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

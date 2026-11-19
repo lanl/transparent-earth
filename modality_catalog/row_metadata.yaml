@@ -1,0 +1,701 @@
+schema_version: 1
+missing_value: not provided
+availability:
+  context: recorded
+  query: static_fallback
+modalities:
+  swot_workshop_bathymetry:
+    fields: []
+  swot_workshop_low_pass_topography:
+    fields: []
+  swot_workshop_gravity_anomaly:
+    fields: []
+  swot_workshop_band_pass_gravity:
+    fields: []
+  swot_workshop_vertical_gravity_gradient:
+    fields: []
+  swot_workshop_band_pass_vertical_gravity_gradient:
+    fields: []
+  swot_workshop_east_vertical_deflection:
+    fields: []
+  swot_workshop_north_vertical_deflection:
+    fields: []
+  sandro_low_pass_gravity_anomaly:
+    fields: []
+  bht_temperature:
+    fields:
+    - column: db_name
+      label: source database
+      role: provenance
+  geothermal_gradient:
+    fields:
+    - column: source
+      label: data source
+      role: provenance
+    - column: depth_note
+      label: depth reporting note
+      role: measurement_support
+  heat_flow:
+    fields:
+    - column: environment
+      label: measurement environment
+      role: measurement_support
+    - column: quality_code
+      label: quality code
+      role: uncertainty
+    - column: heat_flow_uncertainty_mW_m2
+      label: heat-flow uncertainty
+      role: uncertainty
+      type: numeric
+  thermal_conductivity:
+    fields:
+    - column: lithology
+      label: sample lithology
+      role: material
+    - column: measurement_source
+      label: measurement source
+      role: acquisition_method
+    - column: measurement_location
+      label: measurement location type
+      role: acquisition_method
+    - column: measurement_method
+      label: measurement method
+      role: acquisition_method
+    - column: saturation_condition
+      label: saturation condition
+      role: sample_condition
+    - column: pressure_temperature_condition
+      label: pressure and temperature condition
+      role: sample_condition
+    - column: sampling_strategy
+      label: sampling strategy
+      role: acquisition_method
+    - column: quality_code
+      label: quality code
+      role: uncertainty
+    - column: thermal_conductivity_uncertainty_W_mK
+      label: thermal-conductivity uncertainty
+      role: uncertainty
+      type: numeric
+  soil_temperature:
+    fields:
+    - column: soil_layer
+      label: soil layer
+      role: measurement_support
+    - column: source_variable
+      label: source variable
+      role: provenance
+  world_geologic_age:
+    fields:
+    - column: qc_status
+      label: quality-control status
+      role: uncertainty
+  basin_age:
+    fields: []
+  basin_type:
+    fields: []
+  stress_azi:
+    fields:
+    - column: TYPE
+      label: stress indicator type
+      role: acquisition_method
+    - column: QUALITY
+      label: quality class
+      role: uncertainty
+    - column: REGIME
+      label: stress regime
+      role: interpretation_context
+    - column: METHOD
+      label: measurement method
+      role: acquisition_method
+    - column: CRUST
+      label: crustal observation flag
+      role: measurement_support
+    - column: SD
+      label: azimuth uncertainty
+      role: uncertainty
+      type: numeric
+  permeability_h:
+    fields:
+    - column: permeability_orientation
+      label: permeability orientation
+      role: measurement_support
+    - column: source_dataset
+      label: source dataset
+      role: provenance
+    - column: source_units
+      label: source units
+      role: value_semantics
+  porosity:
+    fields:
+    - column: porosity_kind
+      label: porosity kind
+      role: value_semantics
+    - column: source_dataset
+      label: source dataset
+      role: provenance
+    - column: source_units
+      label: source units
+      role: value_semantics
+  sediment_thickness:
+    fields: []
+  ecm1_type:
+    fields: []
+  ecm1_sediment_thickness:
+    fields: []
+  ecm1_hcc:
+    fields: []
+  ecm1_hc:
+    fields: []
+  ecm1_dly1:
+    fields: []
+  ecm1_dly2:
+    fields: []
+  ecm1_dly3:
+    fields: []
+  ecm1_tly1:
+    fields: []
+  ecm1_tly2:
+    fields: []
+  ecm1_tly3:
+    fields: []
+  ecm1_vp1:
+    fields: []
+  ecm1_vp2:
+    fields: []
+  ecm1_vp3:
+    fields: []
+  ecm1_vpn:
+    fields: []
+  ecm1_vs1:
+    fields: []
+  ecm1_vs2:
+    fields: []
+  ecm1_vs3:
+    fields: []
+  ecm1_vsn:
+    fields: []
+  ecm1_rho1:
+    fields: []
+  ecm1_rho2:
+    fields: []
+  ecm1_rho3:
+    fields: []
+  ecm1_rhon:
+    fields: []
+  ecm1_depth_to_moho:
+    fields: []
+  ecm1_total_thickness:
+    fields: []
+  ecm1_water_thickness:
+    fields: []
+  ecm1_ice_thickness:
+    fields: []
+  ecm1_sediment_t1:
+    fields: []
+  ecm1_sediment_t2:
+    fields: []
+  ecm1_sediment_t3:
+    fields: []
+  ecm1_sediment_vp1:
+    fields: []
+  ecm1_sediment_vp2:
+    fields: []
+  ecm1_sediment_vp3:
+    fields: []
+  ecm1_sediment_vs1:
+    fields: []
+  ecm1_sediment_vs2:
+    fields: []
+  ecm1_sediment_vs3:
+    fields: []
+  ecm1_sediment_rho1:
+    fields: []
+  ecm1_sediment_rho2:
+    fields: []
+  ecm1_sediment_rho3:
+    fields: []
+  mt_t_azimuth:
+    fields: []
+  mt_p_azimuth:
+    fields: []
+  mt_np1_strike:
+    fields: []
+  mt_np2_strike:
+    fields: []
+  fm_t_azimuth:
+    fields:
+    - column: TYPE
+      label: solution type
+      role: acquisition_method
+    - column: AUTHOR
+      label: solution provider
+      role: provenance
+    - column: CENTROID
+      label: centroid solution flag
+      role: measurement_support
+  fm_p_azimuth:
+    fields:
+    - column: TYPE
+      label: solution type
+      role: acquisition_method
+    - column: AUTHOR
+      label: solution provider
+      role: provenance
+    - column: CENTROID
+      label: centroid solution flag
+      role: measurement_support
+  fm_strike:
+    fields:
+    - column: TYPE
+      label: solution type
+      role: acquisition_method
+    - column: AUTHOR
+      label: solution provider
+      role: provenance
+    - column: CENTROID
+      label: centroid solution flag
+      role: measurement_support
+  lanthanum: &id001
+    fields:
+    - column: material_class
+      label: material class
+      role: material
+    - column: specimen_type
+      label: specimen type
+      role: material
+    - column: rock_name
+      label: reported rock name
+      role: material
+  cerium: *id001
+  neodymium: *id001
+  ytterbium: *id001
+  samarium: *id001
+  europium: *id001
+  gadolinium: *id001
+  dysprosium: *id001
+  tantalum: *id001
+  hafnium: *id001
+  lutetium: *id001
+  copper: *id001
+  nickel: *id001
+  cobalt: *id001
+  chromium: *id001
+  zinc: *id001
+  lead: *id001
+  uranium: *id001
+  niobium: *id001
+  zirconium: *id001
+  yttrium: *id001
+  gallium: *id001
+  potassium_oxide: *id001
+  alumina_geochemistry: *id001
+  barium_geochemistry: *id001
+  beryllium_geochemistry: *id001
+  calcium_oxide_geochemistry: *id001
+  ferric_oxide_geochemistry: *id001
+  ferrous_oxide_geochemistry: *id001
+  magnesium_oxide_geochemistry: *id001
+  manganese_oxide_geochemistry: *id001
+  phosphorus_pentoxide_geochemistry: *id001
+  rubidium_geochemistry: *id001
+  scandium_geochemistry: *id001
+  silica_geochemistry: *id001
+  sodium_oxide_geochemistry: *id001
+  strontium_geochemistry: *id001
+  terbium_geochemistry: *id001
+  titanium_dioxide_geochemistry: *id001
+  titanium_trace_geochemistry: *id001
+  total_iron_as_feo_geochemistry: *id001
+  vanadium_geochemistry: *id001
+  silver_geochemistry: *id001
+  arsenic_geochemistry: *id001
+  bismuth_geochemistry: *id001
+  cesium_geochemistry: *id001
+  molybdenum_geochemistry: *id001
+  antimony_geochemistry: *id001
+  tin_geochemistry: *id001
+  tungsten_geochemistry: *id001
+  erbium_geochemistry: *id001
+  holmium_geochemistry: *id001
+  praseodymium_geochemistry: *id001
+  thulium_geochemistry: *id001
+  fluorine_geochemistry: *id001
+  chlorine_geochemistry: *id001
+  iridium_geochemistry: *id001
+  rhenium_geochemistry: *id001
+  osmium_geochemistry: *id001
+  tellurium_geochemistry: *id001
+  selenium_geochemistry: *id001
+  palladium_geochemistry: *id001
+  platinum_geochemistry: *id001
+  gold_geochemistry: *id001
+  thallium_geochemistry: *id001
+  sulfur_geochemistry: *id001
+  cadmium_geochemistry: *id001
+  lithium_geochemistry: *id001
+  boron_geochemistry: *id001
+  thorium_geochemistry: *id001
+  mercury_geochemistry: *id001
+  germanium_geochemistry: *id001
+  amphibole_alumina: &id002
+    fields:
+    - column: rock_name
+      label: reported host rock name
+      role: material
+    - column: tectonic_setting
+      label: tectonic setting
+      role: interpretation_context
+    - column: land_or_sea
+      label: land or sea sampling context
+      role: measurement_support
+  amphibole_calcium_oxide: *id002
+  amphibole_magnesium_oxide: *id002
+  amphibole_manganese_oxide: *id002
+  amphibole_mineral_name: *id002
+  amphibole_potassium_oxide: *id002
+  amphibole_primary_secondary: *id002
+  amphibole_silica: *id002
+  amphibole_sodium_oxide: *id002
+  amphibole_titanium_dioxide: *id002
+  amphibole_total_iron: *id002
+  clinopyroxene_alumina: *id002
+  clinopyroxene_calcium_oxide: *id002
+  clinopyroxene_chromium_oxide: *id002
+  clinopyroxene_enstatite: *id002
+  clinopyroxene_ferrosilite: *id002
+  clinopyroxene_magnesium_oxide: *id002
+  clinopyroxene_manganese_oxide: *id002
+  clinopyroxene_mineral_name: *id002
+  clinopyroxene_nickel_oxide: *id002
+  clinopyroxene_potassium_oxide: *id002
+  clinopyroxene_primary_secondary: *id002
+  clinopyroxene_silica: *id002
+  clinopyroxene_sodium_oxide: *id002
+  clinopyroxene_titanium_dioxide: *id002
+  clinopyroxene_total_iron: *id002
+  clinopyroxene_wollastonite: *id002
+  soil_bulk_density_33kpa: &id003
+    fields:
+    - column: method_options
+      label: analytical method options
+      role: acquisition_method
+    - column: organic_surface
+      label: organic-surface horizon flag
+      role: sample_condition
+    - column: dataset_id
+      label: contributing dataset
+      role: provenance
+    - column: positional_uncertainty
+      label: positional uncertainty class
+      role: uncertainty
+    - column: upper_depth_m
+      label: sampled-horizon upper depth
+      role: measurement_support
+      type: numeric
+    - column: lower_depth_m
+      label: sampled-horizon lower depth
+      role: measurement_support
+      type: numeric
+  soil_bulk_density: *id003
+  soil_calcium_carbonate: *id003
+  soil_cation_exchange_capacity: *id003
+  soil_clay_fraction: *id003
+  soil_coarse_fragments: *id003
+  soil_coarse_fragments_gravimetric: *id003
+  soil_effective_cation_exchange_capacity: *id003
+  soil_electrical_conductivity: *id003
+  soil_organic_carbon: *id003
+  soil_ph: *id003
+  soil_ph_cacl2: *id003
+  soil_ph_kcl: *id003
+  soil_sand_fraction: *id003
+  soil_silt_fraction: *id003
+  soil_total_carbon: *id003
+  soil_total_nitrogen: *id003
+  soil_water_retention_1500kpa: *id003
+  soil_water_retention_33kpa: *id003
+  soil_whole_bulk_density: *id003
+  density:
+    fields:
+    - column: source
+      label: contributing density dataset
+      role: provenance
+  gravity_anomaly: &id004
+    fields: []
+  elevation: *id004
+  benchmark_gamma_ray: *id004
+  benchmark_neutron_porosity: *id004
+  benchmark_bulk_density: *id004
+  benchmark_compressional_slowness: *id004
+  force_lithology: *id004
+  fault_type: &id005
+    fields: []
+  fault_presence: *id005
+  macrostrat_lithology: &id006
+    fields: []
+  macrostrat_environment: *id006
+  macrostrat_unit_age: *id006
+  macrostrat_unit_thickness: *id006
+  midas_velocity_east:
+    fields:
+    - column: midas_version
+      label: MIDAS solution version
+      role: acquisition_method
+    - column: duration_yr
+      label: station time-series duration
+      role: measurement_support
+      type: numeric
+    - column: n_epochs_good
+      label: good station epochs
+      role: measurement_support
+      type: numeric
+    - column: n_velocity_pairs
+      label: velocity estimate pairs
+      role: measurement_support
+      type: numeric
+    - column: vel_sig_e_myr
+      label: formal east-velocity uncertainty
+      role: uncertainty
+      type: numeric
+    - column: outlier_frac_e
+      label: east-component outlier fraction
+      role: uncertainty
+      type: numeric
+    - column: vel_pair_std_e
+      label: east velocity-pair scatter
+      role: uncertainty
+      type: numeric
+    - column: n_steps
+      label: modeled station steps
+      role: measurement_support
+      type: numeric
+  midas_velocity_north:
+    fields:
+    - column: midas_version
+      label: MIDAS solution version
+      role: acquisition_method
+    - column: duration_yr
+      label: station time-series duration
+      role: measurement_support
+      type: numeric
+    - column: n_epochs_good
+      label: good station epochs
+      role: measurement_support
+      type: numeric
+    - column: n_velocity_pairs
+      label: velocity estimate pairs
+      role: measurement_support
+      type: numeric
+    - column: vel_sig_n_myr
+      label: formal north-velocity uncertainty
+      role: uncertainty
+      type: numeric
+    - column: outlier_frac_n
+      label: north-component outlier fraction
+      role: uncertainty
+      type: numeric
+    - column: vel_pair_std_n
+      label: north velocity-pair scatter
+      role: uncertainty
+      type: numeric
+    - column: n_steps
+      label: modeled station steps
+      role: measurement_support
+      type: numeric
+  midas_velocity_up:
+    fields:
+    - column: midas_version
+      label: MIDAS solution version
+      role: acquisition_method
+    - column: duration_yr
+      label: station time-series duration
+      role: measurement_support
+      type: numeric
+    - column: n_epochs_good
+      label: good station epochs
+      role: measurement_support
+      type: numeric
+    - column: n_velocity_pairs
+      label: velocity estimate pairs
+      role: measurement_support
+      type: numeric
+    - column: vel_sig_u_myr
+      label: formal up-velocity uncertainty
+      role: uncertainty
+      type: numeric
+    - column: outlier_frac_u
+      label: up-component outlier fraction
+      role: uncertainty
+      type: numeric
+    - column: vel_pair_std_u
+      label: up velocity-pair scatter
+      role: uncertainty
+      type: numeric
+    - column: n_steps
+      label: modeled station steps
+      role: measurement_support
+      type: numeric
+  bro_cpt_pore_pressure_u2:
+    fields:
+    - column: cpt_standard
+      label: CPT technical standard
+      role: acquisition_method
+    - column: quality_regime
+      label: CPT quality regime
+      role: uncertainty
+    - column: delivery_accountable_party
+      label: accountable data provider
+      role: provenance
+    - column: source_parameter
+      label: source CPT parameter name
+      role: acquisition_method
+    - column: reported_vertical_depth_m
+      label: reported vertical penetration depth
+      role: measurement_support
+      type: numeric
+  usgs_cpt_sleeve_friction: &id007
+    fields:
+    - column: operator
+      label: CPT operator
+      role: acquisition_method
+    - column: surface_elevation_m
+      label: sounding surface elevation
+      role: measurement_support
+      type: numeric
+  usgs_cpt_tip_resistance: *id007
+  usseabed_gravel_fraction: &id008
+    fields:
+    - column: depth_basis
+      label: seabed sample depth basis
+      role: measurement_support
+    - column: device
+      label: seabed sampling device
+      role: acquisition_method
+    - column: source_data_types
+      label: source observation data types
+      role: acquisition_method
+    - column: source_dataset
+      label: contributing usSEABED dataset
+      role: provenance
+    - column: reported_observation_top_m
+      label: reported sample interval top
+      role: measurement_support
+      type: numeric
+    - column: reported_observation_bottom_m
+      label: reported sample interval bottom
+      role: measurement_support
+      type: numeric
+    - column: water_depth_m
+      label: water depth at sample
+      role: measurement_support
+      type: numeric
+  usseabed_mud_fraction: *id008
+  usseabed_sand_fraction: *id008
+  ai_agent_permeability:
+    fields:
+    - column: permeability_orientation
+      label: permeability measurement orientation
+      role: measurement_support
+    - column: measurement_kind
+      label: permeability measurement kind
+      role: acquisition_method
+    - column: reported_units
+      label: source permeability units
+      role: acquisition_method
+    - column: source_dataset
+      label: contributing permeability dataset
+      role: provenance
+    - column: depth_convention
+      label: source depth convention
+      role: measurement_support
+    - column: country
+      label: source country
+      role: interpretation_context
+    - column: method
+      label: permeability measurement method
+      role: acquisition_method
+    - column: quality_tier
+      label: permeability quality tier
+      role: uncertainty
+    - column: fluid_normalization
+      label: fluid normalization
+      role: acquisition_method
+    - column: aquifer_type
+      label: aquifer type
+      role: material
+    - column: pump_test_type
+      label: pump-test type
+      role: acquisition_method
+    - column: test_method
+      label: hydraulic test method
+      role: acquisition_method
+    - column: location_accuracy_min_m
+      label: minimum location uncertainty
+      role: uncertainty
+      type: numeric
+    - column: location_accuracy_max_m
+      label: maximum location uncertainty
+      role: uncertainty
+      type: numeric
+    - column: screen_top_m
+      label: well-screen top depth
+      role: measurement_support
+      type: numeric
+    - column: screen_bottom_m
+      label: well-screen bottom depth
+      role: measurement_support
+      type: numeric
+    - column: total_well_depth_m
+      label: total well depth
+      role: measurement_support
+      type: numeric
+    - column: test_interval_top_m
+      label: hydraulic test interval top
+      role: measurement_support
+      type: numeric
+    - column: test_interval_bottom_m
+      label: hydraulic test interval bottom
+      role: measurement_support
+      type: numeric
+    - column: parameter_accuracy
+      label: reported parameter accuracy
+      role: uncertainty
+      type: numeric
+  ai_agent_porosity:
+    fields:
+    - column: measurement_family
+      label: porosity measurement family
+      role: acquisition_method
+    - column: porosity_kind
+      label: reported porosity kind
+      role: acquisition_method
+    - column: depth_convention
+      label: source depth convention
+      role: measurement_support
+    - column: source_dataset
+      label: contributing porosity dataset
+      role: provenance
+    - column: submethod
+      label: porosity measurement submethod
+      role: acquisition_method
+    - column: reported_lithology
+      label: reported sample lithology
+      role: material
+    - column: bulk_density_method
+      label: bulk-density method
+      role: acquisition_method
+    - column: particle_density_method
+      label: particle-density method
+      role: acquisition_method
+    - column: country
+      label: source country
+      role: interpretation_context
+    - column: water_depth_m_bsl
+      label: water depth below sea level
+      role: measurement_support
+      type: numeric
+    - column: true_vertical_depth_subsea_m
+      label: true vertical depth subsea
+      role: measurement_support
+      type: numeric

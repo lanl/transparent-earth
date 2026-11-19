@@ -1,0 +1,28 @@
+schema_version: 1
+id: soil_sand_fraction
+display_name: "Soil sand fraction"
+property:
+  name: "soil sand-size mass fraction"
+  interpretation: "Gravimetric proportion of sand-size material in the fine-earth fraction of a sampled soil horizon."
+  quantity_kind: continuous
+  unit: "grams per 100 grams"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "WoSIS SAND laboratory measurement of gravimetric sand-size material; dispersion, pretreatment, and instrument can vary by row."
+  spatial_support: "Sampled soil horizon represented at the midpoint of its reported upper and lower depths."
+  uncertainty: "Analytical method, sample preparation, replicate variability, and positional uncertainty vary among source datasets; no single harmonized target-uncertainty value is supplied."
+dataset:
+  provenance: "ISRIC World Soil Information Service (WoSIS), December 2023 snapshot."
+  preprocessing:
+    - "Latitude and longitude are retained from the WoSIS profile and sampled-horizon depth is represented by the midpoint of its reported bounds."
+    - "The WoSIS value_avg field is used as the target while the original replicate values and method options are retained as source metadata."
+    - "Rows with invalid coordinates, depth intervals, or target values are removed; duplicate output rows are removed."
+  documentation:
+    - data/modalities/soil_sand_fraction/README.md
+training_mapping:
+  target_col: soil_sand_percent
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

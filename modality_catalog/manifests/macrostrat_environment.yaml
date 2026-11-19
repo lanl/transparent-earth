@@ -1,0 +1,31 @@
+schema_version: 1
+id: macrostrat_environment
+display_name: "Macrostrat depositional environment"
+property:
+  name: "primary depositional environment"
+  interpretation: "Highest-weight depositional-environment term assigned to a compiled Macrostrat unit."
+  quantity_kind: categorical
+  unit: "categorical environment description"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Macrostrat compiled stratigraphic units with source environment terms."
+  spatial_support: "Modeled midpoint depth of a unit in a measured, drilled, or regional composite column."
+  uncertainty: "Unit correlation, composite-column interpretation, terminology, and modeled depth vary."
+dataset:
+  provenance: "Macrostrat API v2 compiled units, projects 1–8, accessed 2026-07-10."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/macrostrat_environment/README.md
+training_mapping:
+  target_col: primary_environment
+  target_kind: categorical
+categories:
+  description: "Candidate labels are the source primary depositional environment vocabulary."
+  definitions_file: category_definitions/macrostrat_environment.yaml
+  definition_source: "Definitions are property-aware expansions of the exact labels in data/modalities/macrostrat_environment/README.md."
+audit:
+  status: verified
+  notes: []

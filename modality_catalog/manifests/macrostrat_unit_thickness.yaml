@@ -1,0 +1,27 @@
+schema_version: 1
+id: macrostrat_unit_thickness
+display_name: "Macrostrat unit thickness"
+property:
+  name: "stratigraphic unit thickness"
+  interpretation: "Midpoint of the compiled minimum and maximum thickness of a Macrostrat unit."
+  quantity_kind: continuous
+  unit: "meter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Representative thickness derived from Macrostrat compiled thickness bounds."
+  spatial_support: "Stratigraphic unit in a measured, drilled, or regional composite column."
+  uncertainty: "Thickness bounds, erosion, nondeposition, unit correlation, and composite-column interpretation vary."
+dataset:
+  provenance: "Macrostrat API v2 compiled units, projects 1–8, accessed 2026-07-10."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/macrostrat_unit_thickness/README.md
+training_mapping:
+  target_col: unit_thickness_m
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

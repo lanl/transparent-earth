@@ -1,0 +1,27 @@
+schema_version: 1
+id: ai_agent_permeability
+display_name: "Expanded measured permeability"
+property:
+  name: "permeability"
+  interpretation: "Quality-controlled union of direct permeability and hydraulic-property measurements converted to log10 square meters."
+  quantity_kind: continuous
+  unit: "log10 square meter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Multi-source laboratory, field, core, soil, and aquifer hydraulic measurements."
+  spatial_support: "Reported sample, test interval, screen, soil, core, or well depth at the source coordinates."
+  uncertainty: "Measurement kind, orientation, units, fluid normalization, support, conversion, and source quality vary."
+dataset:
+  provenance: "AI-agent permeability union documented with per-row source, method, and references."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/ai_agent_permeability/README.md
+training_mapping:
+  target_col: log10_permeability_m2
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

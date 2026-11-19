@@ -1,0 +1,27 @@
+schema_version: 1
+id: bro_cpt_pore_pressure_u2
+display_name: "BRO CPT U2 pore pressure"
+property:
+  name: "CPT U2 pore-pressure response"
+  interpretation: "Piezocone pore-pressure response measured at the U2 filter position during penetration."
+  quantity_kind: continuous
+  unit: "megapascal"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Netherlands BRO registry piezocone test measurement."
+  spatial_support: "Penetration station at reported probe-trajectory depth."
+  uncertainty: "Saturation, filter position, penetration rate, drainage, equipment, and verticality affect response."
+dataset:
+  provenance: "Netherlands BRO CPT public REST service, CC0 1.0, accessed 2026-07-11."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/bro_cpt_pore_pressure_u2/README.md
+training_mapping:
+  target_col: pore_pressure_u2_mpa
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

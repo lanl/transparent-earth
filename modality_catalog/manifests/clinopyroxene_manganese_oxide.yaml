@@ -1,0 +1,33 @@
+schema_version: 1
+id: clinopyroxene_manganese_oxide
+display_name: Clinopyroxene manganese oxide concentration
+property:
+  name: clinopyroxene manganese oxide concentration
+  interpretation: Weight percent of manganese oxide reported for an analyzed clinopyroxene grain.
+  quantity_kind: continuous
+  unit: weight percent
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Direct mineral-grain chemical analysis compiled in GEOROC Minerals for clinopyroxene; analytical
+    methods vary among source studies.
+  spatial_support: Analyzed mineral grain at the midpoint of reported coordinate bounds and, when available,
+    drilling-depth bounds.
+  uncertainty: Analytical method, detection limit, sample preparation, and reporting quality vary among
+    contributed studies and are not represented by a harmonized uncertainty field.
+dataset:
+  provenance: GEOROC Minerals clinopyroxene compilation, version 10.0.
+  preprocessing:
+  - Coordinate-bound midpoints are used for latitude and longitude.
+  - Drilling-depth bounds are represented by their midpoint when available; otherwise the specimen is
+    placed at local surface depth zero.
+  - Rows with missing targets, invalid coordinates or depths, or values outside zero to 100 percent are
+    removed.
+  documentation:
+  - data/modalities/clinopyroxene_manganese_oxide/README.md
+training_mapping:
+  target_col: clinopyroxene_manganese_oxide_weight_percent
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

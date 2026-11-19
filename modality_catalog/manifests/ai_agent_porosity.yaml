@@ -1,0 +1,27 @@
+schema_version: 1
+id: ai_agent_porosity
+display_name: "Expanded measured porosity"
+property:
+  name: "porosity"
+  interpretation: "Quality-controlled union of directly measured or co-density-derived sample porosity."
+  quantity_kind: continuous
+  unit: "fraction"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Marine core, soil characterization, and petrophysical porosity measurements."
+  spatial_support: "Reported sample or core depth at the source coordinates."
+  uncertainty: "Measurement family, porosity kind, submethod, density method, sample state, and source vary."
+dataset:
+  provenance: "AI-agent porosity union from IODP LILY v2, USDA NCSS, and CSIRO petrophysical data."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/ai_agent_porosity/README.md
+training_mapping:
+  target_col: porosity_fraction
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

@@ -1,0 +1,30 @@
+schema_version: 1
+id: world_geologic_age
+display_name: Surface geologic age class
+property:
+  name: mapped surface geologic age
+  interpretation: Standardized age class of the mapped geologic unit exposed at the surface.
+  quantity_kind: categorical
+  unit: categorical geologic age code
+  value_transform: source geologic labels standardized to pb_label codes
+  periodic_period: null
+measurement:
+  method: Compilation and rasterization of global geologic maps.
+  spatial_support: Global 0.1-degree grid cell represented at zero model depth.
+  uncertainty: Source-map scale, unit boundaries, and label-standardization quality vary spatially; QC fields are not used in phase A.
+dataset:
+  provenance: Compilation of USGS World Geologic Maps, Generalized Geology of the World, and Macrostrat-derived inputs.
+  preprocessing:
+    - One label is retained per 0.1-degree grid cell and mapped to a standardized age code.
+    - Unmapped labels are preserved as the explicit Unknown class.
+  documentation:
+    - data/modalities/world_geologic_age/README.md
+training_mapping: {target_col: pb_label, target_kind: categorical}
+categories:
+  description: Codes denote geologic ages, age ranges, subdivisions, or combinations; Unknown denotes an unmapped label.
+  definitions_file: category_definitions/world_geologic_age.yaml
+  definition_source: The unique_labels_standardized.csv table described in data/modalities/world_geologic_age/README.md
+audit:
+  status: verified
+  notes:
+    - The 161 label definitions remain in the referenced table rather than being expanded into the static encoder text.

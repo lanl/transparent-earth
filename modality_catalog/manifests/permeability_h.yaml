@@ -1,0 +1,24 @@
+schema_version: 1
+id: permeability_h
+display_name: Horizontal rock permeability
+property:
+  name: horizontal permeability
+  interpretation: Ability of geologic material to transmit fluid in the horizontal direction.
+  quantity_kind: continuous
+  unit: base-10 logarithm of square meters
+  value_transform: source values standardized to base-10 logarithm of permeability in square meters
+  periodic_period: null
+measurement:
+  method: Heterogeneous laboratory, core, and field permeability records from compiled source tables.
+  spatial_support: Point or sample observation at reported depth.
+  uncertainty: Measurement method and scale vary by source and are not encoded in phase A.
+dataset:
+  provenance: Compiled permeability source tables documented by the local AI-ready workflow.
+  preprocessing:
+    - Horizontal values are separated from vertical and unspecified-orientation permeability.
+    - Invalid coordinates, missing values, negative depths, and exact duplicates are removed.
+  documentation: [data/modalities/permeability/README.md]
+training_mapping: {target_col: log10_perm_h, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

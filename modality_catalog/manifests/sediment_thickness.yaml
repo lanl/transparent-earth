@@ -1,0 +1,24 @@
+schema_version: 1
+id: sediment_thickness
+display_name: CRUST1.0 sediment thickness
+property:
+  name: total sediment thickness
+  interpretation: Total thickness of the sediment column in the CRUST1.0 global model.
+  quantity_kind: continuous
+  unit: meter
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Gridded value from the CRUST1.0 global crustal model rather than a direct point measurement.
+  spatial_support: One-degree global grid cell represented at zero model depth.
+  uncertainty: Model uncertainty is not provided as a per-cell field in the current table.
+dataset:
+  provenance: CRUST1.0 sediment-thickness-in-meters ready file.
+  preprocessing:
+    - The source longitude-latitude-value grid is standardized without resampling.
+    - Missing coordinates or sediment thickness are removed and model depth is filled with zero for training.
+  documentation: [data/modalities/sediment_thickness/README.md]
+training_mapping: {target_col: sedthk_m, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

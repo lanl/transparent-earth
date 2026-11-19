@@ -1,0 +1,25 @@
+schema_version: 1
+id: ecm1_sediment_thickness
+display_name: ECM1 sediment thickness
+property:
+  name: total sediment thickness
+  interpretation: Total sediment thickness from the auxiliary sediment component of the ECM1 global crustal model.
+  quantity_kind: continuous
+  unit: meter
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Gridded modeled sediment thickness from ECM1 rather than a direct point measurement.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: Model uncertainty is not provided as a per-cell field in the current table.
+dataset:
+  provenance: ECM1 auxiliary sediment model.
+  preprocessing:
+    - ECM1 base and auxiliary tables are merged by longitude and latitude.
+    - The auxiliary sediment thickness in meters is selected, and model depth is filled with zero for training.
+  documentation: [data/modalities/ecm1/README.md]
+training_mapping: {target_col: ECM1_Sediments__Sed, target_kind: continuous}
+audit:
+  status: verified
+  notes:
+    - This target is the auxiliary-table value in meters, not the base ECM1 Sed field documented in kilometers.

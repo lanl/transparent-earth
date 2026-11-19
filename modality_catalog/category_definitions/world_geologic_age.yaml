@@ -1,0 +1,164 @@
+schema_version: 1
+modality_id: world_geologic_age
+definitions:
+  A: Archean age class, covering approximately 3800 to 2500 million years ago.
+  AD: Standardized mapped geologic age class AD, covering approximately 3800 to 354 million years ago.
+  AP: Standardized mapped geologic age class AP, covering approximately 3800 to 248 million years ago.
+  APZ: Standardized mapped geologic age class APZ, covering approximately 3800 to 248 million years ago.
+  APr: Standardized mapped geologic age class APr, covering approximately 3800 to 1600 million years ago.
+  C: Carboniferous age class, covering approximately 354 to 290 million years ago.
+  CA: Cambrian age class, covering approximately 543 to 490 million years ago.
+  CAD: Standardized mapped geologic age class CAD, covering approximately 543 to 354 million years ago.
+  CAJ: Standardized mapped geologic age class CAJ, covering approximately 543 to 144 million years ago.
+  CAM: Standardized mapped geologic age class CAM, covering approximately 543 to 323 million years ago.
+  CAO: Standardized mapped geologic age class CAO, covering approximately 543 to 443 million years ago.
+  CAS: Standardized mapped geologic age class CAS, covering approximately 543 to 417 million years ago.
+  CD: Standardized mapped geologic age class CD, covering approximately 417 to 290 million years ago.
+  CM: Standardized mapped geologic age class CM, covering approximately 354 to 290 million years ago.
+  CP: Standardized mapped geologic age class CP, covering approximately 354 to 248 million years ago.
+  CT: Standardized mapped geologic age class CT, covering approximately 354 to 1.8 million years ago.
+  CTr: Standardized mapped geologic age class CTr, covering approximately 354 to 206 million years ago.
+  CZ: Cenozoic age class, covering approximately 65 to 0 million years ago.
+  Cm: Standardized mapped geologic age class Cm, covering approximately 354 to 290 million years ago.
+  Cm1: Standardized mapped geologic age class Cm1, covering approximately 354 to 290 million years ago.
+  Cm2: Standardized mapped geologic age class Cm2, covering approximately 354 to 290 million years ago.
+  CmD: Standardized mapped geologic age class CmD, covering approximately 417 to 290 million years ago.
+  CmO: Standardized mapped geologic age class CmO, covering approximately 490 to 290 million years ago.
+  CmP: Standardized mapped geologic age class CmP, covering approximately 354 to 248 million years ago.
+  CmS: Standardized mapped geologic age class CmS, covering approximately 443 to 290 million years ago.
+  D: Devonian age class, covering approximately 417 to 354 million years ago.
+  DC: Standardized mapped geologic age class DC, covering approximately 417 to 290 million years ago.
+  DJ: Standardized mapped geologic age class DJ, covering approximately 417 to 144 million years ago.
+  DK: Standardized mapped geologic age class DK, covering approximately 417 to 65 million years ago.
+  DM: Standardized mapped geologic age class DM, covering approximately 417 to 354 million years ago.
+  DP: Standardized mapped geologic age class DP, covering approximately 417 to 248 million years ago.
+  DPA: Standardized mapped geologic age class DPA, covering approximately 417 to 290 million years ago.
+  DS: Standardized mapped geologic age class DS, covering approximately 443 to 354 million years ago.
+  DTR: Standardized mapped geologic age class DTR, covering approximately 417 to 206 million years ago.
+  J: Jurassic age class, covering approximately 206 to 144 million years ago.
+  JC: Standardized mapped geologic age class JC, covering approximately 354 to 144 million years ago.
+  JK: Standardized mapped geologic age class JK, covering approximately 206 to 65 million years ago.
+  JT: Standardized mapped geologic age class JT, covering approximately 206 to 1.8 million years ago.
+  K: Cretaceous age class, covering approximately 144 to 65 million years ago.
+  KC: Standardized mapped geologic age class KC, covering approximately 354 to 65 million years ago.
+  KJ: Standardized mapped geologic age class KJ, covering approximately 206 to 65 million years ago.
+  KP: Standardized mapped geologic age class KP, covering approximately 290 to 65 million years ago.
+  KQ: Standardized mapped geologic age class KQ, covering approximately 144 to 0.01 million years ago.
+  KT: Standardized mapped geologic age class KT, covering approximately 144 to 65 million years ago.
+  KpgT: Standardized mapped geologic age class KpgT, covering approximately 144 to 24 million years ago.
+  M: Mississippian age class, covering approximately 354 to 323 million years ago.
+  MC: Standardized mapped geologic age class MC, covering approximately 354 to 290 million years ago.
+  MJ: Standardized mapped geologic age class MJ, covering approximately 354 to 144 million years ago.
+  MK: Standardized mapped geologic age class MK, covering approximately 354 to 65 million years ago.
+  MP: Standardized mapped geologic age class MP, covering approximately 354 to 248 million years ago.
+  MPA: Standardized mapped geologic age class MPA, covering approximately 354 to 290 million years ago.
+  MTR: Standardized mapped geologic age class MTR, covering approximately 354 to 206 million years ago.
+  MZ: Mesozoic age class, covering approximately 248 to 65 million years ago.
+  MZCZ: Standardized mapped geologic age class MZCZ, covering approximately 248 to 0 million years ago.
+  O: Ordovician age class, covering approximately 490 to 443 million years ago.
+  OC: Standardized mapped geologic age class OC, covering approximately 490 to 290 million years ago.
+  OD: Standardized mapped geologic age class OD, covering approximately 490 to 417 million years ago.
+  OJ: Standardized mapped geologic age class OJ, covering approximately 490 to 144 million years ago.
+  OM: Standardized mapped geologic age class OM, covering approximately 490 to 323 million years ago.
+  OS: Standardized mapped geologic age class OS, covering approximately 490 to 417 million years ago.
+  OTR: Standardized mapped geologic age class OTR, covering approximately 490 to 206 million years ago.
+  P: Permian age class, covering approximately 290 to 248 million years ago.
+  PA: Pennsylvanian age class, covering approximately 323 to 290 million years ago.
+  PAP: Standardized mapped geologic age class PAP, covering approximately 323 to 248 million years ago.
+  PATR: Standardized mapped geologic age class PATR, covering approximately 323 to 206 million years ago.
+  PC: Standardized mapped geologic age class PC, covering approximately 354 to 248 million years ago.
+  PH: Phanerozoic age class, covering approximately 543 to 0 million years ago.
+  PJ: Standardized mapped geologic age class PJ, covering approximately 290 to 144 million years ago.
+  PK: Standardized mapped geologic age class PK, covering approximately 290 to 65 million years ago.
+  PM: Standardized mapped geologic age class PM, covering approximately 354 to 248 million years ago.
+  PO: Standardized mapped geologic age class PO, covering approximately 490 to 248 million years ago.
+  PP: Standardized mapped geologic age class PP, covering approximately 290 to 248 million years ago.
+  PPZ: Standardized mapped geologic age class PPZ, covering approximately 543 to 248 million years ago.
+  PQ: Standardized mapped geologic age class PQ, covering approximately 290 to 0.01 million years ago.
+  PS: Standardized mapped geologic age class PS, covering approximately 443 to 248 million years ago.
+  PT: Standardized mapped geologic age class PT, covering approximately 290 to 1.8 million years ago.
+  PTR: Standardized mapped geologic age class PTR, covering approximately 290 to 206 million years ago.
+  PTr: Standardized mapped geologic age class PTr, covering approximately 290 to 206 million years ago.
+  PZ: Paleozoic age class, covering approximately 543 to 248 million years ago.
+  PZMZ: Standardized mapped geologic age class PZMZ, covering approximately 543 to 65 million years ago.
+  PZTR: Standardized mapped geologic age class PZTR, covering approximately 543 to 206 million years ago.
+  Pr: Paleoproterozoic age class, covering approximately 2500 to 1600 million years ago.
+  PrY: Standardized mapped geologic age class PrY, covering approximately 2500 to 900 million years ago.
+  Q: Quaternary age class, covering approximately 1.8 to 0.01 million years ago.
+  QT: Standardized mapped geologic age class QT, covering approximately 65 to 0.01 million years ago.
+  S: Silurian age class, covering approximately 443 to 417 million years ago.
+  SA: Standardized mapped geologic age class SA, covering approximately 3800 to 417 million years ago.
+  SD: Standardized mapped geologic age class SD, covering approximately 443 to 354 million years ago.
+  SM: Standardized mapped geologic age class SM, covering approximately 443 to 323 million years ago.
+  SO: Standardized mapped geologic age class SO, covering approximately 490 to 417 million years ago.
+  T: Standardized mapped geologic age class T, covering approximately 65 to 1.8 million years ago.
+  TC: Standardized mapped geologic age class TC, covering approximately 354 to 1.8 million years ago.
+  TJ: Standardized mapped geologic age class TJ, covering approximately 206 to 1.8 million years ago.
+  TK: Standardized mapped geologic age class TK, covering approximately 144 to 65 million years ago.
+  TP: Standardized mapped geologic age class TP, covering approximately 290 to 1.8 million years ago.
+  TQ: Standardized mapped geologic age class TQ, covering approximately 65 to 0.01 million years ago.
+  TR: Triassic age class, covering approximately 248 to 206 million years ago.
+  TRJ: Standardized mapped geologic age class TRJ, covering approximately 248 to 144 million years ago.
+  TRK: Standardized mapped geologic age class TRK, covering approximately 248 to 65 million years ago.
+  U: Standardized mapped geologic age class U, covering approximately 3800 to 3200 million years ago.
+  UW: Standardized mapped geologic age class UW, covering approximately 3800 to 2500 million years ago.
+  Unknown: No standardized geologic-age class was mapped for this location.
+  V: Standardized mapped geologic age class V, covering approximately 3200 to 2800 million years ago.
+  VW: Standardized mapped geologic age class VW, covering approximately 3200 to 2500 million years ago.
+  W: Standardized mapped geologic age class W, covering approximately 3000 to 2500 million years ago.
+  WX: Standardized mapped geologic age class WX, covering approximately 3000 to 1600 million years ago.
+  X: Standardized mapped geologic age class X, covering approximately 2500 to 1600 million years ago.
+  XCA: Standardized mapped geologic age class XCA, covering approximately 2500 to 490 million years ago.
+  XY: Standardized mapped geologic age class XY, covering approximately 2500 to 900 million years ago.
+  XY¹: Standardized mapped geologic age class XY¹, covering approximately 2500 to 1400 million years ago.
+  X²: Standardized mapped geologic age class X², covering approximately 2100 to 1800 million years ago.
+  X³: Standardized mapped geologic age class X³, covering approximately 1800 to 1600 million years ago.
+  X³Y: Standardized mapped geologic age class X³Y, covering approximately 1800 to 900 million years ago.
+  X³Y¹: Standardized mapped geologic age class X³Y¹, covering approximately 1800 to 1400 million years ago.
+  X¹: Standardized mapped geologic age class X¹, covering approximately 2500 to 2100 million years ago.
+  Y: Mesoproterozoic age class, covering approximately 1600 to 900 million years ago.
+  YZ: Standardized mapped geologic age class YZ, covering approximately 1600 to 570 million years ago.
+  Y²: Standardized mapped geologic age class Y², covering approximately 1400 to 1200 million years ago.
+  Y³: Standardized mapped geologic age class Y³, covering approximately 1200 to 900 million years ago.
+  Y³Z: Standardized mapped geologic age class Y³Z, covering approximately 1200 to 570 million years ago.
+  Y¹: Standardized mapped geologic age class Y¹, covering approximately 1600 to 1400 million years ago.
+  Z: Neoproterozoic age class, covering approximately 900 to 570 million years ago.
+  ZCA: Standardized mapped geologic age class ZCA, covering approximately 900 to 490 million years ago.
+  ZD: Standardized mapped geologic age class ZD, covering approximately 900 to 354 million years ago.
+  ZO: Standardized mapped geologic age class ZO, covering approximately 900 to 443 million years ago.
+  ZPZ: Standardized mapped geologic age class ZPZ, covering approximately 900 to 248 million years ago.
+  ZS: Standardized mapped geologic age class ZS, covering approximately 900 to 417 million years ago.
+  ZTR: Standardized mapped geologic age class ZTR, covering approximately 900 to 206 million years ago.
+  eT: Eocene age class, covering approximately 54.8 to 33.7 million years ago.
+  lD: Standardized mapped geologic age class lD, covering approximately 417 to 391 million years ago.
+  lJ: Standardized mapped geologic age class lJ, covering approximately 206 to 180 million years ago.
+  lK: Standardized mapped geologic age class lK, covering approximately 144 to 99 million years ago.
+  lM: Standardized mapped geologic age class lM, covering approximately 354 to 342 million years ago.
+  lO: Standardized mapped geologic age class lO, covering approximately 490 to 470 million years ago.
+  lP: Standardized mapped geologic age class lP, covering approximately 290 to 256 million years ago.
+  lPA: Standardized mapped geologic age class lPA, covering approximately 323 to 311 million years ago.
+  lS: Standardized mapped geologic age class lS, covering approximately 443 to 423 million years ago.
+  mCA: Standardized mapped geologic age class mCA, covering approximately 3800 to 290 million years ago.
+  mD: Standardized mapped geologic age class mD, covering approximately 391 to 370 million years ago.
+  mJ: Standardized mapped geologic age class mJ, covering approximately 180 to 159 million years ago.
+  mK: Standardized mapped geologic age class mK, covering approximately 108 to 99 million years ago.
+  mO: Standardized mapped geologic age class mO, covering approximately 470 to 458 million years ago.
+  mT: Miocene age class, covering approximately 23.8 to 5.3 million years ago.
+  nT: Standardized mapped geologic age class nT, covering approximately 24 to 1.8 million years ago.
+  nTQ: Standardized mapped geologic age class nTQ, covering approximately 24 to 0.01 million years ago.
+  oT: Oligocene age class, covering approximately 33.7 to 23.8 million years ago.
+  pCA: Precambrian age class, covering approximately 2500 to 543 million years ago.
+  pCAPH: Standardized mapped geologic age class pCAPH, covering approximately 2500 to 0 million years ago.
+  paT: Paleocene age class, covering approximately 65 to 54.8 million years ago.
+  pgT: Standardized mapped geologic age class pgT, covering approximately 65 to 24 million years ago.
+  plT: Pliocene age class, covering approximately 5.3 to 1.8 million years ago.
+  plTQ: Standardized mapped geologic age class plTQ, covering approximately 5.3 to 0.01 million years ago.
+  uCA: Standardized mapped geologic age class uCA, covering approximately 500 to 490 million years ago.
+  uD: Standardized mapped geologic age class uD, covering approximately 370 to 354 million years ago.
+  uJ: Standardized mapped geologic age class uJ, covering approximately 159 to 144 million years ago.
+  uK: Standardized mapped geologic age class uK, covering approximately 99 to 65 million years ago.
+  uKpgT: Standardized mapped geologic age class uKpgT, covering approximately 99 to 24 million years ago.
+  uM: Standardized mapped geologic age class uM, covering approximately 327 to 323 million years ago.
+  uO: Standardized mapped geologic age class uO, covering approximately 458 to 443 million years ago.
+  uP: Standardized mapped geologic age class uP, covering approximately 256 to 248 million years ago.
+  uPA: Standardized mapped geologic age class uPA, covering approximately 296 to 290 million years ago.

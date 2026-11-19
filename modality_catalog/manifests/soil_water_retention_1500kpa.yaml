@@ -1,0 +1,28 @@
+schema_version: 1
+id: soil_water_retention_1500kpa
+display_name: "Soil water retention at 1500 kPa"
+property:
+  name: "gravimetric soil water retention at 1500 kPa"
+  interpretation: "Gravimetric water retained by dry soil under 1500 kPa tension."
+  quantity_kind: continuous
+  unit: "grams per 100 grams"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "WoSIS WG1500 laboratory measurement of gravimetric water retained at 1500 kPa tension."
+  spatial_support: "Sampled soil horizon represented at the midpoint of its reported upper and lower depths."
+  uncertainty: "Analytical method, sample preparation, replicate variability, and positional uncertainty vary among source datasets; no single harmonized target-uncertainty value is supplied."
+dataset:
+  provenance: "ISRIC World Soil Information Service (WoSIS), December 2023 snapshot."
+  preprocessing:
+    - "Latitude and longitude are retained from the WoSIS profile and sampled-horizon depth is represented by the midpoint of its reported bounds."
+    - "The WoSIS value_avg field is used as the target while the original replicate values and method options are retained as source metadata."
+    - "Rows with invalid coordinates, depth intervals, or target values are removed; duplicate output rows are removed."
+  documentation:
+    - data/modalities/soil_water_retention_1500kpa/README.md
+training_mapping:
+  target_col: water_retention_1500kpa_g_100g
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

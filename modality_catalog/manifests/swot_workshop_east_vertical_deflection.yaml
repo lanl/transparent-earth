@@ -1,0 +1,27 @@
+schema_version: 1
+id: swot_workshop_east_vertical_deflection
+display_name: "SWOT workshop east vertical deflection"
+property:
+  name: "east component of vertical deflection"
+  interpretation: "Eastward component of the marine vertical-deflection field used for bathymetry prediction."
+  quantity_kind: continuous
+  unit: "source unit not documented"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Published east vertical-deflection grid derived from satellite altimetry."
+  spatial_support: "Regular one-arc-minute near-global marine grid at source surface depth zero."
+  uncertainty: "Altimetry inversion, directional convention, gridding, and coastal coverage affect values."
+dataset:
+  provenance: "Sandwell et al. SWOT Bathymetry Workshop public Figshare release, east_SWOT_01.nc."
+  preprocessing:
+    - "Finite source-grid values are cast to float32 without filtering or subsampling."
+  documentation:
+    - data/modalities/swot_workshop_bathymetry/README.md
+training_mapping:
+  target_col: east_vertical_deflection
+  target_kind: continuous
+audit:
+  status: verified
+  notes:
+    - "The release documentation does not state the numeric unit."

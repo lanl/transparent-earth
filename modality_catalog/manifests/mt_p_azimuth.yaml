@@ -1,0 +1,29 @@
+schema_version: 1
+id: mt_p_azimuth
+display_name: Moment-tensor P-axis azimuth
+property:
+  name: pressure-axis azimuth from a seismic moment tensor
+  interpretation: Horizontal azimuth of the principal compressional pressure axis of an earthquake moment-tensor solution.
+  quantity_kind: periodic
+  unit: degrees clockwise from north
+  value_transform: none
+  periodic_period: 360.0
+measurement:
+  method: Principal-axis orientation derived from an earthquake moment-tensor solution.
+  spatial_support: Earthquake source point at reported hypocentral depth.
+  uncertainty: Solution method, angular uncertainty, and catalog provenance are not documented in the repository source materials currently available.
+dataset:
+  provenance: Prepared earthquake moment-tensor table; upstream catalog provenance is not documented in the repository.
+  preprocessing:
+    - Prepared values are consumed from the moment-tensor parquet using its P-axis azimuth column.
+    - The current model represents azimuth with a 360-degree period.
+  documentation:
+    - configs/pretrain_finetune/base_model.yaml
+    - data/parquet/moment_tensor_AI_ready.parquet
+training_mapping: {target_col: p_azimuth, target_kind: continuous}
+audit:
+  status: verified
+  notes:
+    - Reporting provenance is the USGS ANSS Comprehensive Earthquake Catalog (ComCat).
+    - Event usp000456h matches the ComCat moment-tensor product in both principal-axis azimuths, both plane strikes and scalar moment. Plane numbers follow the source product.
+    - The original description above is preserved for reproducibility of the trained language embeddings.

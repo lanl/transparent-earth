@@ -1,0 +1,27 @@
+schema_version: 1
+id: usseabed_gravel_fraction
+display_name: "usSEABED gravel fraction"
+property:
+  name: "seabed gravel fraction"
+  interpretation: "Mass percentage of gravel-size material in a seabed sediment observation."
+  quantity_kind: continuous
+  unit: "percent by weight"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Direct laboratory or extracted usSEABED 2020 EEZ EXT observation."
+  spatial_support: "Reported seabed sample interval midpoint, or explicitly flagged seabed interface."
+  uncertainty: "Sampling device, interval support, analytical method, and source compilation vary."
+dataset:
+  provenance: "USGS usSEABED 2020 EEZ EXT table, DOI 10.5066/P9H3LGWM."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/usseabed_gravel_fraction/README.md
+training_mapping:
+  target_col: seabed_gravel_percent
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

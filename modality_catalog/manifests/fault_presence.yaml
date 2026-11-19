@@ -1,0 +1,31 @@
+schema_version: 1
+id: fault_presence
+display_name: "Mapped fault presence"
+property:
+  name: "fault presence"
+  interpretation: "Binary indicator distinguishing mapped fault-trace points from augmented no-fault samples."
+  quantity_kind: categorical
+  unit: "boolean fault indicator"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Binary target derived from source fault points and deterministic no-fault augmentation."
+  spatial_support: "Surface point on a mapped trace or an explicitly generated no-fault location."
+  uncertainty: "Absence means no mapped fault under the augmentation procedure, not proof of geologic absence."
+dataset:
+  provenance: "Repository fault_points compilation and deterministic spatial augmentation."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/faults/README.md
+training_mapping:
+  target_col: is_fault
+  target_kind: categorical
+categories:
+  description: "Candidate labels are the source fault presence vocabulary."
+  definitions_file: category_definitions/fault_presence.yaml
+  definition_source: "Definitions are property-aware expansions of the exact labels in data/modalities/faults/README.md."
+audit:
+  status: verified
+  notes: []

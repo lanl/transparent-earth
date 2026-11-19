@@ -1,0 +1,99 @@
+schema_version: 1
+modality_id: macrostrat_environment
+definitions:
+  abyss siliciclastic marine: 'Macrostrat primary depositional-environment description: abyss siliciclastic marine.'
+  alluvial fan landscape non-marine: 'Macrostrat primary depositional-environment description: alluvial fan landscape non-marine.'
+  barrier bar siliciclastic marine: 'Macrostrat primary depositional-environment description: barrier bar siliciclastic marine.'
+  basinal carbonate marine: 'Macrostrat primary depositional-environment description: basinal carbonate marine.'
+  basinal siliciclastic marine: 'Macrostrat primary depositional-environment description: basinal siliciclastic marine.'
+  buildup or bioherm carbonate marine: 'Macrostrat primary depositional-environment description: buildup or bioherm carbonate
+    marine.'
+  channel fluvial non-marine: 'Macrostrat primary depositional-environment description: channel fluvial non-marine.'
+  channel lag fluvial non-marine: 'Macrostrat primary depositional-environment description: channel lag fluvial non-marine.'
+  coastal indet. siliciclastic marine: 'Macrostrat primary depositional-environment description: coastal indet. siliciclastic
+    marine.'
+  colluvial slope landscape non-marine: 'Macrostrat primary depositional-environment description: colluvial slope landscape
+    non-marine.'
+  deep subtidal indet. carbonate marine: 'Macrostrat primary depositional-environment description: deep subtidal indet. carbonate
+    marine.'
+  deep subtidal ramp carbonate marine: 'Macrostrat primary depositional-environment description: deep subtidal ramp carbonate
+    marine.'
+  deep subtidal shelf carbonate marine: 'Macrostrat primary depositional-environment description: deep subtidal shelf carbonate
+    marine.'
+  deep-water indet. siliciclastic marine: 'Macrostrat primary depositional-environment description: deep-water indet. siliciclastic
+    marine.'
+  delta front siliciclastic marine: 'Macrostrat primary depositional-environment description: delta front siliciclastic marine.'
+  delta plain fluvial non-marine: 'Macrostrat primary depositional-environment description: delta plain fluvial non-marine.'
+  delta plain siliciclastic marine: 'Macrostrat primary depositional-environment description: delta plain siliciclastic marine.'
+  deltaic indet. fluvial non-marine: 'Macrostrat primary depositional-environment description: deltaic indet. fluvial non-marine.'
+  deltaic indet. siliciclastic marine: 'Macrostrat primary depositional-environment description: deltaic indet. siliciclastic
+    marine.'
+  dune eolian non-marine: 'Macrostrat primary depositional-environment description: dune eolian non-marine.'
+  eolian indet. eolian non-marine: 'Macrostrat primary depositional-environment description: eolian indet. eolian non-marine.'
+  estuary/bay fluvial marine: 'Macrostrat primary depositional-environment description: estuary/bay fluvial marine.'
+  floodplain fluvial non-marine: 'Macrostrat primary depositional-environment description: floodplain fluvial non-marine.'
+  fluvial braided fluvial non-marine: 'Macrostrat primary depositional-environment description: fluvial braided fluvial non-marine.'
+  fluvial indet. fluvial non-marine: 'Macrostrat primary depositional-environment description: fluvial indet. fluvial non-marine.'
+  fluvial meandering fluvial non-marine: 'Macrostrat primary depositional-environment description: fluvial meandering fluvial
+    non-marine.'
+  fluvial-deltaic indet. fluvial non-marine: 'Macrostrat primary depositional-environment description: fluvial-deltaic indet.
+    fluvial non-marine.'
+  fluvial-lacustrine indet. fluvial non-marine: 'Macrostrat primary depositional-environment description: fluvial-lacustrine
+    indet. fluvial non-marine.'
+  foreshore siliciclastic marine: 'Macrostrat primary depositional-environment description: foreshore siliciclastic marine.'
+  glacial indet. glacial non-marine: 'Macrostrat primary depositional-environment description: glacial indet. glacial non-marine.'
+  ground moraine glacial non-marine: 'Macrostrat primary depositional-environment description: ground moraine glacial non-marine.'
+  inferred marine  marine: 'Macrostrat primary depositional-environment description: inferred marine  marine.'
+  interdistributary bay siliciclastic marine: 'Macrostrat primary depositional-environment description: interdistributary
+    bay siliciclastic marine.'
+  intrashelf/intraplatform reef carbonate marine: 'Macrostrat primary depositional-environment description: intrashelf/intraplatform
+    reef carbonate marine.'
+  karst indet. landscape non-marine: 'Macrostrat primary depositional-environment description: karst indet. landscape non-marine.'
+  lacustrine - large lacustrine non-marine: 'Macrostrat primary depositional-environment description: lacustrine - large lacustrine
+    non-marine.'
+  lacustrine - small lacustrine non-marine: 'Macrostrat primary depositional-environment description: lacustrine - small lacustrine
+    non-marine.'
+  lacustrine delta plain lacustrine non-marine: 'Macrostrat primary depositional-environment description: lacustrine delta
+    plain lacustrine non-marine.'
+  lacustrine deltaic indet. lacustrine non-marine: 'Macrostrat primary depositional-environment description: lacustrine deltaic
+    indet. lacustrine non-marine.'
+  lacustrine indet. lacustrine non-marine: 'Macrostrat primary depositional-environment description: lacustrine indet. lacustrine
+    non-marine.'
+  lagoonal siliciclastic marine: 'Macrostrat primary depositional-environment description: lagoonal siliciclastic marine.'
+  lagoonal/restricted shallow subtidal carbonate marine: 'Macrostrat primary depositional-environment description: lagoonal/restricted
+    shallow subtidal carbonate marine.'
+  levee fluvial non-marine: 'Macrostrat primary depositional-environment description: levee fluvial non-marine.'
+  loess eolian non-marine: 'Macrostrat primary depositional-environment description: loess eolian non-marine.'
+  marginal marine  marine: 'Macrostrat primary depositional-environment description: marginal marine  marine.'
+  marine  marine: 'Macrostrat primary depositional-environment description: marine  marine.'
+  mire/swamp landscape non-marine: 'Macrostrat primary depositional-environment description: mire/swamp landscape non-marine.'
+  non-marine  non-marine: 'Macrostrat primary depositional-environment description: non-marine  non-marine.'
+  offshore indet. carbonate marine: 'Macrostrat primary depositional-environment description: offshore indet. carbonate marine.'
+  offshore ramp carbonate marine: 'Macrostrat primary depositional-environment description: offshore ramp carbonate marine.'
+  offshore shelf carbonate marine: 'Macrostrat primary depositional-environment description: offshore shelf carbonate marine.'
+  offshore siliciclastic marine: 'Macrostrat primary depositional-environment description: offshore siliciclastic marine.'
+  open shallow subtidal carbonate marine: 'Macrostrat primary depositional-environment description: open shallow subtidal
+    carbonate marine.'
+  outwash plain glacial non-marine: 'Macrostrat primary depositional-environment description: outwash plain glacial non-marine.'
+  paralic indet. siliciclastic marine: 'Macrostrat primary depositional-environment description: paralic indet. siliciclastic
+    marine.'
+  perireef carbonate marine: 'Macrostrat primary depositional-environment description: perireef carbonate marine.'
+  peritidal carbonate marine: 'Macrostrat primary depositional-environment description: peritidal carbonate marine.'
+  platform/shelf-margin reef carbonate marine: 'Macrostrat primary depositional-environment description: platform/shelf-margin
+    reef carbonate marine.'
+  playa lacustrine non-marine: 'Macrostrat primary depositional-environment description: playa lacustrine non-marine.'
+  prodelta siliciclastic marine: 'Macrostrat primary depositional-environment description: prodelta siliciclastic marine.'
+  reef carbonate marine: 'Macrostrat primary depositional-environment description: reef carbonate marine.'
+  sand shoal carbonate marine: 'Macrostrat primary depositional-environment description: sand shoal carbonate marine.'
+  shallow subtidal carbonate marine: 'Macrostrat primary depositional-environment description: shallow subtidal carbonate
+    marine.'
+  shoreface siliciclastic marine: 'Macrostrat primary depositional-environment description: shoreface siliciclastic marine.'
+  slope carbonate marine: 'Macrostrat primary depositional-environment description: slope carbonate marine.'
+  slope siliciclastic marine: 'Macrostrat primary depositional-environment description: slope siliciclastic marine.'
+  submarine fan siliciclastic marine: 'Macrostrat primary depositional-environment description: submarine fan siliciclastic
+    marine.'
+  tidal flat siliciclastic marine: 'Macrostrat primary depositional-environment description: tidal flat siliciclastic marine.'
+  transition zone/lower shoreface siliciclastic marine: 'Macrostrat primary depositional-environment description: transition
+    zone/lower shoreface siliciclastic marine.'
+  weathering surface landscape non-marine: 'Macrostrat primary depositional-environment description: weathering surface landscape
+    non-marine.'

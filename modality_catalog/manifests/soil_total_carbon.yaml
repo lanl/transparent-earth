@@ -1,0 +1,28 @@
+schema_version: 1
+id: soil_total_carbon
+display_name: "Soil total carbon concentration"
+property:
+  name: "soil total carbon concentration"
+  interpretation: "Mass concentration of total carbon, including organic and inorganic carbon, in a sampled soil horizon."
+  quantity_kind: continuous
+  unit: "grams per kilogram"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "WoSIS TOTC laboratory measurement of total carbon by wet or dry combustion."
+  spatial_support: "Sampled soil horizon represented at the midpoint of its reported upper and lower depths."
+  uncertainty: "Analytical method, sample preparation, replicate variability, and positional uncertainty vary among source datasets; no single harmonized target-uncertainty value is supplied."
+dataset:
+  provenance: "ISRIC World Soil Information Service (WoSIS), December 2023 snapshot."
+  preprocessing:
+    - "Latitude and longitude are retained from the WoSIS profile and sampled-horizon depth is represented by the midpoint of its reported bounds."
+    - "The WoSIS value_avg field is used as the target while the original replicate values and method options are retained as source metadata."
+    - "Rows with invalid coordinates, depth intervals, or target values are removed; duplicate output rows are removed."
+  documentation:
+    - data/modalities/soil_total_carbon/README.md
+training_mapping:
+  target_col: soil_total_carbon_g_kg
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

@@ -1,0 +1,28 @@
+schema_version: 1
+id: ecm1_sediment_vp3
+display_name: ECM1 sediment layer 3 P-wave velocity
+property:
+  name: sediment layer 3 P-wave velocity
+  interpretation: Compressional-wave velocity assigned to sediment layer 3 in ECM1.
+  quantity_kind: continuous
+  unit: kilometer per second
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Modeled P-wave velocity for sediment layer 3 from the ECM1 sediment component.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: ECM1 does not provide a per-cell uncertainty field for this target.
+dataset:
+  provenance: ECM1 global crustal model and its merged auxiliary tables.
+  preprocessing:
+  - ECM1 base and auxiliary tables are merged by longitude and latitude.
+  - The ECM1_Sediments__SedVP3 field is selected without a value transformation.
+  - The model has no observation depth, so training fills the common depth field with zero.
+  documentation:
+  - data/modalities/ecm1/README.md
+training_mapping:
+  target_col: ECM1_Sediments__SedVP3
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

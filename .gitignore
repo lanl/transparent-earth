@@ -1,0 +1,16 @@
+__pycache__/
+.venv*/
+*.pyc
+/runs/
+/plots/
+/data/
+/sandro/data/
+/modality_catalog/cache/
+/paper_scripts/*/external_benchmarks.csv
+/paper_scripts/geothermal_figure/data/
+/paper_scripts/*/*.tex
+/paper_scripts/*/*.pdf
+/paper_scripts/*/*.png
+/paper_scripts/*/*.csv
+/paper_scripts/*/*.json
+/slurm-*.log

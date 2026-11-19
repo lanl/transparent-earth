@@ -1,0 +1,27 @@
+schema_version: 1
+id: usgs_cpt_sleeve_friction
+display_name: "USGS CPT sleeve friction"
+property:
+  name: "CPT sleeve friction"
+  interpretation: "Sleeve friction measured during cone penetration."
+  quantity_kind: continuous
+  unit: "kilopascal"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "USGS archived in-situ cone penetration tests."
+  spatial_support: "Measurement depth within a geolocated CPT sounding."
+  uncertainty: "Soil state, saturation, cone design, operator, and testing practice affect response."
+dataset:
+  provenance: "USGS data release 10.5066/P13M3WVY, CC0 1.0, accessed 2026-07-11."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/usgs_cpt_sleeve_friction/README.md
+training_mapping:
+  target_col: sleeve_friction_kpa
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

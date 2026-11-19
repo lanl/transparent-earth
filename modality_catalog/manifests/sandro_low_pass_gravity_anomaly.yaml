@@ -1,0 +1,29 @@
+schema_version: 1
+id: sandro_low_pass_gravity_anomaly
+display_name: "Sandro low-pass gravity anomaly grid"
+property:
+  name: "low-pass gravity anomaly"
+  interpretation: "Long-wavelength gravity-anomaly field supplied as a predictor for bathymetry modeling."
+  quantity_kind: continuous
+  unit: "source unit not documented"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Full supplied low-pass gravity-anomaly grid."
+  spatial_support: "Regular one-arc-minute global ocean-domain grid at source surface depth zero."
+  uncertainty: "Altimetry inversion, source gravity coverage, gridding, filtering, and undocumented units affect interpretation."
+dataset:
+  provenance: "Full raw_gravity_anomaly_low_pass.dat supplied by Sandro under /project/transparent_earth/sandro/bathymetry."
+  preprocessing:
+    - "The supplied low-pass values are retained without additional filtering or subsampling."
+    - "Finite coordinates and values are cast to float32; one output row represents one full-grid source point."
+  documentation:
+    - data/modalities/sandro_low_pass_gravity_anomaly/README.md
+training_mapping:
+  target_col: low_pass_gravity_anomaly
+  target_kind: continuous
+audit:
+  status: verified
+  notes:
+    - "The supplied source and accompanying plots do not state the numeric unit."
+    - The data provider confirmed mGal for the prepared low-pass gravity field.

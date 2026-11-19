@@ -1,0 +1,21 @@
+schema_version: 1
+modality_id: clinopyroxene_mineral_name
+definitions:
+  ACMITE: Acmite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  AEGIRINE: Aegirine, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  AUGITE: Augite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  CLINOENSTATITE: Clinoenstatite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  CLINOPYROXENE: unspecified clinopyroxene-group mineral in the GEOROC source nomenclature
+  CR-DIOPSIDE: Cr-Diopside, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  DIOPSIDE: Diopside, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  FASSAITE: Fassaite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  FE-DIOPSIDE: Fe-Diopside, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  FERROAUGITE: Ferroaugite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  FERROHEDENBERGITE: Ferrohedenbergite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  FERROPIGEONITE: Ferropigeonite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  HEDENBERGITE: Hedenbergite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  JADEITE: Jadeite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  OMPHACITE: Omphacite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  PIGEONITE: Pigeonite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  SALITE: Salite, retained as a distinct clinopyroxene mineral-name label from GEOROC
+  TITAN-AUGITE: Titan-Augite, retained as a distinct clinopyroxene mineral-name label from GEOROC

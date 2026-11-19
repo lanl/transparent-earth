@@ -1,0 +1,27 @@
+schema_version: 1
+id: macrostrat_unit_age
+display_name: "Macrostrat unit age"
+property:
+  name: "stratigraphic unit midpoint age"
+  interpretation: "Midpoint of the compiled top and bottom ages of a Macrostrat unit."
+  quantity_kind: continuous
+  unit: "million years"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Midpoint age derived from Macrostrat compiled unit age bounds."
+  spatial_support: "Modeled midpoint depth of a unit in a measured, drilled, or regional composite column."
+  uncertainty: "Chronostratigraphic bounds, unit correlation, and source-column interpretation vary."
+dataset:
+  provenance: "Macrostrat API v2 compiled units, projects 1–8, accessed 2026-07-10."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/macrostrat_unit_age/README.md
+training_mapping:
+  target_col: unit_age_ma
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

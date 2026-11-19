@@ -1,0 +1,20 @@
+schema_version: 1
+id: benchmark_neutron_porosity
+display_name: "Benchmark-well neutron porosity"
+property:
+  name: "downhole neutron porosity"
+  interpretation: "Neutron-derived formation porosity measured along FORCE and GeoLink benchmark wells."
+  quantity_kind: continuous
+  unit: "fraction"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Downhole neutron-porosity logging (source mnemonic NPHI)."
+  spatial_support: "Point observation at reported well latitude, longitude, and measured depth."
+  uncertainty: "Lithology, fluid, borehole conditions, tool calibration, and source QC affect values."
+dataset:
+  provenance: "Sandro processed FORCE 2020 and GeoLink benchmark well logs."
+  preprocessing: ["Source rows are retained to reproduce benchmark predictor context."]
+  documentation: [sandro/configs/lithology_FORCE.yaml, sandro/configs/lithology_GEOLINK.yaml]
+training_mapping: {target_col: neutron_porosity_fraction, target_kind: continuous}
+audit: {status: verified, notes: []}

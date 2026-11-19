@@ -1,0 +1,27 @@
+schema_version: 1
+id: gravity_anomaly
+display_name: "Global gravity anomaly"
+property:
+  name: "gravity anomaly"
+  interpretation: "Gravity-field anomaly on the source global regular grid."
+  quantity_kind: continuous
+  unit: "milligal"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Global gridded gravity-anomaly product."
+  spatial_support: "Global 0.1-degree grid-cell center at the surface."
+  uncertainty: "Resolution, source processing, and interpolation limit local interpretation."
+dataset:
+  provenance: "Repository global gravity-anomaly grid source."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/gravity_anomaly/README.md
+training_mapping:
+  target_col: gravity_anomaly_mgal
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

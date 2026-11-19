@@ -1,0 +1,20 @@
+schema_version: 1
+id: benchmark_compressional_slowness
+display_name: "Benchmark-well compressional slowness"
+property:
+  name: "compressional-wave interval transit time"
+  interpretation: "Compressional sonic slowness measured along FORCE and GeoLink benchmark wells."
+  quantity_kind: continuous
+  unit: "microsecond per foot"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Downhole compressional sonic logging (source mnemonic DTC)."
+  spatial_support: "Point observation at reported well latitude, longitude, and measured depth."
+  uncertainty: "Borehole conditions, cycle skipping, tool calibration, and source QC affect values."
+dataset:
+  provenance: "Sandro processed FORCE 2020 and GeoLink benchmark well logs."
+  preprocessing: ["Source rows are retained to reproduce benchmark predictor context."]
+  documentation: [sandro/configs/lithology_FORCE.yaml, sandro/configs/lithology_GEOLINK.yaml]
+training_mapping: {target_col: compressional_slowness_us_per_ft, target_kind: continuous}
+audit: {status: verified, notes: []}

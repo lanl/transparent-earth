@@ -1,0 +1,26 @@
+schema_version: 1
+id: swot_workshop_gravity_anomaly
+display_name: "SWOT workshop gravity anomaly"
+property:
+  name: "marine gravity anomaly"
+  interpretation: "SWOT-enhanced marine gravity anomaly supplied for bathymetry prediction."
+  quantity_kind: continuous
+  unit: "milligal"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Satellite-altimetry-derived SWOT gravity anomaly grid."
+  spatial_support: "Regular one-arc-minute near-global marine grid at source surface depth zero."
+  uncertainty: "Altimetry inversion, gridding, coastal coverage, and measurement noise affect values."
+dataset:
+  provenance: "Sandwell et al. SWOT Bathymetry Workshop public Figshare release, grav_SWOT_01.nc."
+  preprocessing:
+    - "Finite source-grid values are cast to float32 without further filtering or subsampling."
+  documentation:
+    - data/modalities/swot_workshop_bathymetry/README.md
+training_mapping:
+  target_col: gravity_anomaly
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

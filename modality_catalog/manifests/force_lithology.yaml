@@ -1,0 +1,24 @@
+schema_version: 1
+id: force_lithology
+display_name: "FORCE benchmark lithology"
+property:
+  name: "interpreted well lithology"
+  interpretation: "Lithofacies label assigned along FORCE 2020 benchmark wells."
+  quantity_kind: categorical
+  unit: "categorical lithology description"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Interpreted lithology labels paired with FORCE well logs."
+  spatial_support: "Point label at reported well latitude, longitude, and measured depth."
+  uncertainty: "Interpretive class boundaries and mixed lithologies are source dependent."
+dataset:
+  provenance: "Sandro processed FORCE lithology benchmark split."
+  preprocessing: ["Only the supplied training partition is used for training and context."]
+  documentation: [sandro/configs/lithology_FORCE.yaml]
+training_mapping: {target_col: lithology, target_kind: categorical}
+categories:
+  description: "Candidate labels are the exact FORCE benchmark lithology vocabulary."
+  definitions_file: category_definitions/force_lithology.yaml
+  definition_source: "Short property-aware expansions of source labels."
+audit: {status: verified, notes: []}

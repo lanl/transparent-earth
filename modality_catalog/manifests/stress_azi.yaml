@@ -1,0 +1,24 @@
+schema_version: 1
+id: stress_azi
+display_name: Maximum horizontal stress orientation
+property:
+  name: maximum horizontal stress azimuth
+  interpretation: Orientation of the maximum horizontal compressive stress axis.
+  quantity_kind: periodic
+  unit: degrees clockwise from north
+  value_transform: none
+  periodic_period: 180.0
+measurement:
+  method: Multiple stress-indicator methods compiled by the World Stress Map.
+  spatial_support: Point observation at reported depth, with axial orientation invariant under a 180-degree reversal.
+  uncertainty: Quality class and angular spread vary by record and are retained but not used in phase A.
+dataset:
+  provenance: World Stress Map Database Release 2025.
+  preprocessing:
+    - Coordinates and depths are standardized and depth is converted from kilometers to meters.
+    - Missing azimuths, sentinel azimuth 999, and negative depths are removed.
+  documentation: [data/modalities/stress/README.md]
+training_mapping: {target_col: AZI, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

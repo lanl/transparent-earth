@@ -1,0 +1,24 @@
+schema_version: 1
+id: fm_t_azimuth
+display_name: ISC focal-mechanism T-axis azimuth
+property:
+  name: tension-axis azimuth from a focal mechanism
+  interpretation: Horizontal azimuth of the principal tension axis reported for an earthquake focal mechanism.
+  quantity_kind: periodic
+  unit: degrees clockwise from north
+  value_transform: none
+  periodic_period: 360.0
+measurement:
+  method: Principal-axis orientation reported in an International Seismological Centre focal-mechanism solution.
+  spatial_support: Earthquake epicenter or centroid point at reported depth.
+  uncertainty: Author, solution type, and centroid status vary by record; angular uncertainty is not used in phase A.
+dataset:
+  provenance: International Seismological Centre focal-mechanism catalog from 1970 onward.
+  preprocessing:
+    - Required coordinates are retained, strings and numeric fields are normalized, and depth is converted from kilometers to meters.
+    - The source T-axis azimuth is preserved and modeled with a 360-degree period.
+  documentation: [data/modalities/focal_mechanism/README.md]
+training_mapping: {target_col: T_AZM, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

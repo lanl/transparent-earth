@@ -1,0 +1,29 @@
+schema_version: 1
+id: ecm1_rho1
+display_name: ECM1 crustal layer 1 density
+property:
+  name: crustal layer 1 density
+  interpretation: Density assigned to crustal layer 1 in the ECM1 model.
+  quantity_kind: continuous
+  unit: gram per cubic centimeter
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Crustal layer-1 density derived by ECM1 from P-wave velocity using the Brocher (2005) relation.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: ECM1 does not provide a per-cell uncertainty field for this target.
+dataset:
+  provenance: ECM1 global crustal model and its merged auxiliary tables.
+  preprocessing:
+  - ECM1 base and auxiliary tables are merged by longitude and latitude.
+  - The RHO1 field is selected without a value transformation.
+  - The model has no observation depth, so training fills the common depth field with zero.
+  documentation:
+  - data/modalities/ecm1/README.md
+training_mapping:
+  target_col: RHO1
+  target_kind: continuous
+audit:
+  status: verified
+  notes:
+  - Density is a modeled derivative of P-wave velocity rather than an independent measurement.

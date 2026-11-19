@@ -1,0 +1,24 @@
+schema_version: 1
+id: porosity
+display_name: Rock porosity
+property:
+  name: porosity
+  interpretation: Fraction of bulk geologic-material volume occupied by pore space when effective or total type is unspecified.
+  quantity_kind: continuous
+  unit: dimensionless fraction
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Heterogeneous laboratory, core, and field porosity records from compiled source tables.
+  spatial_support: Point or sample observation at reported depth.
+  uncertainty: Measurement method and porosity definition vary by source; this target excludes explicitly effective and total columns.
+dataset:
+  provenance: Compiled porosity source tables documented by the local AI-ready workflow.
+  preprocessing:
+    - Unspecified porosity is separated from explicitly effective and total porosity.
+    - Values outside zero to one, invalid coordinates, negative depths, and duplicates are removed.
+  documentation: [data/modalities/porosity/README.md]
+training_mapping: {target_col: porosity, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

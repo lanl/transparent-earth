@@ -1,0 +1,72 @@
+schema_version: 2
+training_config: configs/bigbase5/v06_force_cv/v06_force_cv_fold05_2node_materialized.yaml
+context_policy:
+  allowed_target_splits:
+  - train
+  - validation
+  forbidden_target_splits:
+  - test
+  intentional_predictor_overlap: allowed
+  duplicate_source_registration: forbidden
+  elevation_modality: excluded_from_training_and_evaluation
+benchmarks:
+  bottom_hole_temperature:
+    train_source: sandro/data/processed/bottom_hole_temperature_train.dat
+    test_source: sandro/data/processed/bottom_hole_temperature_test.dat
+    query_subset: all
+    metric: mae_celsius
+  geothermal_gradient_colombia:
+    test_source: sandro/data/processed/BHT_geothermal_gradient_Colombia.dat
+    training_policies:
+      legacy_complete_benchmark: all_rows_test_only
+      published_comparison: frozen_seed42_80_percent_development_only
+    model_query_depth_m: 1000.0
+    context_lookup_depth: test_source_depth
+    figure_subset:
+      method: pandas_sample
+      rows: 3000
+      random_state: 0
+    complete_subset: all
+    figure_metric: mae_celsius_per_km
+    metrics:
+    - mae_celsius_per_km
+    - rmse_celsius_per_km
+    published_comparison:
+      target_range_c_per_km:
+      - 14.87
+      - 43.8
+      test_fraction: 0.2
+      random_state: 42
+      paper_split_seed_status: not_disclosed_fixed_surrogate
+    colombia_gradient_text:
+      cache: modality_catalog/cache/bigbase2/benchmark-external-text.npz
+      description_suffix: ' Observation metadata. Data source: Colombia geothermal
+        benchmark. Depth reporting note: gradient paired with a measured borehole
+        temperature and depth.'
+      query: explicit_colombia_source_and_pairing_metadata
+      context: explicit_colombia_source_and_pairing_metadata
+    colombia_context:
+      source: sandro/data/processed/BHT_geothermal_gradient_Colombia.dat
+      count_policy: gradient_only_no_colombia_bht
+      distance_mode: ecef_latlon_depth
+      gradient_exact_query_row: excluded
+      other_test_rows: allowed
+      no_target_modalities: []
+      with_target_modalities:
+      - geothermal_gradient
+      model_depths:
+        geothermal_gradient: 1000.0
+  vertical_heat_flux:
+    train_source: sandro/data/processed/vertical_heat_flux_NGHF_africa_AB_paper_train.dat
+    test_source: sandro/data/processed/vertical_heat_flux_NGHF_africa_AB_paper_test.dat
+    query_subset: all
+    metric: rmse_mw_per_m2
+  force_lithology:
+    train_source: data/parquet/force_lithology_cv_fold05_trainval.parquet
+    test_source: data/modalities/force_lithology_cv/fold05_test.csv
+    figure_subset:
+      method: first_rows
+      rows: 1600
+      provenance: configured_validation_limit
+    complete_subset: all
+    metric: accuracy

@@ -1,0 +1,28 @@
+schema_version: 1
+id: soil_coarse_fragments_gravimetric
+display_name: "Soil coarse-fragment mass fraction"
+property:
+  name: "soil coarse-fragment mass fraction"
+  interpretation: "Gravimetric proportion of soil material larger than 2 millimeters."
+  quantity_kind: continuous
+  unit: "grams per 100 grams"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "WoSIS CFGR laboratory measurement of the mass proportion of soil material larger than 2 millimeters."
+  spatial_support: "Sampled soil horizon represented at the midpoint of its reported upper and lower depths."
+  uncertainty: "Analytical method, sample preparation, replicate variability, and positional uncertainty vary among source datasets; no single harmonized target-uncertainty value is supplied."
+dataset:
+  provenance: "ISRIC World Soil Information Service (WoSIS), December 2023 snapshot."
+  preprocessing:
+    - "Latitude and longitude are retained from the WoSIS profile and sampled-horizon depth is represented by the midpoint of its reported bounds."
+    - "The WoSIS value_avg field is used as the target while the original replicate values and method options are retained as source metadata."
+    - "Rows with invalid coordinates, depth intervals, or target values are removed; duplicate output rows are removed."
+  documentation:
+    - data/modalities/soil_coarse_fragments_gravimetric/README.md
+training_mapping:
+  target_col: coarse_fragments_mass_percent
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

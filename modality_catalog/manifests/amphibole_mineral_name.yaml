@@ -1,0 +1,36 @@
+schema_version: 1
+id: amphibole_mineral_name
+display_name: Amphibole mineral name
+property:
+  name: amphibole mineral classification
+  interpretation: Mineral-name classification reported for an analyzed amphibole grain.
+  quantity_kind: categorical
+  unit: categorical mineral name
+  value_transform: trimmed source text
+  periodic_period: null
+measurement:
+  method: Mineral-grain description reported in the GEOROC Minerals amphibole compilation.
+  spatial_support: Analyzed mineral grain at the midpoint of reported coordinate bounds and, when available,
+    drilling-depth bounds.
+  uncertainty: Classification conventions and reporting detail vary among contributed studies; no harmonized
+    per-row classification uncertainty is supplied.
+dataset:
+  provenance: GEOROC Minerals amphibole compilation, version 10.0.
+  preprocessing:
+  - Coordinate-bound midpoints are used for latitude and longitude.
+  - Drilling-depth bounds are represented by their midpoint when available; otherwise the specimen is
+    placed at local surface depth zero.
+  - Blank targets and rows with invalid coordinates or depths are removed.
+  documentation:
+  - data/modalities/amphibole_mineral_name/README.md
+training_mapping:
+  target_col: amphibole_mineral_name
+  target_kind: categorical
+categories:
+  description: Mineral names and source nomenclature reported for amphibole grains in GEOROC.
+  definitions_file: category_definitions/amphibole_mineral_name.yaml
+audit:
+  status: verified
+  notes:
+  - Source mineral nomenclature is retained without silently merging group names, legacy names, or compositional
+    variants.

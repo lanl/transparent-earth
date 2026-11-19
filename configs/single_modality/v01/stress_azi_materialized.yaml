@@ -1,0 +1,206 @@
+seed: 1
+data:
+  depth_normalization_clip: 8.0
+  table_cache:
+    path: data/table_cache/single-modality-v01-stress_azi.joblib
+    rank_local_hot_arrays: false
+  target_context_points:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  context_points_per_modality: 0
+  local_context_pool_multiplier:
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  local_context_selection_probs:
+    nearest: 0.9
+    random: 0.1
+    farthest: 0.0
+  target_local_context_selection_probs:
+    nearest: 1.0
+    random: 1.0
+    farthest: 1.0
+  train_fraction: 0.9
+  modality_drop_prob: 0.0
+  target_modality_drop_prob: 0.45
+  random_global_context_prob: 0.1
+  train_samples_per_epoch: 1000000
+  val_samples: 100000
+  modalities:
+  - name: stress_azi
+    path: data/parquet/stress_AI_ready.parquet
+    target_col: AZI
+    target_kind: continuous
+    target_encoding: two_hot
+    context_encoding: two_hot
+    lat_col: lat
+    lon_col: lon
+    depth_col: depth_m
+    n_bins: 180
+    bin_strategy: linear
+    bin_range:
+    - 0.0
+    - 180.0
+    periodic_period: 180.0
+    loss_weight: 1.0
+    test_rectangle:
+      lat_min: 7.0
+      lat_max: 84.0
+      lon_min: -180.0
+      lon_max: -50.0
+  query_weight_alpha: 0.375
+  block_split_fractions:
+    train: 0.9
+    val: 0.05
+    test: 0.05
+  spatial_index:
+    backend: node_local_service
+    service_processes: 32
+    threads_per_process: 8
+    include_eval_indexes: true
+    startup_timeout_seconds: 1800
+  split_kind: block
+model:
+  continuous_decoder: task_specific
+  periodic_decoder: shared_discrete
+  categorical_decoder: task_specific
+  context_value_encoders:
+    categorical: shared_index
+  category_candidates:
+    projected_candidate_normalization: l2
+    encoder: embeddinggemma-2
+    catalog: modality_catalog
+    cache: modality_catalog/cache/bigbase5-v05-no-prefix/embeddinggemma-2-categories.npz
+  modality_representation: text
+  static_text:
+    enabled: true
+    encoder: embeddinggemma-2
+    cache: modality_catalog/cache/bigbase5-v05-no-prefix/embeddinggemma-2.npz
+    catalog: modality_catalog
+    projection: linear
+    row_metadata:
+      enabled: true
+      query: recorded
+      catalog: modality_catalog/row_metadata.yaml
+      cache: modality_catalog/cache/single-modality-v01-stress_azi/embeddinggemma-2-row-metadata.npz
+  d_model: 256
+  n_heads: 8
+  n_layers: 8
+  pe_scales: 16
+  instance_centering: true
+  instance_rotation: true
+  dropout: 0.0
+  encoder_initialization:
+    independent_layers: true
+    residual_projection_scale: inverse_sqrt_2x_layers
+    zero_residual_projection_biases: true
+  separate_periodic_value_embedding: true
+  geometry_encoding: spherical_log_map
+  absolute_query_latitude_scope: query_token
+eval:
+  primary_benchmark: blocked_full_context
+  enabled_benchmarks:
+  - blocked_full_context
+  shard_across_ranks: true
+  compute_ks: false
+training:
+  save_modality_checkpoints: false
+  early_stopping_patience: 20
+  precision: bfloat16
+  float32_matmul_precision: high
+  compile: true
+  compile_mode: default
+  ddp_num_workers: 16
+  num_workers: 24
+  parallel_eval: true
+  epochs: 1000
+  global_batch_size: 256
+  eval_batch_size: 32
+  lr: 0.0002
+  weight_decay: 0.01
+  max_grad_norm: 10.0
+  log_every: 100
+  find_unused_parameters: true
+  bad_batch_logging: false
+  lr_schedule:
+    warmup_steps: 1000
+    warmup_start_lr: 1.0e-05
+    plateau_patience: 6
+    plateau_factor: 0.5
+    plateau_threshold: 0.0
+    min_lr: 1.25e-05
+  checkpoint_every: 10
+  adaptive_query_sampling:
+    patience: 20
+    factor: 0.5
+    min_multiplier: 0.125
+  init_checkpoint: null
+  init_checkpoint_strict: true
+  init_checkpoint_allow_appended_modalities: false
+  branch_checkpoint: null
+log_dir: runs/single_modality/v01/stress_azi

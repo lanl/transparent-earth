@@ -1,0 +1,26 @@
+schema_version: 1
+id: swot_workshop_low_pass_topography
+display_name: "SWOT workshop low-pass topography"
+property:
+  name: "low-pass seafloor topography"
+  interpretation: "Long-wavelength bathymetry/topography supplied as a predictor in the workshop release."
+  quantity_kind: continuous
+  unit: "meter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Published low-pass topography grid used by the workshop models."
+  spatial_support: "Regular one-arc-minute near-global marine grid at source surface depth zero."
+  uncertainty: "Source bathymetry, gridding, vertical datum, and low-pass filtering affect values."
+dataset:
+  provenance: "Sandwell et al. SWOT Bathymetry Workshop public Figshare release, topo_low.nc."
+  preprocessing:
+    - "Finite source-grid values are cast to float32 without further filtering or subsampling."
+  documentation:
+    - data/modalities/swot_workshop_bathymetry/README.md
+training_mapping:
+  target_col: low_pass_topography_m
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

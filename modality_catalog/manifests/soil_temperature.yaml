@@ -1,0 +1,24 @@
+schema_version: 1
+id: soil_temperature
+display_name: Soil temperature
+property:
+  name: modeled soil temperature
+  interpretation: Soil-layer temperature from a land-surface model at a single three-hour timestamp.
+  quantity_kind: continuous
+  unit: degree Celsius
+  value_transform: Kelvin converted to degrees Celsius by subtracting 273.15
+  periodic_period: null
+measurement:
+  method: GLDAS 2.1 Noah land-surface model output rather than a direct field measurement.
+  spatial_support: Quarter-degree grid cell and one of four soil layers represented at its midpoint depth.
+  uncertainty: Model and forcing uncertainty is not supplied as a per-row field in the current table.
+dataset:
+  provenance: NASA GSFC GLDAS 2.1 Noah output for 2025-05-31 at 21:00 UTC.
+  preprocessing:
+    - Four soil-temperature layers are converted from a gridded NetCDF file to a long table.
+    - Fill values and non-finite values are removed.
+  documentation: [data/modalities/soil_temperature/README.md]
+training_mapping: {target_col: soil_temperature_C, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

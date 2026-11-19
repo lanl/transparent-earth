@@ -1,0 +1,29 @@
+[project]
+  name = "transparent-earth"
+  version = "0.1.0"
+  requires-python = ">=3.12"
+  dependencies = [
+      "numpy",
+      "matplotlib",
+      "pandas",
+      "pyarrow",
+      "pykdtree",
+      "h3>=4.5,<5",
+      "joblib",
+      "scikit-learn",
+      "torch",
+      "pyyaml",
+      "tensorboard",
+      "cartopy",
+      "shapely",
+      "netCDF4",
+      "lasio>=0.32",
+      "nvcl-kit>=1.3.0",
+]
+
+[project.optional-dependencies]
+modality-embeddings = [
+    "sentence-transformers==6.1.0",
+    "transformers==5.19.0",
+    "torchvision==0.27.0",
+]

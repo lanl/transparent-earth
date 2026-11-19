@@ -1,0 +1,24 @@
+schema_version: 1
+id: bht_temperature
+display_name: Bottom-hole temperature
+property:
+  name: subsurface temperature
+  interpretation: Temperature reported at or near the bottom of a borehole.
+  quantity_kind: continuous
+  unit: degree Celsius
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Borehole temperature measurements combined from regional source databases.
+  spatial_support: Point observation at the reported borehole depth.
+  uncertainty: Measurement conditions and equilibration corrections vary by source and are not represented in the current target.
+dataset:
+  provenance: Consolidated United States, United Kingdom, Canada, and Australia bottom-hole-temperature tables.
+  preprocessing:
+    - Regional tables are standardized and concatenated with a source database label.
+    - Training removes rows with missing or invalid coordinates, depth, or temperature.
+  documentation: [data/modalities/bht_temperature/README.md]
+training_mapping: {target_col: bht, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

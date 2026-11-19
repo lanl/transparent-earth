@@ -1,0 +1,27 @@
+schema_version: 1
+id: elevation
+display_name: "Global surface elevation"
+property:
+  name: "surface elevation"
+  interpretation: "Elevation of the ice surface or solid Earth relief relative to sea level."
+  quantity_kind: continuous
+  unit: "meter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "ETOPO1 Ice Surface global relief grid."
+  spatial_support: "Global gridded surface cell."
+  uncertainty: "Grid resolution and source-data coverage limit local accuracy."
+dataset:
+  provenance: "NOAA ETOPO1 Ice Surface global relief grid."
+  preprocessing:
+    - "The local converter retains finite valid coordinates, depth, and target values after documented property-specific QC."
+    - "One output row represents one retained source observation or grid point."
+  documentation:
+    - data/modalities/elevation/README.md
+training_mapping:
+  target_col: elevation_m
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

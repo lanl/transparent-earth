@@ -1,0 +1,44 @@
+schema_version: 1
+id: basin_age
+display_name: Sedimentary basin age
+property:
+  name: sedimentary basin age
+  interpretation: Geologic period associated with a mapped sedimentary basin polygon.
+  quantity_kind: categorical
+  unit: categorical geologic period
+  value_transform: source polygon label with missing coverage mapped to Unknown
+  periodic_period: null
+measurement:
+  method: Spatial join of a revised global sedimentary-basin polygon map to a regular grid.
+  spatial_support: Basin polygon sampled on a global 0.1-degree grid; model depth is filled with zero.
+  uncertainty: Boundary and classification uncertainty from the source map is not quantified per grid cell.
+dataset:
+  provenance: Evenick 2021 revised global sedimentary basin map.
+  preprocessing:
+    - Basin polygons are reprojected to geographic coordinates and sampled on a 0.1-degree grid.
+    - Cells outside mapped basins receive the Unknown class.
+  documentation: [data/modalities/basin/README.md]
+training_mapping: {target_col: basin_age, target_kind: categorical}
+categories:
+  description: Named geologic periods or broad eras assigned to basin polygons; Unknown means no mapped basin age.
+  definitions:
+    Proterozoic: Proterozoic age
+    Cambrian: Cambrian period
+    Ordovician: Ordovician period
+    Silurian: Silurian period
+    Devonian: Devonian period
+    Mississippian: Mississippian subperiod
+    Pennsylvanian: Pennsylvanian subperiod
+    Permian: Permian period
+    Triassic: Triassic period
+    Jurassic: Jurassic period
+    Cretaceous: Cretaceous period
+    Paleocene: Paleocene epoch
+    Eocene: Eocene epoch
+    Oligocene: Oligocene epoch
+    Miocene: Miocene epoch
+    Pliocene: Pliocene epoch
+    Unknown: no mapped basin age
+audit:
+  status: verified
+  notes: []

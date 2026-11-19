@@ -1,0 +1,28 @@
+schema_version: 1
+id: ecm1_rhon
+display_name: ECM1 uppermost-mantle density
+property:
+  name: uppermost-mantle density
+  interpretation: Density assigned to the top of the mantle in the ECM1 model.
+  quantity_kind: continuous
+  unit: gram per cubic centimeter
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Modeled uppermost-mantle density from the ECM1 base grid.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: ECM1 does not provide a per-cell uncertainty field for this target.
+dataset:
+  provenance: ECM1 global crustal model and its merged auxiliary tables.
+  preprocessing:
+  - ECM1 base and auxiliary tables are merged by longitude and latitude.
+  - The RHON field is selected without a value transformation.
+  - The model has no observation depth, so training fills the common depth field with zero.
+  documentation:
+  - data/modalities/ecm1/README.md
+training_mapping:
+  target_col: RHON
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

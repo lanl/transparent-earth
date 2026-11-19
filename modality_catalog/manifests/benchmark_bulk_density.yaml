@@ -1,0 +1,20 @@
+schema_version: 1
+id: benchmark_bulk_density
+display_name: "Benchmark-well bulk density"
+property:
+  name: "downhole formation bulk density"
+  interpretation: "Bulk density measured along FORCE and GeoLink benchmark wells."
+  quantity_kind: continuous
+  unit: "gram per cubic centimeter"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Downhole density logging (source mnemonic RHOB)."
+  spatial_support: "Point observation at reported well latitude, longitude, and measured depth."
+  uncertainty: "Borehole conditions, tool calibration, and source QC affect values."
+dataset:
+  provenance: "Sandro processed FORCE 2020 and GeoLink benchmark well logs."
+  preprocessing: ["Source rows are retained to reproduce benchmark predictor context."]
+  documentation: [sandro/configs/lithology_FORCE.yaml, sandro/configs/lithology_GEOLINK.yaml]
+training_mapping: {target_col: bulk_density_g_cm3, target_kind: continuous}
+audit: {status: verified, notes: []}

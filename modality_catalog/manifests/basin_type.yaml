@@ -1,0 +1,36 @@
+schema_version: 1
+id: basin_type
+display_name: Sedimentary basin tectonic type
+property:
+  name: sedimentary basin tectonic type
+  interpretation: Tectonic classification assigned to a mapped sedimentary basin.
+  quantity_kind: categorical
+  unit: categorical basin type
+  value_transform: source polygon label with missing coverage mapped to Unknown
+  periodic_period: null
+measurement:
+  method: Spatial join of a revised global sedimentary-basin polygon map to a regular grid.
+  spatial_support: Basin polygon sampled on a global 0.1-degree grid; model depth is filled with zero.
+  uncertainty: Boundary and classification uncertainty from the source map is not quantified per grid cell.
+dataset:
+  provenance: Evenick 2021 revised global sedimentary basin map.
+  preprocessing:
+    - Basin polygons are reprojected to geographic coordinates and sampled on a 0.1-degree grid.
+    - Cells outside mapped basins receive the Unknown class.
+  documentation: [data/modalities/basin/README.md]
+training_mapping: {target_col: basin_type, target_kind: categorical}
+categories:
+  description: Tectonic settings of sedimentary basins; Unknown means no mapped classification.
+  definitions:
+    Backarc - Marginal Sea: back-arc or marginal-sea basin
+    Fold and Thrust Belt: basin associated with a fold-and-thrust belt
+    Forearc: basin between a volcanic arc and trench
+    Foreland: basin adjacent to an orogenic load
+    Intracratonic: basin within a stable craton
+    Passive Margin: basin along a passive continental margin
+    Rift: extensional rift basin
+    Strike-Slip: basin associated with strike-slip deformation
+    Unknown: no mapped basin type
+audit:
+  status: verified
+  notes: []

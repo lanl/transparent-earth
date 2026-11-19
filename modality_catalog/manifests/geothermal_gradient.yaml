@@ -1,0 +1,24 @@
+schema_version: 1
+id: geothermal_gradient
+display_name: Geothermal gradient
+property:
+  name: geothermal gradient
+  interpretation: Rate at which subsurface temperature increases with depth.
+  quantity_kind: continuous
+  unit: base-10 logarithm of degrees Celsius per kilometer
+  value_transform: base-10 logarithm of positive geothermal-gradient values
+  periodic_period: null
+measurement:
+  method: Published well and regional geothermal-gradient estimates compiled by Kolawole and Evenick.
+  spatial_support: Point location with a fixed 1000 meter placeholder depth because per-row measurement depth is unavailable.
+  uncertainty: Source-specific uncertainty is not standardized in the current target.
+dataset:
+  provenance: Kolawole and Evenick 2023 global geothermal-gradient compilation.
+  preprocessing:
+    - Invalid coordinates, missing values, and exact duplicates are removed.
+    - Nonpositive raw gradients have no logarithmic target and are excluded by training.
+  documentation: [data/modalities/geothermal_gradient/README.md]
+training_mapping: {target_col: log10_geothermal_gradient_C_per_km, target_kind: continuous}
+audit:
+  status: verified
+  notes: []

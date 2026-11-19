@@ -1,0 +1,60 @@
+{
+  "generator": "built-in image_gen",
+  "textures": [
+    {
+      "name": "sandstone",
+      "path": "exec-f4907d36-c8a3-4b91-bf6f-15da81442b5a.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Sandstone: warm buff and ochre cemented rounded quartz sand grains, clearly visible granular texture."
+    },
+    {
+      "name": "sandstone_shale",
+      "path": "exec-94465da7-fad7-4e6d-9e6e-1726cb38137b.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Interbedded sandstone and shale: alternating thin irregular horizontal layers of buff granular sandstone and dark charcoal finely laminated shale."
+    },
+    {
+      "name": "shale",
+      "path": "exec-e1657c3e-e580-4177-942f-3d2a5f397649.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Shale: dark slate gray fine-grained sedimentary rock with distinct closely spaced horizontal fissile laminations."
+    },
+    {
+      "name": "marl",
+      "path": "exec-7c17eab3-7505-478a-80a9-28af96c8df11.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Marl: muted olive gray earthy fine-grained calcareous clay rock, mottled soft crumbly texture."
+    },
+    {
+      "name": "limestone",
+      "path": "exec-d1abc3a8-f51a-4a96-b92d-f6fe16397855.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Limestone: pale warm gray dense carbonate rock with small fossil shell fragments and subtle irregular darker seams."
+    },
+    {
+      "name": "chalk",
+      "path": "exec-a8370051-50db-4136-98d0-68e21f657601.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Chalk: bright off-white powdery fine-grained porous chalk rock, delicate soft pitted texture."
+    },
+    {
+      "name": "dolomite",
+      "path": "exec-54ad9ca7-e61e-4ab7-80a4-14972decd19b.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Dolomite: dusty rose beige carbonate rock with interlocking sugary rhombic crystals and subtle angular cleavage."
+    },
+    {
+      "name": "coal",
+      "path": "exec-cda2bde8-9ce7-4882-8491-aec0d10f0471.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Coal: near-black coal with irregular angular fractures and restrained glossy charcoal highlights."
+    },
+    {
+      "name": "tuff",
+      "path": "exec-fbc2e17e-5569-4948-a35d-6a7902f347cc.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Tuff: muted reddish brown volcanic ash rock containing visible angular pale pumice fragments and dark lithic specks."
+    },
+    {
+      "name": "anhydrite",
+      "path": "exec-095b1dbf-3d43-4208-b800-125f96c0e5e7.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Anhydrite: cool light blue-gray evaporite rock with dense interlocking fine bladed crystals and pale veins."
+    },
+    {
+      "name": "halite",
+      "path": "exec-3473e794-ebec-4dc8-b86f-3339b84e333f.png",
+      "prompt": "Use case: scientific-educational. Asset type: seamless rock material texture tile for filling narrow lithology columns in a scientific well-log plot. Generate one square full-frame photorealistic close-up texture of a flat cut rock surface. Orthographic view, uniform diffuse lighting, natural subdued mineral colors, clearly readable characteristic texture at small scale, fine-to-medium features distributed throughout. Entire image is rock, seamless tile edges, no specimen outline, no background, no labels, no text, no scale bar, no watermark, no dramatic shadows. Illustrative material, not an actual well specimen. Halite: pale translucent pinkish salt rock with recognizable interlocking cubic crystals and square cleavage boundaries."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+schema_version: 1
+id: swot_workshop_band_pass_gravity
+display_name: "SWOT workshop band-pass gravity anomaly"
+property:
+  name: "band-pass marine gravity anomaly"
+  interpretation: "Band-pass-filtered SWOT gravity anomaly sampled for bathymetry prediction."
+  quantity_kind: continuous
+  unit: "milligal"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Published band-pass gravity product evaluated on the workshop topography grid."
+  spatial_support: "Regular one-arc-minute near-global marine grid at source surface depth zero."
+  uncertainty: "Gravity inversion, gridding, filter response, and coastal coverage affect values."
+dataset:
+  provenance: "Sandwell et al. SWOT Bathymetry Workshop public Figshare release, grav_on_topo.nc."
+  preprocessing:
+    - "The supplied filtered values are cast to float32 without additional filtering or subsampling."
+  documentation:
+    - data/modalities/swot_workshop_bathymetry/README.md
+training_mapping:
+  target_col: band_pass_gravity_anomaly
+  target_kind: continuous
+audit:
+  status: verified
+  notes: []

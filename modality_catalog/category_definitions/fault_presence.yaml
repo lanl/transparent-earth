@@ -1,0 +1,5 @@
+schema_version: 1
+modality_id: fault_presence
+definitions:
+  'False': An augmented comparison sample not located on a source fault trace.
+  'True': A mapped or augmented sample located on a source fault trace.

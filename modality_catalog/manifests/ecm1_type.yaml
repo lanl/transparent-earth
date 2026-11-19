@@ -1,0 +1,38 @@
+schema_version: 1
+id: ecm1_type
+display_name: ECM1 crustal tectonic type
+property:
+  name: crustal tectonic type
+  interpretation: Tectonic class assigned to a cell in the ECM1 global crustal model.
+  quantity_kind: categorical
+  unit: categorical crustal type code
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: Classification in the ECM1 global crustal model.
+  spatial_support: Global one-degree square represented at zero model depth.
+  uncertainty: Classification and model uncertainty are not provided as per-cell uncertainty fields.
+dataset:
+  provenance: ECM1 global crustal model and its crustal-type table.
+  preprocessing:
+    - ECM1 base and auxiliary tables are merged by longitude and latitude.
+    - The model has no true observation depth, so training fills the common depth field with zero.
+  documentation: [data/modalities/ecm1/README.md]
+training_mapping: {target_col: Type, target_kind: categorical}
+categories:
+  description: ECM1 tectonic environment codes.
+  definitions:
+    SOCE: normal oceanic crust
+    MORB: mid-ocean ridge
+    LIPS: oceanic large igneous province
+    COMA: continental margin
+    EXCT: extended continental crust
+    SHLD: continental shield
+    ORON: orogen
+    PLAT: platform
+    BASN: basin
+    IARC: island arc
+    COAR: continental arc
+audit:
+  status: verified
+  notes: []

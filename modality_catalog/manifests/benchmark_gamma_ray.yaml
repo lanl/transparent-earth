@@ -1,0 +1,20 @@
+schema_version: 1
+id: benchmark_gamma_ray
+display_name: "Benchmark-well gamma ray"
+property:
+  name: "downhole natural gamma-ray response"
+  interpretation: "Total natural gamma-ray response measured along FORCE and GeoLink benchmark wells."
+  quantity_kind: continuous
+  unit: "API gamma-ray unit"
+  value_transform: none
+  periodic_period: null
+measurement:
+  method: "Downhole gamma-ray logging (source mnemonic GR)."
+  spatial_support: "Point observation at reported well latitude, longitude, and measured depth."
+  uncertainty: "Tool calibration, casing, borehole conditions, and source QC vary by well."
+dataset:
+  provenance: "Sandro processed FORCE 2020 and GeoLink benchmark well logs."
+  preprocessing: ["Source rows are retained to reproduce benchmark predictor context."]
+  documentation: [sandro/configs/lithology_FORCE.yaml, sandro/configs/lithology_GEOLINK.yaml]
+training_mapping: {target_col: gamma_ray_api, target_kind: continuous}
+audit: {status: verified, notes: []}
