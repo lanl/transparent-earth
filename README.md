@@ -24,23 +24,25 @@ Set `HF_NAMESPACE` to the publishing account or organization. The installer chec
 
 ## Train
 
-The four-node run is the main checkpoint and FORCE fold 1. Prepare it first in a high-memory allocation with a GPU. Add `--dry-run` to check source tables and preview cache construction. Add `--offline` if the encoder is already cached.
+Use the [two-node Slurm script](configs/bigbase5/v06_2node.slurm) for the main v06 model. This checkpoint also serves as FORCE fold 1. From the repository root, prepare the data in a high-memory allocation with a GPU, then submit the training job. Add `--dry-run` to preview preparation or `--offline` if the encoder is already cached.
 
 ```bash
 base=configs/bigbase5/v06_4node_materialized.yaml
 uv run --no-sync python scripts/prepare_training_data.py --config "$base" --device cuda
-sbatch configs/bigbase5/v06_4node.slurm
+sbatch configs/bigbase5/v06_2node.slurm
 ```
 
-The original main launch uses 4 nodes with 8 H100 GPUs each, global batch size 256, and 220 GB of host RAM per GPU. Adapt Slurm resource names and wall time to the cluster. The launcher writes to `runs/bigbase5/v06_4node/`. The evaluation scripts read the trained `best.pt` and saved `config.yaml` from the corresponding run directory.
+The two-node job uses 16 GPUs with 16 examples per GPU, for a global batch of 256. It shares the training config and output directory `runs/bigbase5/v06_4node/` with the [original four-node launcher](configs/bigbase5/v06_4node.slurm), so either launcher produces the checkpoint where the paper scripts expect it. Choose one launcher per checkout.
 
-| Training family | Config directory | Runs |
-| --- | --- | ---: |
-| Main v06 | `configs/bigbase5` | 1 |
-| FORCE folds 2–5 | `configs/bigbase5/v06_force_cv` | 4 |
-| Single-modality models | `configs/single_modality/v01` | 4 |
-| All modalities as context, one prediction target | `configs/multimodal_single_target/bigbase5_v06` | 4 |
-| Adaptive sampling, uniform sampling and modality-text ablations | `configs/bigbase5` (v08–v10) | 3 |
+All training scripts request one Slurm task per node, 104 CPUs per task, eight `nvidia_h100_80gb_hbm3` GPUs per node, 220 GB of host memory per GPU, and eight hours. The node counts below follow the corresponding HPC launchers.
+
+| Training family | Slurm scripts | Nodes per run | Runs |
+| --- | --- | ---: | ---: |
+| Main v06 and FORCE fold 1 | [v06 two-node launcher](configs/bigbase5/v06_2node.slurm) | 2 | 1 |
+| FORCE folds 2–5 | [One launcher per fold](configs/bigbase5/v06_force_cv) | 2 | 4 |
+| Single-modality models | [One launcher per target](configs/single_modality/v01) | 1 | 4 |
+| All modalities as context, one prediction target | [One launcher per target](configs/multimodal_single_target/bigbase5_v06) | 1 | 4 |
+| Training ablations | [v08](configs/bigbase5/v08_4node_v06_ablation_no_adaptive_query_sampling.slurm), [v09](configs/bigbase5/v09_4node_v06_ablation_uniform_query_sampling.slurm), [v10](configs/bigbase5/v10_4node_v06_ablation_no_modality_text.slurm) | 4 | 3 |
 
 To prepare and submit the other 15 runs, use Bash in the same environment. Preparation is sequential because multiple runs share caches.
 
