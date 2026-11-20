@@ -14,7 +14,7 @@ for launcher in configs/bigbase5/v06_2node.slurm \
                 configs/bigbase5/v06_force_cv/*.slurm \
                 configs/single_modality/v01/*.slurm \
                 configs/multimodal_single_target/bigbase5_v06/*.slurm \
-                configs/bigbase5/v{08,09,10}*.slurm; do
+                configs/bigbase5/v{09,10}*.slurm; do
     dependency="afterok:$prep_ids"
     for segment in 1 2 3 4; do
         job=$(sbatch --parsable --nodes=2 --kill-on-invalid-dep=yes \
