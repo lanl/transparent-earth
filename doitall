@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Set up on the frontend and queue preparation, training, and paper evaluation.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+./reproduction/01_frontend.sh
+prep=$(sbatch --parsable reproduction/02_prepare.slurm)
+echo "Preparation job: $prep"
+
+final_jobs=$(./reproduction/03_submit_training.sh "$prep")
+paper=$(sbatch --parsable --kill-on-invalid-dep=yes \
+    --dependency="afterok:$final_jobs" reproduction/04_paper.slurm)
+echo "Paper evaluation job: $paper"

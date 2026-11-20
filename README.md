@@ -2,6 +2,16 @@
 
 Train the Transparent Earth v06 models and reproduce the paper’s figures and tables. Run the four commands below in Bash from the root of this checkout on the frontend. Use a shared filesystem for the checkout, Python environment, encoder cache, and run directories.
 
+## Run everything
+
+From the checkout root on the frontend, run:
+
+```bash
+./doitall
+```
+
+[doitall](doitall) uses the data and encoder settings described below. It completes frontend setup, queues GPU preparation, training and paper evaluation, prints the job IDs, and returns. Slurm runs the queued jobs in dependency order. To submit the stages individually, use the commands below.
+
 ## Four-step reproduction
 
 ```bash
