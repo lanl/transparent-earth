@@ -238,15 +238,31 @@ def cache_benchmark(args, runs):
     work = args.output / 'cache/test_single'
     work.mkdir(parents=True, exist_ok=True)
     query_path = BASELINE / 'bht_queries.parquet'
-    copyfile(query_path, work / query_path.name)
     options = SimpleNamespace(output=work, devices=args.devices, batch_size=args.test_batch_size)
-    stage(options, 'single', single_run, ['bht'], other_context=0, target_context=32)
     paths = [work / f'single_bht_{i}.parquet' for i in range(len(args.devices.split(',')))]
+    inputs = dict(model=inputs_for(args, 'single', single_run), queries=fingerprint(query_path),
+                  workers=len(paths), batch_size=options.batch_size,
+                  implementation=[fingerprint(ROOT / 'plotting' / name) for name in
+                                  ('compare_single_modality_benchmarks.py', 'analyze_bigbase5_modality_attention.py')])
+    manifest_path = work / 'shards.json'
+    try:
+        manifest = json.loads(manifest_path.read_text())
+        reusable = manifest['inputs'] == inputs and all(
+            artifact_matches(path, manifest['outputs'][path.name]) for path in paths)
+    except (OSError, KeyError, TypeError, ValueError):
+        reusable = False
+    if not reusable:
+        copyfile(query_path, work / query_path.name)
+        stage(options, 'single', single_run, ['bht'], other_context=0, target_context=32)
     frame = pd.concat(pd.read_parquet(path) for path in paths).sort_values('query_id')
     query = pd.read_parquet(query_path)
     np.testing.assert_array_equal(frame.query_id, np.arange(len(query)))
     for col in ('lat', 'lon', 'depth', 'observed'):
         np.testing.assert_array_equal(frame[col], query[col])
+    if not reusable:
+        temporary = manifest_path.with_suffix('.tmp')
+        temporary.write_text(json.dumps(dict(inputs=inputs, outputs={p.name: fingerprint(p) for p in paths})))
+        temporary.replace(manifest_path)
     count = len(query)
     scores = {'single': float(np.abs(frame.prediction - frame.observed).mean())}
     provenance = [fingerprint(single_run / 'best.pt'), fingerprint(query_path),
