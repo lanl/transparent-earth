@@ -1626,18 +1626,6 @@ def run_evaluation(args: argparse.Namespace) -> Path:
         row_text_id=gradient_colombia_text_id,
         target_context_points=max_point_count(predictor.dataset.target_context_points),
     )
-    geolink_overrides, geolink_provenance = load_geolink_source_context(
-        protocol, protocol_path
-    )
-    (
-        geolink_paper_frame,
-        geolink_paper_overrides,
-        geolink_paper_provenance,
-    ) = load_geolink_paper_comparison(
-        protocol,
-        protocol_path,
-        geolink_overrides,
-    )
 
     benchmark_values: dict[str, dict[str, float | None]] = {}
     benchmark_variants: dict[str, Any] = {}
@@ -1646,6 +1634,19 @@ def run_evaluation(args: argparse.Namespace) -> Path:
     for spec in BENCHMARK_SPECS:
         if spec.key not in selected_benchmarks:
             continue
+        if spec.key == "geolink_lithology":
+            geolink_overrides, geolink_provenance = load_geolink_source_context(
+                protocol, protocol_path
+            )
+            (
+                geolink_paper_frame,
+                geolink_paper_overrides,
+                geolink_paper_provenance,
+            ) = load_geolink_paper_comparison(
+                protocol,
+                protocol_path,
+                geolink_overrides,
+            )
         benchmark_protocol = protocol["benchmarks"][spec.key]
         excluded_context_modalities = list(
             dict.fromkeys(

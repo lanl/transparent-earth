@@ -416,7 +416,7 @@ def render(args):
         'Rock textures are AI-generated illustrations, not core photographs. Well accuracies are sample-weighted within each well.\n')
     (args.output/'caption.txt').write_text(caption)
     (args.output/'figure_data.json').write_text(json.dumps(dict(well_example_statistics=stats,force_cross_validation=cv,single_benchmark=single,external_benchmarks=refs.to_dict(orient='records'),
-        selected_wells=list(WELLS),interval=[1311,2048],paper_sha256=digest(ROOT/'carvalho.pdf')),indent=2)+'\n')
+        selected_wells=list(WELLS),interval=[1311,2048],external_benchmarks_sha256=digest(PAPER/'external_benchmarks.csv')),indent=2)+'\n')
     print(f'Wrote {dest}',flush=True)
     print(f'Wrote {dest.with_suffix(".pdf")}',flush=True)
 
