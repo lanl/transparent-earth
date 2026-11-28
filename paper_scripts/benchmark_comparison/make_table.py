@@ -32,7 +32,7 @@ PRECISION = {
 }
 TEMPLATE = r'''\begin{table*}[t]
 \centering
-\caption{TE2 benchmark results compared with published reference results. All TE2 results come from a single model checkpoint evaluated with 32 target-modality context observations and up to eight observations from each other modality, with target values at test locations withheld from context. Published values are as reported in the cited studies.}
+\caption{Transparent Earth benchmark results compared with published reference results. The FORCE lithology score pools held-out predictions across five well-based cross-validation folds. The other six Transparent Earth scores use the main checkpoint. Evaluation uses 32 target-modality context observations and up to eight observations from each other modality, with target values at test locations withheld from context. Published values are as reported in the cited studies.}
 \label{tab:benchmarks}
 \begingroup
 \small
@@ -40,7 +40,7 @@ TEMPLATE = r'''\begin{table*}[t]
 \renewcommand{\arraystretch}{1.18}
 \begin{tabularx}{\textwidth}{@{}X l r r@{}}
 \toprule
-Benchmark & Metric & \shortstack{Published\\reference} & \shortstack{Transparent\\Earth 2} \\
+Benchmark & Metric & \shortstack{Published\\reference} & \shortstack{Transparent\\Earth} \\
 \midrule
 Bottom-hole temperature & MAE (${}^\circ$C) & 6.4$^{a}$ & \textbf{@@bottom_hole_temperature@@} \\
 Geothermal gradient & MAE (${}^\circ$C/km) & 2.68$^{b}$ & \textbf{@@geothermal_gradient_colombia@@} \\

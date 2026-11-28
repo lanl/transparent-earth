@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bathymetry megafigure with TE2 data hooks; Python 3.9+, standard library only.
+"""Bathymetry megafigure with Transparent Earth data hooks; Python 3.9+, standard library only.
 
 Run: python3 make_bathymetry_figure.py --output bathymetry.svg
 Real inputs: python3 make_bathymetry_figure.py --data te2_data.json --output bathymetry.svg
@@ -39,7 +39,7 @@ def p60_absolute_error(predicted, observed):
 
 
 def layout_demo_data():
-    """AGENT EDIT POINT: replace this demo payload with real TE2 results.
+    """AGENT EDIT POINT: replace this demo payload with real Transparent Earth results.
 
     attention values must use the same units (mean context share per token).
     ablation_p60 contains absolute P60, not changes from the baseline.
@@ -48,7 +48,7 @@ def layout_demo_data():
     """
     full_p60 = 79*.85
     return {
-        'provenance': 'Layout demo: TE2 scores are illustrative; attention values approximate; maps not supplied.',
+        'provenance': 'Layout demo: Transparent Earth scores are illustrative; attention values approximate; maps not supplied.',
         'benchmark_p60': {'gebco': 67.15, 'seamounts': 76.5, 'deeps': 176.8},
         'attention': [
             {'label':'Low-pass topography','value':1.27},
@@ -223,19 +223,19 @@ def build_figure(data):
     validate_data(data)
     metric_keys={'a':'gebco','b':'seamounts','c':'deeps'}
     s.append('<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1190" viewBox="0 0 1800 1190"><rect width="1800" height="1190" fill="white"/><g font-family="Arial,Helvetica,sans-serif">')
-    s.append('<desc>'+html.escape(data.get('provenance','TE2 bathymetry figure'))+'</desc><g transform="translate(0,-30)">')
+    s.append('<desc>'+html.escape(data.get('provenance','Transparent Earth bathymetry figure'))+'</desc><g transform="translate(0,-30)">')
     # Actual baselines from Table 4: no +GEBCO training rows.
     models=['UON_DNN','NRL_CNN','DTU_DKL','DTU_DNN','SIO_DNN']
     sets=[('a','GEBCO test set',[84,79,84,84,83],100),('b','Seamount summits',[90,92,118,120,114],140),('c','Deeps',[210,219,208,238,271],300)]
     for x,(letter,title,vals,mx) in zip([35,365,695],sets):
      text(x,81,letter,26,bold=True);text(x+31,81,title,22,bold=True)
      bx=x+113;bw=168
-     # Sort independently from largest error to smallest; TE2 is illustrative.
-     entries=list(zip(models,vals))+[('TE2',float(data['benchmark_p60'][metric_keys[letter]]))]
+     # Sort independently from largest error to smallest; Transparent Earth is illustrative.
+     entries=list(zip(models,vals))+[('Transparent Earth',float(data['benchmark_p60'][metric_keys[letter]]))]
      mx=max(mx,math.ceil(max(v for _,v in entries)/10)*10)
      entries.sort(key=lambda item:item[1],reverse=True)
      for i,(model,val) in enumerate(entries):
-      yy=126+i*34;te2=model=='TE2';c=green if te2 else gray
+      yy=126+i*34;te2=model=='Transparent Earth';c=green if te2 else gray
       text(x,yy+6,model,18 if te2 else 16,green if te2 else ink,te2)
       line(bx,yy,bx+val/mx*bw,yy,c,14)
       text(bx+val/mx*bw+8,yy+6,str(math.floor(val+0.5)),16,green if te2 else ink,te2)

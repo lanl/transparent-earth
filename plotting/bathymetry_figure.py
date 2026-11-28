@@ -338,10 +338,12 @@ def payload(args):
     metrics, ablations, metric_rows, single_metrics = {}, {}, [], {}
     single_plan = json.loads((args.output/'single_protocol.json').read_text())
     protocol = json.loads((args.output/'protocol.json').read_text())
+    counts = {}
     for benchmark in ('gebco','seamounts','deeps'):
         if digest(args.output/f'{benchmark}_queries.parquet') != protocol['queries'][benchmark]:
             raise ValueError('Full-model results do not match the current benchmark queries')
         frame = pd.read_parquet(args.output/f'{benchmark}_queries.parquet')
+        counts[benchmark] = len(frame)
         values = predictions(args, 'benchmark', benchmark, len(frame))
         if benchmark == 'gebco':
             values = np.concatenate((values,extended_predictions(args,frame)))
@@ -369,7 +371,7 @@ def payload(args):
         removal_names=ranking['top_names'], attention_units='Mean context share per token (%)',
         map_removals=[2,4],
         ablation_dataset='Full filtered GEBCO test set',
-        benchmark_counts={'gebco':len(pd.read_parquet(args.output/'gebco_queries.parquet')),'seamounts':9292,'deeps':1112})
+        benchmark_counts=counts)
     (args.output/'te2_data.json').write_text(json.dumps(data)+'\n')
     pd.DataFrame(metric_rows).to_csv(args.output/'metrics.csv',index=False)
     return data
@@ -512,23 +514,22 @@ def render(args, data):
     fig.savefig(FIGURE,dpi=500,facecolor='white',bbox_inches='tight')
     fig.savefig(FIGURE.with_suffix('.pdf'),dpi=500,facecolor='white',bbox_inches='tight')
     plt.close(fig)
+    counts = data['benchmark_counts']
     caption = (f'Full V06 model; checkpoint SHA256 {json.loads((args.output/"protocol.json").read_text())["checkpoint"]}. '
         'Target train+validation context, 32 bathymetry observations and up to 8 per other modality from train+validation+test. '
         'TE single is the separately trained bathymetry-only model, with 32 bathymetry context '
-        'observations and the identical benchmark queries. GEBCO predictions are reused from the '
-        'verified earlier single-modality evaluation; seamount and deeps predictions are newly cached. '
+        'observations and the identical benchmark queries. '
         'P60 is the 60th percentile of absolute error with linear quantile interpolation. '
-        'Benchmarks: filtered GEBCO ≥4 km from training observations (100,000-point sample, seed 42), '
-        'all 9,292 seamount summits and 1,112 deeps. Seamounts/deeps follow the source validation benchmark protocol. '
-        'Published baselines are Table 4 no-additional-GEBCO-training results; their full GEBCO evaluation '
-        'set differs in size from the TE sample. Attention is the regional full-context mean share per '
+        f'Benchmarks include all {counts["gebco"]:,} filtered GEBCO observations ≥4 km from training observations, '
+        f'{counts["seamounts"]:,} seamount summits and {counts["deeps"]:,} deeps. Seamounts/deeps follow the source validation benchmark protocol. '
+        'Published baselines are the Table 4 results without additional GEBCO training. Attention is the regional full-context mean share per '
         'observation token, averaged over queries, all layers and heads. Other pools the remaining tokens. '
         'The Workshop prefix identifies datasets from the public SWOT Bathymetry Workshop release; '
         'unprefixed entries are separate data sources. '
         f'{sum(name.startswith("swot_workshop_") for name in data["removal_names"][:8])} '
         'of the eight highest-ranked modalities are explicitly sourced from that release. '
         'One fixed ranking is used for every query and cumulative ablation; all tokens of removed '
-        'modalities are masked without replenishment. The ablation curve uses the exact same 100,000 '
+        'modalities are masked without replenishment. The ablation curve uses the same full set of '
         'GEBCO queries for k=0..8, and includes the full-context k=0 baseline. '
         'Maps cover 88–91.5°E and 14.8–7.649°S on a 240×118 grid. Regional maps are spatial illustrations, '
         'not held-out error estimates. Map values are depth below sea level; differences are ablated '

@@ -27,7 +27,7 @@ def circle(x,y,r,c,fill):
 s.append('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960"><title>Geothermal benchmark, Geysers comparison and predictive calibration</title><desc>Benchmark values transcribed from supplied figure. All Geysers observations, predictive distributions and calibration curves are schematic.</desc><rect width="1600" height="960" fill="white"/><g font-family="Arial, Helvetica, sans-serif">')
 # Compact supporting panels occupy the left column.
 text(35,49,'a',27,ink,600);text(70,49,'Temperature benchmark',23,ink,600)
-labels=['Stanford thermal model','NAK26','Transparent Earth 1','Universal kriging','In-Context Earth','TE2 · temperature only','TE2 · multimodal']
+labels=['Stanford thermal model','NAK26','Transparent Earth 1','Universal kriging','In-Context Earth','Transparent Earth · temperature only','Transparent Earth · multimodal']
 vals=[6.40,6.00,5.80,5.10,4.70,5.813,4.44]
 for i,(lab,val) in enumerate(zip(labels,vals)):
     y=103+i*44;c=green if i==6 else blue if i==5 else gray
@@ -74,8 +74,8 @@ def profile(x,label,col,panel,wide):
     pct=100*covered/len(obs)
     text(x+w-15,y+48,f'{pct:.1f}% coverage',32,col,600,anchor='end')
     text(x+w-15,y+78,'SCHEMATIC · nominal 95%',17,'#68747a',anchor='end')
-profile(550,'TE2 · temperature only',blue,'b',False)
-profile(1095,'TE2 · multimodal',green,'c',True)
+profile(550,'Transparent Earth · temperature only',blue,'b',False)
+profile(1095,'Transparent Earth · multimodal',green,'c',True)
 s.append(f'<text x="497" y="455" transform="rotate(-90 497 455)" font-size="21" fill="{ink}" text-anchor="middle">Depth (km)</text>')
 # Schematic calibration curves, independent of the synthetic scatter data.
 # For real data, compute PIT values from held-out predictive CDFs and plot

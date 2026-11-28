@@ -375,7 +375,7 @@ def render_table(args,manifest,frame):
     complete=frame.status.eq('ok').all()
     sample_note = (f'Up to {args.samples:,} observations per modality are sampled without replacement with seed {args.seed}.'
                    if args.samples else 'We score the full eligible test cohort for each modality.')
-    title='TE2 test performance across all modalities.' if complete else 'TE2 test performance across all modalities (evaluation incomplete).'
+    title='Transparent Earth test performance across all modalities.' if complete else 'Transparent Earth test performance across all modalities (evaluation incomplete).'
     lines=[r'% Requires \usepackage{longtable,booktabs,array}. Input outside a table float.',
         r'\begingroup',r'\small',r'\setlength{\tabcolsep}{4pt}',r'\renewcommand{\arraystretch}{1.15}',
         r'\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}rr@{}}',

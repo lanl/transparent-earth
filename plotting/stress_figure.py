@@ -215,12 +215,24 @@ def plot():
     fig.add_artist(FancyBboxPatch((frame_left,bounds.y0-pad),frame_right-frame_left,bounds.height+2*pad,
         boxstyle='round,pad=0.003,rounding_size=0.006',transform=fig.transFigure,
         facecolor='#f1ebf6',edgecolor=purple,linewidth=1.5,zorder=-1,clip_on=False))
-    ax=fig.add_axes([.735,.775,.235,.155],facecolor='white');idx=int(np.flatnonzero(cohort.ID.eq('wsm205019'))[0]);bins=z['bin_centers']
+    ax=fig.add_axes([.735,.775,.235,.155],facecolor='white')
+    bins=z['bin_centers']
+    arc_widths = {}
     for c,col,label in [('FMS',teal,'Single focal mechanism'),('BO',breakout_charcoal,'Borehole breakout')]:
-        prob=z[c+'__probabilities'][idx];ax.plot(bins,100*prob,color=col,label=label,lw=1.5);ax.fill_between(bins,0,100*prob,color=col,alpha=.13)
-    ax.set(xlim=(0,60),xlabel='SHmax azimuth (degrees)',ylabel='Probability per 1° bin (%)');ax.legend(frameon=False,fontsize=6,loc='upper right',bbox_to_anchor=(1.055,1),handlelength=1.3,handletextpad=.5)
-    ax.text(.97,.48,'95% interval width\nFocal mechanism: 8°\nBreakout: 26°',transform=ax.transAxes,ha='right',va='top',fontsize=6.5,color='#444444')
-    ax.set_xlabel('SHmax azimuth (°)',fontsize=7);ax.set_ylabel('Probability (%)',fontsize=7)
+        prob = z[c+'__probabilities'][example.name]
+        ax.plot(bins,100*prob,color=col,label=label,lw=1.5)
+        ax.fill_between(bins,0,100*prob,color=col,alpha=.13)
+        # Duplicate the circle so candidate intervals can cross 180°.
+        cumulative = np.r_[0., np.cumsum(np.tile(prob, 2), dtype=np.float64)]
+        starts = np.arange(len(prob))
+        ends = np.searchsorted(cumulative, cumulative[starts] + 0.5 * cumulative[len(prob)])
+        arc_widths[c] = (ends - starts).min() * (bins[1] - bins[0])
+    ax.set(xlim=(0,180),xticks=[0,45,90,135,180])
+    ax.legend(frameon=False,fontsize=6,loc='upper right',bbox_to_anchor=(1.055,1),handlelength=1.3,handletextpad=.5)
+    widths=(f"50% interval width\nFocal mechanism: {arc_widths['FMS']:g}°"
+            f"\nBreakout: {arc_widths['BO']:g}°")
+    ax.text(.97,.64,widths,transform=ax.transAxes,ha='right',va='top',fontsize=6.5,color='#444444')
+    ax.set_xlabel('SHmax azimuth (°)',fontsize=7);ax.set_ylabel('Probability per 1° bin (%)',fontsize=7)
     ax.tick_params(labelsize=7);ax.spines[['top','right']].set_visible(False)
     ax.patch.set_alpha(1)
     fig.canvas.draw()

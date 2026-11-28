@@ -694,7 +694,7 @@ def render(args, runs):
     caption += (f'Panels a–b show the full V06 predictive mean temperature at {args.map_depth/1000:g} km depth '
                 f'on a {args.map_spacing:g}-degree land-masked grid over the contiguous US and Australia, including Tasmania. '
                 'Both maps use the same Celsius color scale and the same 32+8 target-holdout context policy. '
-                'They are spatial predictions, not held-out evaluation maps. The common color scale spans 30–190 °C and covers all predicted temperatures.\n')
+                'They are spatial predictions, not held-out evaluation maps. Both maps use a fixed 30–190 °C color scale. Predictions outside this range take the nearest endpoint color.\n')
     (args.output / 'caption.txt').write_text(caption)
     print(f'Wrote {path}', flush=True)
     print(f'Wrote {path.with_suffix(".pdf")}', flush=True)

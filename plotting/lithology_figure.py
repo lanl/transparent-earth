@@ -310,7 +310,7 @@ def single_benchmark(args, query):
             predictions.extend(labels[np.asarray(result.probabilities).argmax(1)])
         frame=query.copy();frame['prediction']=predictions
         frame.to_parquet(args.output/'single_predictions.parquet',index=False)
-        result=dict(method='TE2 single modality',accuracy_percent=100*float(frame.prediction.eq(frame.observed).mean()),
+        result=dict(method='Transparent Earth single modality',accuracy_percent=100*float(frame.prediction.eq(frame.observed).mean()),
             samples=len(frame),checkpoint=dict(path=str(run/'best.pt'),sha256=digest(run/'best.pt')),
             protocol=expected,sources={str(args.output/'single_predictions.parquet'):digest(args.output/'single_predictions.parquet')})
     finally:
@@ -379,10 +379,12 @@ def render(args):
         loc='lower center',bbox_to_anchor=(.75,.654),frameon=False,fontsize=7,handlelength=1)
     fig.text(.545,.957,'(b)  Top-three predictions',fontsize=10,fontweight='bold',color=interval_color)
     fig.text(.575,.935,'15/9-14 · 1311–2048 m',fontsize=8.5,color=interval_color)
+    well_ranks = {row['well_id']: row['rank'] for row in stats['wells']}
+    second_rank = f'rank {well_ranks[WELLS[1]]} of {len(well_ranks)}'
     for letter,well,left in [('c',WELLS[0],.085),('d',WELLS[1],.575)]:
         selected=frame[frame.well_id.eq(well)]
         assert len(selected)>0
-        description='Lowest model accuracy' if well==WELLS[0] else 'Model accuracy: rank 7 of 20'
+        description='Lowest model accuracy' if well==WELLS[0] else f'Model accuracy: {second_rank}'
         axes=well_panel(fig,selected,[left,.19,.385,.328],well,letter)
         fig.text(left-.025,.586,description,fontsize=8.5,color='#454c52')
         if well==WELLS[0]:
@@ -404,12 +406,12 @@ def render(args):
     plt.close(fig)
     caption=('(a) FORCE accuracy: Carvalho et al. (2026), Table 3, fivefold cross-validation means for all ten classifiers; '
         f'Transparent Earth uses pooled out-of-fold predictions from five full-model trainings on {cv["samples"]:,} observations across {cv["well_count"]} wells. Each well is predicted only by the model that excluded its lithology labels from training and validation. '
-        'TE single modality is the separately trained FORCE-only model, evaluated on the original 100,000-query fold-1 test sample with 32 train+validation lithology context observations. It is not a five-fold result. '
+        f'TE single modality is the separately trained FORCE-only model, evaluated on all {single["samples"]:,} original fold-1 test observations with 32 train+validation lithology context observations. It is not a five-fold result. '
         'The Carvalho folds differ from ours. Published SDs are retained in external_benchmarks.csv. '
-        '(b) Observed lithology and rank-ordered model predictions at sampled depths in well 15/9-14, 1311–2048 m; '
+        '(b) Observed lithology and rank-ordered model predictions at observed depths in well 15/9-14, 1311–2048 m; '
         'ranks are computed independently at each depth, not aggregate classes for the interval. The narrow teal strip beside each rank marks agreement with the FORCE label at that depth; this is rank-specific correctness, not cumulative top-k accuracy. '
         'The well-report annotation excerpts: “From 1311 m to 2048 m the Hordaland Group comprises claystones with stringers of carbonates and traces of sand, glauconite, pyrite, and shell fragments.” The shale-dominated predictions are broadly consistent with this claystone-dominated description, suggesting that exact-label accuracy can understate geological agreement. This does not establish that the benchmark labels are wrong or that claystone and shale are interchangeable. '
-        '(b,c,d) Well examples use the original fold-1 model and sampled test queries. (c,d) Full sampled depth profiles of 15/9-14 (lowest model accuracy among the 20 fold-1 test wells) and 16/2-7 (rank 7 of those 20 by model accuracy, highest first). '
+        f'(b,c,d) Well examples use the original fold-1 model. Panels c and d show the full test depth profiles of {WELLS[0]} (lowest model accuracy among the {len(well_ranks)} fold-1 test wells) and {WELLS[1]} ({second_rank} by model accuracy, highest first). '
         'All new probabilities use 32 target observations from train+validation and up to 8 observations per other modality from train+validation+test; '
         'test lithology labels are withheld. The four tracks are FORCE lithology labels, predicted lithology, top-1 correctness, and top-3 correctness. Teal indicates a correct prediction (or the FORCE label appearing in the top three), and grey indicates an incorrect prediction. '
         'The purple outline spans the selected interval across all four tracks in (c); the matching purple border and shaded background identify its enlarged view in (b). White gaps represent unsampled depths; sample support is capped at 5 m. '
