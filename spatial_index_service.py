@@ -37,6 +37,9 @@ READY_ENV = "TEN_SPATIAL_INDEX_READY"
 
 
 def normalize_spatial_index_config(data_config: dict[str, Any]) -> dict[str, Any]:
+    # A global-only dataset samples rows directly from its split indexes.
+    if data_config.get("always_global_context", False):
+        return {"backend": BACKEND_IN_PROCESS}
     raw = data_config.get("spatial_index")
     if raw is None:
         return {"backend": BACKEND_IN_PROCESS}

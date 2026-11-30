@@ -447,6 +447,8 @@ def main():
         'plotting/inference.py','plotting/analyze_bigbase5_modality_attention.py',
         'evaluations/evaluate_bigbase4_benchmark_attention.py','evaluations/evaluate_bigbase2_benchmarks.py',
         'evaluations/continuous_pit.py']
+    if cfg["data"].get("always_global_context", False):
+        code_files.append("global_context.py")
     inputs=dict(config=config_text,checkpoint=digest(args.run/'best.pt'),resources=resources,
         samples=args.samples,seed=args.seed,batch_size=args.batch_size,
         implementation='\n'.join(inspect.getsource(f) for f in (worker,full_test_scores,normalized_pmf,seed_for,crps,circular_crps)),

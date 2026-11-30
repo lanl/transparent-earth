@@ -11,6 +11,7 @@ import numpy as np
 from scipy.spatial import KDTree
 import torch
 
+from global_context import GlobalRowPool
 from data import (
     MultimodalDataset,
     _lat_lon_depth_to_ecef,
@@ -380,6 +381,7 @@ class TENPredictor:
                 local_context_pool_multiplier=1,
                 local_context_selection_probs=data_cfg.get("local_context_selection_probs"),
                 target_local_context_selection_probs=data_cfg.get("target_local_context_selection_probs"),
+                always_global_context=data_cfg.get("always_global_context", False),
                 random_global_context_prob=0.0,
                 row_metadata_resources=row_metadata_resources,
                 seed=split_seed,
@@ -563,8 +565,12 @@ class TENPredictor:
 
         def global_rows(modality_id, override, point_limit):
             table = self.dataset.tables[modality_id]
-            candidates = (self._context_rows(table, target_id) if override is None
-                          else np.arange(len(override.values)))
+            if override is None:
+                splits = (("train", "val", "test") if self._uses_all_predictor_splits(table, target_id)
+                          else self.dataset.context_splits)
+                pool = self.dataset.global_row_pool(table, splits)
+            else:
+                pool = GlobalRowPool([range(len(override.values))])
             # Key draws by query and modality so batch size, threads and GPU sharding
             # cannot change a prediction's context.
             prefix = np.asarray([self.config.get("seed", 0), target_id, modality_id], dtype="<i8").tobytes()
@@ -572,15 +578,18 @@ class TENPredictor:
             for i, point in enumerate(query_ecef):
                 key = hashlib.blake2b(prefix + point.astype("<f8").tobytes(), digest_size=8).digest()
                 rng = np.random.default_rng(int.from_bytes(key, "little"))
-                pool = candidates
                 if override is not None and override.exclude_exact_query:
-                    same = ((override.latitudes == latitudes[i]) &
-                            (override.longitudes == longitudes[i]) &
-                            (override.depths_m == context_lookup_depths_m[i]))
-                    pool = candidates[~same]
+                    def eligible(rows):
+                        return ((override.latitudes[rows] != latitudes[i]) |
+                                (override.longitudes[rows] != longitudes[i]) |
+                                (override.depths_m[rows] != context_lookup_depths_m[i]))
+                    rows = pool.filtered_sample(rng, point_limit, eligible)
                 elif override is None and modality_id == target_id and query_target_group_keys is not None:
-                    pool = self.dataset._filter_target_context_group(modality_id, candidates, query_target_group_keys[i])
-                selections.append(rng.choice(pool, size=min(point_limit, len(pool)), replace=False))
+                    groups = self.dataset._target_context_group_keys[modality_id]
+                    rows = pool.filtered_sample(rng, point_limit, lambda r: groups[r] != query_target_group_keys[i])
+                else:
+                    rows = pool.sample(rng, min(point_limit, pool.size))
+                selections.append(rows)
             return selections
 
         def select_nearest(

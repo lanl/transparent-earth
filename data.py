@@ -20,6 +20,7 @@ from modality_catalog import (
     normalize_row_metadata_value,
     row_metadata_key,
 )
+from global_context import GlobalRowPool
 from value_codecs import CategoricalCodec, ContinuousBinCodec
 from spatial_index_service import (
     BACKEND_IN_PROCESS,
@@ -1886,6 +1887,8 @@ class MultimodalDataset(Dataset):
         self.modality_drop_prob = modality_drop_prob
         self.target_modality_drop_prob = target_modality_drop_prob
         self.random_global_context_prob = random_global_context_prob if split == "train" else 0.0
+        self.always_global_context = always_global_context
+        self._global_pools = {}
         if always_global_context:
             if self.h3_context_config is not None:
                 raise ValueError("always_global_context is incompatible with H3 context")
@@ -2190,7 +2193,7 @@ class MultimodalDataset(Dataset):
             and table.task_vector[idx] == 1.0
             for idx, table in enumerate(self.tables)
         )
-        if prebuild_context_trees and self._spatial_index_client is None:
+        if prebuild_context_trees and not always_global_context and self._spatial_index_client is None:
             with _Timer(
                 f"dataset split={split}: prebuild context trees context_splits={self.context_splits} policy={self.context_policy}",
                 diagnostics,
@@ -2222,6 +2225,39 @@ class MultimodalDataset(Dataset):
         rows = table.rows_for_splits(self.context_splits, self.context_split_kind)
         self._context_rows_cache[table_id] = rows
         return rows
+
+    def global_row_pool(self, table, splits):
+        key = (table.name, tuple(splits))
+        if key not in self._global_pools:
+            self._global_pools[key] = GlobalRowPool(
+                table.rows_for_split(split, self.context_split_kind) for split in splits
+            )
+        return self._global_pools[key]
+
+    def _sample_global_rows(self, table, rng, k, exclude_row, target_table, query_row):
+        if self.always_global_context:
+            pool = self.global_row_pool(table, self.context_splits)
+            if self.random_global_exclude_query_location:
+                return self._random_rows_excluding_query_location(
+                    table, rng, pool, k, query_lat=float(target_table.lat[query_row]),
+                    query_lon=float(target_table.lon[query_row]), exclude_row=exclude_row,
+                )
+            if exclude_row is None:
+                return pool.sample(rng, k, replace=pool.size < k)
+            if pool.size > k:
+                rows = pool.sample(rng, k + 1)
+                return rows[rows != exclude_row][:k]
+            # The entire pool fits in a single context. Preserve replacement
+            # and query-row exclusion semantics for these small modalities.
+            candidates = pool.take(np.arange(pool.size))
+        else:
+            candidates = self._context_rows(table)
+            if self.random_global_exclude_query_location:
+                return self._random_rows_excluding_query_location(
+                    table, rng, candidates, k, query_lat=float(target_table.lat[query_row]),
+                    query_lon=float(target_table.lon[query_row]), exclude_row=exclude_row,
+                )
+        return table.random_rows(rng, candidates, k, exclude_row)
 
     def _context_row_count(self, table: ModalityTable) -> int:
         """Count context candidates without concatenating their row indexes."""
@@ -2794,7 +2830,7 @@ class MultimodalDataset(Dataset):
     def _random_rows_excluding_query_location(
         table: "ModalityTable",
         rng: np.random.Generator,
-        candidate_rows: np.ndarray,
+        candidate_rows: np.ndarray | GlobalRowPool,
         k: int,
         *,
         query_lat: float,
@@ -2802,13 +2838,14 @@ class MultimodalDataset(Dataset):
         exclude_row: int | None,
     ) -> np.ndarray:
         if candidate_rows.size == 0 or k <= 0:
-            return candidate_rows[:0]
+            return np.empty(0, dtype=np.int64)
         selected: list[int] = []
         maximum_attempts = max(64, 16 * k)
         for _ in range(maximum_attempts):
             if len(selected) == k:
                 break
-            row = int(candidate_rows[int(rng.integers(candidate_rows.size))])
+            position = int(rng.integers(candidate_rows.size))
+            row = int(candidate_rows[position])
             if exclude_row is not None and row == exclude_row:
                 continue
             if (
@@ -2818,12 +2855,14 @@ class MultimodalDataset(Dataset):
                 continue
             selected.append(row)
         if len(selected) < k:
-            eligible = candidate_rows[
-                (table.lat[candidate_rows] != query_lat)
-                | (table.lon[candidate_rows] != query_lon)
-            ]
-            if exclude_row is not None:
-                eligible = eligible[eligible != exclude_row]
+            def allowed(rows):
+                keep = (table.lat[rows] != query_lat) | (table.lon[rows] != query_lon)
+                return keep if exclude_row is None else keep & (rows != exclude_row)
+
+            if isinstance(candidate_rows, GlobalRowPool):
+                eligible = candidate_rows.filtered_sample(rng, k - len(selected), allowed)
+            else:
+                eligible = candidate_rows[allowed(candidate_rows)]
             if eligible.size:
                 remaining = rng.choice(
                     eligible,
@@ -3118,28 +3157,9 @@ class MultimodalDataset(Dataset):
                     continue
                 context_path = self._sample_modality_context_path(rng)
                 if context_path == "random_global":
-                    context_rows = self._context_rows(table)
-                    if self.random_global_exclude_query_location:
-                        rows = self._random_rows_excluding_query_location(
-                            table,
-                            rng,
-                            context_rows,
-                            point_limit,
-                            query_lat=float(
-                                state["target_table"].lat[state["query_row"]]
-                            ),
-                            query_lon=float(
-                                state["target_table"].lon[state["query_row"]]
-                            ),
-                            exclude_row=exclude_row,
-                        )
-                    else:
-                        rows = table.random_rows(
-                            rng,
-                            candidate_rows=context_rows,
-                            k=point_limit,
-                            exclude_row=exclude_row,
-                        )
+                    rows = self._sample_global_rows(
+                        table, rng, point_limit, exclude_row, state["target_table"], state["query_row"]
+                    )
                     rows = self._filter_target_context_group(
                         modality_id,
                         rows,
@@ -3548,24 +3568,9 @@ class MultimodalDataset(Dataset):
             else:
                 context_path = self._sample_modality_context_path(rng)
                 if context_path == "random_global":
-                    context_rows = self._context_rows(table)
-                    if self.random_global_exclude_query_location:
-                        rows = self._random_rows_excluding_query_location(
-                            table,
-                            rng,
-                            context_rows,
-                            point_limit,
-                            query_lat=float(target_table.lat[query_row]),
-                            query_lon=float(target_table.lon[query_row]),
-                            exclude_row=exclude_row,
-                        )
-                    else:
-                        rows = table.random_rows(
-                            rng,
-                            candidate_rows=context_rows,
-                            k=point_limit,
-                            exclude_row=exclude_row,
-                        )
+                    rows = self._sample_global_rows(
+                        table, rng, point_limit, exclude_row, target_table, query_row
+                    )
                     query_kind = "random"
                 elif context_path == "h3":
                     context_rows = self._context_rows(table)
