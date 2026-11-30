@@ -14,7 +14,7 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
 
 # The paper evaluators use the checkpoint directory in this shared config.
-CONFIG="configs/bigbase5/v06_4node_materialized.yaml"
+CONFIG="${1:-configs/bigbase5/v06_4node_materialized.yaml}"
 WEIGHT_DECAY="1e-2"
 TABLE_CACHE="data/table_cache/bigbase5-v06-no-geolink-lithology.joblib"
 TEXT_CACHE="modality_catalog/cache/bigbase5-v05-no-prefix/embeddinggemma-2.npz"

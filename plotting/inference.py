@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -559,6 +561,28 @@ class TENPredictor:
             else None
         )
 
+        def global_rows(modality_id, override, point_limit):
+            table = self.dataset.tables[modality_id]
+            candidates = (self._context_rows(table, target_id) if override is None
+                          else np.arange(len(override.values)))
+            # Key draws by query and modality so batch size, threads and GPU sharding
+            # cannot change a prediction's context.
+            prefix = np.asarray([self.config.get("seed", 0), target_id, modality_id], dtype="<i8").tobytes()
+            selections = []
+            for i, point in enumerate(query_ecef):
+                key = hashlib.blake2b(prefix + point.astype("<f8").tobytes(), digest_size=8).digest()
+                rng = np.random.default_rng(int.from_bytes(key, "little"))
+                pool = candidates
+                if override is not None and override.exclude_exact_query:
+                    same = ((override.latitudes == latitudes[i]) &
+                            (override.longitudes == longitudes[i]) &
+                            (override.depths_m == context_lookup_depths_m[i]))
+                    pool = candidates[~same]
+                elif override is None and modality_id == target_id and query_target_group_keys is not None:
+                    pool = self.dataset._filter_target_context_group(modality_id, candidates, query_target_group_keys[i])
+                selections.append(rng.choice(pool, size=min(point_limit, len(pool)), replace=False))
+            return selections
+
         def select_nearest(
             modality_id: int,
         ) -> tuple[int, list[np.ndarray]]:
@@ -568,6 +592,8 @@ class TENPredictor:
                     np.asarray([], dtype=np.int64) for _ in range(count)
                 ]
             override = context_overrides.get(modality_id)
+            if self.config["data"].get("always_global_context", False):
+                return modality_id, global_rows(modality_id, override, point_limit)
             if override is not None:
                 return modality_id, override.nearest_indices(
                     query_ecef,

@@ -1780,6 +1780,7 @@ class MultimodalDataset(Dataset):
         target_context_groups: dict[str, Any] | None = None,
         use_validation_context_policies: bool = False,
         spatial_index_backend: str = BACKEND_IN_PROCESS,
+        always_global_context: bool = False,
     ):
         if split not in {"train", "val", "test"}:
             raise ValueError("split must be 'train', 'val', or 'test'")
@@ -1885,6 +1886,10 @@ class MultimodalDataset(Dataset):
         self.modality_drop_prob = modality_drop_prob
         self.target_modality_drop_prob = target_modality_drop_prob
         self.random_global_context_prob = random_global_context_prob if split == "train" else 0.0
+        if always_global_context:
+            if self.h3_context_config is not None:
+                raise ValueError("always_global_context is incompatible with H3 context")
+            self.random_global_context_prob = 1.0
         self.h3_modality_context_prob = (
             self.h3_context_config["modality_probability"]
             if split == "train" and self.h3_context_config is not None

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 ROOT=Path(__file__).resolve().parents[1]
 JOBS=('lithology_figure','benchmark_comparison','checkpoint_comparison','bathymetry_figure','modality_scores',
-      'calibration','geothermal_figure','geothermal_ablations','stress_figure','weighting_comparison','data_inventory')
+      'calibration','geothermal_figure','geothermal_ablations','stress_figure','context_comparison','data_inventory')
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
         tmp=output/'status.tmp'
         tmp.write_text(json.dumps(status,indent=2)+'\n');tmp.replace(output/'status.json')
     for name in args.only:
-        script=ROOT/'paper_scripts'/name/('make_table.py' if name in ('benchmark_comparison','checkpoint_comparison','modality_scores','geothermal_ablations','weighting_comparison','data_inventory') else 'make_figure.py')
+        script=ROOT/'paper_scripts'/name/('make_table.py' if name in ('benchmark_comparison','checkpoint_comparison','modality_scores','geothermal_ablations','data_inventory') else 'make_figure.py')
         command=[sys.executable,'-u',str(script)]
         if name != 'data_inventory':
             command.extend(['--devices',args.devices])

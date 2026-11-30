@@ -1,0 +1,4 @@
+extends: v06_4node_materialized.yaml
+data:
+  always_global_context: true
+log_dir: runs/bigbase5/v06_global_context

@@ -1,7 +1,7 @@
 # Full-test paper evaluation
 
 From the repository root, with the V06 and single-modality checkpoints, the
-five FORCE fold checkpoints, the uniform-sampling checkpoint, and prepared data available, run
+five FORCE fold checkpoints, the global-context checkpoint, and prepared data available, run
 
 ```bash
 uv run python paper_scripts/run_full_test.py
@@ -25,7 +25,7 @@ independent outputs after a failure and reports a nonzero final exit status.
 | Modality scores | Every configured test observation, with the existing external-cohort fallbacks and FORCE CV substitution. `--samples 0` means no cap and is the default. |
 | Calibration histogram | Same full-test probability caches as modality scores, using the existing nonperiodic, non-raster selection and nonrandomized PIT definition. |
 | Geothermal figure and ablations | Already use complete benchmark cohorts. Existing validated caches are reused. |
-| Weighting comparison | Fixed and adaptive weighting on matching cohorts capped at 100,000 observations per benchmark. |
+| Context comparison | Paired draws of up to 10,000 test observations per modality (seed 42). The histogram shows 100 × (global − local) / global, using per-modality mean CRPS, circular CRPS for angles, and a separate panel for multiclass Brier scores. Positive values favor local context. Zero divides the bins. Exact ties and undefined ratios are excluded from bars and counted in the figure. The CSV includes all 210 modalities. |
 | Data inventory | All configured source tables, grouped by source. |
 | Stress figure | Already uses all observations meeting its geographic, measurement-type, and quality criteria. The 24-location metadata experiment remains a separate selected case study. |
 
