@@ -288,7 +288,9 @@ def render_non_raster(frame, output):
     ax.yaxis.get_major_locator().set_params(integer=True)
     ax.set_axisbelow(True); ax.grid(axis='y', alpha=.2)
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, dpi=220, facecolor='white'); plt.close(fig)
+    fig.savefig(output, dpi=220, facecolor='white')
+    fig.savefig(output.with_suffix('.pdf'), facecolor='white')
+    plt.close(fig)
     print(f'Wrote {output}; {len(values)} included, {len(audit)-len(values)} raster/gridded excluded; median={median:.6f}')
 
 

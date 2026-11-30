@@ -21,6 +21,7 @@ SCHEMA = 1
 ASSETS = ROOT / 'paper_scripts/geothermal_figure/data'
 LABELS = {'ice': 'In-Context Earth', 'single': 'TE · single modality', 'multimodal': 'Transparent Earth'}
 COLORS = {'ice': '#4169a6', 'single': '#64bc8c', 'multimodal': '#087f68'}
+GEYSERS_PURPLE = '#8054a6'
 FIGURE_PATH = ROOT / 'paper_scripts/geothermal_figure/geothermal_figure.png'
 
 
@@ -510,8 +511,8 @@ def render_maps(fig,args):
          '#d8cd89', '#e5ae72', '#ce795c', '#a84848'], N=256)
     geo=ccrs.PlateCarree();geometries=map_geometries()
     for key,position,letter,title,projection in [
-        ('us',[.025,.67,.515,.265],'a','United States',ccrs.LambertConformal(central_longitude=-96,central_latitude=38,standard_parallels=(33,45))),
-        ('australia',[.56,.67,.415,.265],'b','Australia',ccrs.LambertConformal(central_longitude=134,central_latitude=-27,standard_parallels=(-18,-36),cutoff=30))]:
+        ('us',[.025,.67,.56,.265],'a','United States',ccrs.LambertConformal(central_longitude=-96,central_latitude=38,standard_parallels=(33,45))),
+        ('australia',[.605,.67,.38,.265],'b','Australia',ccrs.LambertConformal(central_longitude=134,central_latitude=-27,standard_parallels=(-18,-36),cutoff=30))]:
         ax=fig.add_axes(position,projection=projection)
         ax.set_anchor('N')
         bounds=MAP_REGIONS[key][1];ax.set_extent(bounds,crs=geo)
@@ -528,13 +529,13 @@ def render_maps(fig,args):
         ax.spines['geo'].set_visible(False)
         ax.set_title(f'({letter})  {title}',loc='left',fontweight='bold',fontsize=9,pad=7)
         if key=='us':
-            ax.plot(-122.8,38.8,'o',ms=3.5,mfc='white',mec='#252536',mew=.6,transform=geo,zorder=4)
-            annotation=ax.annotate('The Geysers',xy=(-122.8,38.8),xycoords=geo._as_mpl_transform(ax),xytext=(8,14),textcoords='offset points',
-                fontsize=8.5,color='white',fontweight='bold',bbox=dict(facecolor='#252536',alpha=.9,edgecolor='none',pad=2.5),
-                arrowprops=dict(arrowstyle='-',color='#252536',lw=1.2),zorder=5)
-            annotation.arrow_patch.set_path_effects([
-                path_effects.Stroke(linewidth=2.8,foreground='white'),
-                path_effects.Normal()])
+            for color, width, alpha in [('white', 4.4, .5), (GEYSERS_PURPLE, 1.5, 1)]:
+                ax.scatter([-122.8], [38.8], transform=geo, s=64, facecolors='none',
+                           edgecolors=color, linewidths=width, alpha=alpha, zorder=6)
+            ax.annotate('The Geysers', xy=(-122.8, 38.8), xycoords=geo._as_mpl_transform(ax),
+                        xytext=(7, 4), textcoords='offset points', color=GEYSERS_PURPLE,
+                        fontsize=8.5, fontweight='bold', zorder=6,
+                        path_effects=[path_effects.withStroke(linewidth=1.8, foreground='white')])
     cax=fig.add_axes([.26,.632,.48,.014])
     colorbar=fig.colorbar(mesh,cax=cax,orientation='horizontal',extend='neither')
     colorbar.set_ticks([30,70,110,150,190])
@@ -602,8 +603,11 @@ def render(args, runs):
     example = frames['ice']
     depth_max = max(1., math.ceil(example.depth_m.max() / 1000))
     temperature_max = max(100., math.ceil(example.observed.max() / 50) * 50)
+    geysers_panels = []
     for letter, (key, frame) in zip(('d', 'e'), frames.items(), strict=True):
         axis = fig.add_subplot(grid[:, 1 if key == 'ice' else 2])
+        geysers_panels.append(axis)
+        axis.set_facecolor('none')
         inside = (frame.observed >= frame.lower95) & (frame.observed <= frame.upper95)
         for mask, marker, color in ((inside, 'o', '#202c35'), (~inside, 'x', '#bd6233')):
             axis.scatter(frame.loc[mask, 'observed'], frame.loc[mask, 'depth_m'] / 1000,
@@ -617,12 +621,10 @@ def render(args, runs):
         axis.set_title(f'({letter})  The Geysers\n{LABELS[key]}', loc='left', color=COLORS[key],
                        fontweight='bold', pad=10)
         axis.text(.97, .95, f'{stats[key]["coverage95"]:.1%} coverage',
-                  transform=axis.transAxes, ha='right', va='top', fontsize=9, color=COLORS[key],
-                  bbox=dict(facecolor='white', edgecolor='none', alpha=.88))
+                  transform=axis.transAxes, ha='right', va='top', fontsize=9, color=COLORS[key])
         axis.annotate('95% target', xy=(.97, .95), xycoords='axes fraction',
                       xytext=(0, -12), textcoords='offset points', ha='right', va='top',
-                      fontsize=8.5, color='#202c35',
-                      bbox=dict(facecolor='white', edgecolor='none', alpha=.88))
+                      fontsize=8.5, color='#202c35')
     pits = np.sort(test_frame.pit.to_numpy())
     calibration.step(np.r_[0, pits, 1], np.r_[0, np.arange(1, len(pits) + 1) / len(pits), 1],
                      where='post', color=COLORS['multimodal'], linewidth=2)
@@ -660,8 +662,22 @@ def render(args, runs):
     for axis in fig.axes:
         box=axis.get_position()
         axis.set_position([box.x0,offset+box.y0*old_height/new_height,box.width,box.height*old_height/new_height])
-    for legend in fig.legends:legend.set_bbox_to_anchor((.65,offset+.005*old_height/new_height))
+    geysers_drop = 0.14 / new_height  # 0.14 inches below the original position
+    for panel in geysers_panels:
+        panel.set_position(panel.get_position().translated(0, -geysers_drop))
+    for legend in fig.legends:
+        legend.set_bbox_to_anchor((.65, offset + .005 * old_height / new_height - geysers_drop))
     render_maps(fig,args)
+    from matplotlib.patches import FancyBboxPatch
+    from matplotlib.transforms import Bbox
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    bounds = Bbox.union([ax.get_tightbbox(renderer) for ax in geysers_panels])
+    bounds = bounds.transformed(fig.transFigure.inverted())
+    fig.add_artist(FancyBboxPatch(
+        (bounds.x0, bounds.y0), bounds.width, bounds.height,
+        transform=fig.transFigure, boxstyle='round,pad=0.008,rounding_size=0.006',
+        facecolor='#f1ebf6', edgecolor=GEYSERS_PURPLE, linewidth=1.5, zorder=-1))
     path = FIGURE_PATH
     fig.savefig(path, dpi=args.dpi, bbox_inches='tight', facecolor='white')
     fig.savefig(path.with_suffix('.pdf'), dpi=args.dpi, bbox_inches='tight', facecolor='white')
