@@ -98,7 +98,7 @@ def main():
     lines=[r'% Requires longtable, booktabs, array, hyperref',
            r'\begingroup\footnotesize\setlength{\tabcolsep}{3pt}',
            r'\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}r>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}',
-           r'\caption{Data used by TE. Counts give usable records in the configured source tables across splits. Counts exclude target records held in separate benchmark test files. Counts are per modality. For example, one earthquake can supply both a P-axis azimuth and a T-axis azimuth. Coverage gives latitude and longitude bounds rounded to the nearest degree, followed by sampling-unit counts where available.}\label{tab:data-inventory}\\',
+           r'\caption{Data used by TE. Counts give usable records in the configured source tables across splits. Counts exclude target records held in separate benchmark test files. Counts are per modality. For example, one earthquake can supply both a P-axis azimuth and a T-axis azimuth. Coverage gives latitude and longitude bounds rounded to the nearest degree.}\label{tab:data-inventory}\\',
            r'\toprule Modality & Records & Coverage & Units & Data type \\ \midrule\endfirsthead',
            r'\toprule Modality & Records & Coverage & Units & Data type \\ \midrule\endhead',
            r'\bottomrule\endfoot']

@@ -76,7 +76,7 @@ def render(models):
         r'Checkpoint 1 is the main-text model. For filtered GEBCO, checkpoint 1 uses all 5,466,518 observations '
         r'and checkpoints 2--5 use the same 100,000-observation sample. '
         r'We report the mean and sample standard deviation of the five scores. '
-        r'For African heat flow, the reference is our AFQ refit on the same screened test measurements. Lower values indicate better performance.}',
+        r'For vertical heat flux, we retrained the reference model using our data split and evaluated all models on the same held-out measurements. Lower values indicate better performance.}',
         r'\label{tab:checkpoint-comparison}', r'\setlength{\tabcolsep}{2pt}',
         r'\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}', r'\toprule',
         r' & \multicolumn{5}{c}{Checkpoint} & & \\', r'\cmidrule(lr){2-6}',

@@ -29,7 +29,7 @@ FORCE lithology & Accuracy (\%) $\uparrow$ & 72.00$^{e}$ & @@fixed_force_litholo
 \par\smallskip
 \textit{Protocol:} Both Transparent Earth runs use the same benchmark queries (up to 100,000 per benchmark), 32 target-modality context observations and up to 8 per other modality. Target test labels are withheld; other-modality test observations are available. Fixed weighting uses uniform modality sampling ($\alpha=0$), without adaptation; adaptive weighting uses $n^{0.375}$ weighting plus adaptive query sampling. P60 is the 60th percentile of absolute error.
 \par\smallskip
-For African heat flow, the reference is our AFQ refit on the same screened test measurements. Other published scores retain their original evaluation protocols; the bottom-hole-temperature reference uses a different split. GEBCO uses the $\geq4$\,km filtering criterion. $^{\dagger}$Seamount observations overlap training data, so this row is not a clean held-out comparison.
+For vertical heat flux, we retrained the reference model using our data split and evaluated all models on the same held-out measurements. Other published scores retain their original evaluation protocols; the bottom-hole-temperature reference uses a different split. GEBCO uses the $\geq4$\,km filtering criterion. $^{\dagger}$Seamount observations overlap training data, so this row is not a clean held-out comparison.
 \end{minipage}
 \endgroup
 \end{table*}

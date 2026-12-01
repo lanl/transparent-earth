@@ -33,7 +33,7 @@ PRECISION = {
 }
 TEMPLATE = r'''\begin{table*}[t]
 \centering
-\caption{Transparent Earth benchmark results compared with reference models. The FORCE lithology score pools held-out predictions across five well-based cross-validation folds. The other six Transparent Earth scores use the main checkpoint. Evaluation uses 32 target-modality context observations and up to eight observations from each other modality, with target values at test locations withheld from context. For African heat flow, the reference is our AFQ refit on the same screened test measurements.}
+\caption{Transparent Earth benchmark results compared with reference models. The FORCE lithology score pools held-out predictions across five well-based cross-validation folds. The other six Transparent Earth scores use the main checkpoint. Evaluation uses 32 target-modality context observations and up to eight observations from each other modality, with target values at test locations withheld from context. For vertical heat flux, we retrained the reference model using our data split and evaluated both models on the same held-out measurements.}
 \label{tab:benchmarks}
 \begingroup
 \small

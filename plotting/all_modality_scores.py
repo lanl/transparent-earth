@@ -383,7 +383,7 @@ def render_table(args,manifest,frame):
         'Accuracy is reported in percent with higher values indicating better performance. CRPS and circular CRPS have the indicated target units, with lower values indicating better performance. '+
         'The context contains 32 target-modality observations from training and validation and eight observations per other eligible modality, including observations from its test partition. '+
         'Target test values are withheld. CRPS uses uniform density within each bin and point masses for zero-width bins. Log-transformed targets are scored on their logarithmic scale. '+
-        'Circular CRPS uses the configured angular period. FORCE accuracy pools five-fold out-of-fold predictions across 113 wells, with each well excluded from its predicting model\'s training and validation data. Geothermal gradient uses its external Colombian test cohort. Other rows use configured test partitions, so these samples differ from the application-specific benchmarks. '+
+        'Circular CRPS uses the configured angular period. FORCE accuracy pools five-fold out-of-fold predictions across 113 wells, with each well excluded from its predicting model\'s training and validation data. For geothermal gradient, we evaluate on the Colombian observations held out for testing. Other rows use configured test partitions, so these samples differ from the application-specific benchmarks. '+
         r'Raw scores are not comparable across different units.}\label{tab:all-modality-scores}\\',
         r'\toprule',r'Modality & Metric & Units & $N$ & Score \\',r'\midrule',r'\endfirsthead',
         r'\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\',r'\toprule',

@@ -86,10 +86,10 @@ def histogram(ax, frame, title, change, higher_is_better=False):
     if higher_is_better:
         local_wins, global_wins = global_wins, local_wins
     ties = (frame.local == frame.global_score).sum()
-    ax.set_title(f"{title}\nLocal better {local_wins}   Global better {global_wins}   Ties {ties}", fontsize=10)
+    ax.set_title(f"{title}\nLocal better {local_wins}   Global better {global_wins}   Ties {ties}")
     if change.isna().any():
         ax.text(.02, .95, f"Zero global score (ratio undefined): {change.isna().sum()}",
-                transform=ax.transAxes, va="top", fontsize=8)
+                transform=ax.transAxes, va="top")
 
 
 def main():
@@ -100,6 +100,7 @@ def main():
         evaluate(policy, args.devices)
     scores = compare(CACHE)
     scores.to_csv(PAPER / "context_comparison.csv", index=False)
+    plt.rcParams.update({"font.size": 12})
     fig, axes = plt.subplots(2, figsize=(8, 6.5), sharex=False, layout="constrained")
     categorical = scores.metric.eq("Accuracy")
     histogram(axes[0], scores[~categorical], "CRPS and circular CRPS", scores.loc[~categorical, "improvement_percent"])
