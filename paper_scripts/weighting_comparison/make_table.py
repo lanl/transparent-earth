@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from other_models.heat_flow import cohort
 from paper_scripts.benchmark_comparison.make_table import PRECISION, evaluate_if_needed, load_yaml
 
 
@@ -16,6 +17,7 @@ def main():
     parser.add_argument('--cached-only', action='store_true')
     args = parser.parse_args()
     template = Path(__file__).with_name('table.tex.in').read_text()
+    template = template.replace('@@afq@@', f'{cohort.reference_rmse():.2f}')
     for label, name in [('fixed', 'v09_4node_v06_ablation_uniform_query_sampling'),
                         ('adaptive', 'v06_4node')]:
         evaluation = ROOT / 'plots/weighting_comparison' / name

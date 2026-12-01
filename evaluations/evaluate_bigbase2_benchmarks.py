@@ -352,6 +352,7 @@ def expected_identity(
     geolink_paper_no_target_only: bool = False,
     comparison_plot_only: bool = False,
 ) -> dict[str, Any]:
+    from other_models.heat_flow.cohort import fingerprint
     protocol_document = load_config(protocol.expanduser().resolve())
     config_document = load_config(config.expanduser().resolve())
     text_cache = _resolve_source(
@@ -362,6 +363,7 @@ def expected_identity(
     )
     return {
         "schema_version": SCHEMA_VERSION,
+        "heat_flow_cohort": fingerprint() if "vertical_heat_flux" in (benchmarks or DEFAULT_BENCHMARK_KEYS) else None,
         "checkpoint": file_fingerprint(checkpoint),
         "config": file_fingerprint(config),
         "protocol": file_fingerprint(protocol),
@@ -621,6 +623,10 @@ def load_benchmark_frame(
         )
     else:
         raise ValueError(f"{spec.key}: unsupported figure subset {subset!r}")
+
+    if spec.key == "vertical_heat_flux" and source.name == "vertical_heat_flux_NGHF_africa_AB_paper_test.dat":
+        from other_models.heat_flow.cohort import select
+        frame = select(frame)
 
     for column in (spec.latitude, spec.longitude, spec.depth):
         frame[column] = pd.to_numeric(frame[column], errors="coerce")

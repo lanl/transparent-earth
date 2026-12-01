@@ -8,6 +8,7 @@ the variants displayed in the figure.
 
 from __future__ import annotations
 
+from other_models.heat_flow import cohort
 import argparse
 import os
 from pathlib import Path
@@ -71,9 +72,9 @@ PANELS = (
     Benchmark(
         "vertical_heat_flux",
         "3) Vertical Heat Flux",
-        "Al-Aghbary et al. (2022)",
+        "AFQ (refit on our split)",
         "RMSE (mW/m²) ↓  (lower is better)",
-        (19.6,),
+        (cohort.reference_rmse(),),
         26.0,
     ),
     Benchmark(
@@ -340,7 +341,7 @@ def make_plot(
             )
         elif not with_target_only:
             labels = (
-                "Published benchmark",
+                "Reference benchmark",
                 f"{model_label}: pretrain (no target)",
                 f"{model_label}: pretrain (with target)",
             )

@@ -16,6 +16,7 @@ their paper-specific comparison variants in every profile.
 
 from __future__ import annotations
 
+from other_models.heat_flow import cohort
 import argparse
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -47,7 +48,7 @@ class Benchmark:
 
 
 REFERENCE_SERIES = (
-    "Published benchmark",
+    "Reference benchmark",
     "Reference model: pretrain (no target)",
     "Reference model: pretrain (with target)",
     "Reference model: fine-tune (no target)",
@@ -152,9 +153,9 @@ BENCHMARKS = (
     Benchmark(
         "vertical_heat_flux",
         "3) Vertical Heat Flux",
-        "Al-Aghbary et al. (2022)",
+        "AFQ (refit on our split)",
         "RMSE (mW/m²) ↓  (lower is better)",
-        (19.6, 52.1, 54.7, 47.7, 48.2, 19.1, 27.4),
+        (cohort.reference_rmse(), None, None, None, None, None, None),
         66.5,
     ),
     Benchmark(
@@ -308,7 +309,7 @@ def parse_args() -> argparse.Namespace:
         "--simplified",
         action="store_true",
         help=(
-            "Show only the published benchmark and BigBase2 pretrain bars; "
+            "Show only the reference benchmark and BigBase2 pretrain bars; "
             "omit all reference-model results. SWOT remains omitted unless "
             "--include-swot-in-simplified is supplied."
         ),

@@ -17,6 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from other_models.heat_flow import cohort
 from plotting.force_cv_results import DEFAULT_CACHE as FORCE_CV_CACHE, load_force_cv_result
 DEFAULT_RUN = ROOT / 'runs/bigbase5/v06_4node'
 DEFAULT_EVALUATION = ROOT / 'plots/bigbase5/v06_evaluation_full_test_context_32_8_target_holdout'
@@ -32,7 +33,7 @@ PRECISION = {
 }
 TEMPLATE = r'''\begin{table*}[t]
 \centering
-\caption{Transparent Earth benchmark results compared with published reference results. The FORCE lithology score pools held-out predictions across five well-based cross-validation folds. The other six Transparent Earth scores use the main checkpoint. Evaluation uses 32 target-modality context observations and up to eight observations from each other modality, with target values at test locations withheld from context. Published values are as reported in the cited studies.}
+\caption{Transparent Earth benchmark results compared with reference models. The FORCE lithology score pools held-out predictions across five well-based cross-validation folds. The other six Transparent Earth scores use the main checkpoint. Evaluation uses 32 target-modality context observations and up to eight observations from each other modality, with target values at test locations withheld from context. For African heat flow, the reference is our AFQ refit on the same screened test measurements.}
 \label{tab:benchmarks}
 \begingroup
 \small
@@ -40,11 +41,11 @@ TEMPLATE = r'''\begin{table*}[t]
 \renewcommand{\arraystretch}{1.18}
 \begin{tabularx}{\textwidth}{@{}X l r r@{}}
 \toprule
-Benchmark & Metric & \shortstack{Published\\reference} & \shortstack{Transparent\\Earth} \\
+Benchmark & Metric & Reference & \shortstack{Transparent\\Earth} \\
 \midrule
 Bottom-hole temperature & MAE (${}^\circ$C) & 6.4$^{a}$ & \textbf{@@bottom_hole_temperature@@} \\
 Geothermal gradient & MAE (${}^\circ$C/km) & 2.68$^{b}$ & \textbf{@@geothermal_gradient_colombia@@} \\
-Vertical heat flux & RMSE (mW/m$^2$) & 19.6$^{c}$ & \textbf{@@vertical_heat_flux@@} \\
+Vertical heat flux & RMSE (mW/m$^2$) & @@afq@@$^{c}$ & \textbf{@@vertical_heat_flux@@} \\
 \addlinespace[3pt]
 GEBCO bathymetry & P60 error (m) & 79$^{d}$ & \textbf{@@gebco@@} \\
 Seamount summits & P60 error (m) & 90$^{d}$ & \textbf{@@seamounts@@} \\
@@ -75,6 +76,8 @@ def render_csv(scores_path: Path, score_column: str = 'v06', force_score=None) -
             continue
         if key in scores:
             raise ValueError(f'Duplicate benchmark {key}')
+        if key == 'vertical_heat_flux' and row.get('heat_flow_cohort') != cohort.fingerprint():
+            raise ValueError('Heat-flow CSV score must identify the retained cohort by SHA-256')
         score = float(row[score_column])
         if not math.isfinite(score):
             raise ValueError(f'Nonfinite score for {key}')
@@ -88,7 +91,7 @@ def render(scores: dict[str, float]) -> str:
     missing = PRECISION.keys() - scores.keys()
     if missing:
         raise ValueError(f'Missing benchmarks: {sorted(missing)}')
-    result = TEMPLATE
+    result = TEMPLATE.replace('@@afq@@', f'{cohort.reference_rmse():.1f}')
     for key, precision in PRECISION.items():
         if not math.isfinite(scores[key]):
             raise ValueError(f'Nonfinite score for {key}')
@@ -137,7 +140,7 @@ def check_fingerprints(node):
             check_fingerprints(value)
 
 
-def read_evaluation(evaluation, run_dir, *, full_test=True):
+def read_evaluation(evaluation, run_dir, *, full_test=True, refresh_heat=None):
     config_path = evaluation / 'inference_config.yaml'
     config = load_yaml(config_path)
     if (config['data']['target_context_points'] != 32
@@ -169,9 +172,19 @@ def read_evaluation(evaluation, run_dir, *, full_test=True):
     if identity['max_query_rows'] != expected_limit:
         raise ValueError('Benchmark cache is sampled rather than full test' if full_test
                          else 'Benchmark cache does not use the 100,000-row cap')
-    scores = {'bottom_hole_temperature': float(bht['benchmarks']['bottom_hole_temperature']['pretrain_with_target'])}
-    scores.update({key: float(other['benchmarks'][key]['pretrain_with_target'])
-                   for key in ('geothermal_gradient_colombia', 'vertical_heat_flux')})
+    try:
+        heat = cohort.metric_document(other, evaluation)
+    except (OSError, KeyError, ValueError):
+        if refresh_heat is None:
+            raise
+        refresh_heat()
+        heat = cohort.metric_document(other, evaluation)
+    verify(heat)
+    scores = {
+        'bottom_hole_temperature': float(bht['benchmarks']['bottom_hole_temperature']['pretrain_with_target']),
+        'geothermal_gradient_colombia': float(other['benchmarks']['geothermal_gradient_colombia']['pretrain_with_target']),
+        'vertical_heat_flux': float(heat['benchmarks']['vertical_heat_flux']['pretrain_with_target']),
+    }
     # Prefer original evaluation files over the derived merged bathymetry file.
     filenames = ['bathymetry_metrics.yaml', 'additional_bathymetry_metrics.yaml']
     extra_path = evaluation / filenames[1]
@@ -195,10 +208,32 @@ def read_evaluation(evaluation, run_dir, *, full_test=True):
     return scores
 
 
+def refresh_heat_flow(args, full_test):
+    from spatial_index_service import launch_configured_node_local_service
+    from train import load_config
+
+    path = args.evaluation_dir / 'inference_config.yaml'
+    service = launch_configured_node_local_service(load_config(path), path, local_rank=0,
+        context_specs_override=(('block', ('train', 'val')), ('block', ('train', 'val', 'test'))))
+    try:
+        if service:
+            service.wait_ready(1800)
+        subprocess.run([sys.executable, '-m', 'evaluations.evaluate_bigbase2_benchmarks',
+            '--checkpoint', str(args.run_dir / 'best.pt'), '--config', str(path),
+            '--protocol', 'configs/bigbase5/v05_benchmark_protocol.yaml', '--benchmarks', 'vertical_heat_flux',
+            '--comparison-plot-only', '--profile', 'complete', '--devices', args.devices,
+            '--batch-size', str(args.batch_size), '--output', str(args.evaluation_dir / 'heat_flow_metrics.yaml'),
+            *(['--all-query-rows'] if full_test else ['--max-query-rows', '100000'])], cwd=ROOT, check=True)
+    finally:
+        if service:
+            service.close()
+
+
 def evaluate_if_needed(args, *, full_test=True):
     if not args.force:
         try:
-            scores = read_evaluation(args.evaluation_dir, args.run_dir, full_test=full_test)
+            scores = read_evaluation(args.evaluation_dir, args.run_dir, full_test=full_test,
+                                     refresh_heat=None if args.cached_only else lambda: refresh_heat_flow(args, full_test))
             print(f'Using cached benchmarks for {args.run_dir.name}.')
             return scores
         except (OSError, ValueError, KeyError, TypeError) as error:
@@ -225,7 +260,7 @@ def main():
     parser.add_argument('--batch-size', type=int, default=16)
     parser.add_argument('--force', action='store_true', help='Recompute original-checkpoint benchmarks; FORCE CV caches are validated separately.')
     parser.add_argument('--cached-only', action='store_true', help='Fail rather than run inference on a cache miss.')
-    parser.add_argument('--scores', type=Path, help='Read non-FORCE scores from a CSV; FORCE still uses verified cross-validation.')
+    parser.add_argument('--scores', type=Path, help='Read non-FORCE scores from CSV. The heat-flow row must include the SHA-256 of retained.csv in heat_flow_cohort.')
     parser.add_argument('--score-column', default='v06')
     parser.add_argument('--output', type=Path, default=OUTPUT)
     parser.add_argument('--force-cv-dir', type=Path, default=FORCE_CV_CACHE)

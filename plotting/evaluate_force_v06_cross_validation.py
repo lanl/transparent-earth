@@ -7,6 +7,7 @@ Only GEBCO is capped (100,000 fixed seed-42 queries). All FORCE rows are used.
 """
 from __future__ import annotations
 
+from other_models.heat_flow import cohort
 import argparse
 import hashlib
 import inspect
@@ -123,11 +124,18 @@ def signature(fold, shards):
         force='all outer-test rows, one held-out model per well', gebco='100000 fixed seed42 queries')
 
 
-def valid(path, sig):
+def valid(path, sig, *, legacy_heat=False):
     meta = path.with_suffix('.json')
     if not path.exists() or not meta.exists():
         return False
     cached = json.loads(meta.read_text())
+    if path.name.startswith('vertical_heat_flux_shard') and not legacy_heat:
+        shard = int(path.stem.split('shard')[-1])
+        with np.load(path) as data:
+            expected = pd.read_csv(cohort.RETAINED).iloc[shard::sig['shards']]
+            for cache_col, source_col in zip(('latitude', 'longitude', 'depth', 'truth'), cohort.COLS):
+                if not np.array_equal(data[cache_col], expected[source_col].to_numpy()):
+                    return False
     if cached == sig:
         return True
     if path.name.startswith(('seamounts_', 'deeps_')):
@@ -195,7 +203,7 @@ def aggregate_fold(args, fold):
     folder = args.output / f'fold{fold:02d}'
     for key in KEYS:
         paths = [folder / f'{key}_shard{i:02d}.npz' for i in range(args.shards)]
-        assert all(valid(p, signature(fold, args.shards)) for p in paths)
+        assert all(valid(p, signature(fold, args.shards), legacy_heat=True) for p in paths)
         shards = [np.load(p) for p in paths]
         ids = np.concatenate([s['query_index'] for s in shards])
         order = np.argsort(ids)
@@ -203,6 +211,8 @@ def aggregate_fold(args, fold):
         cols = ['latitude', 'longitude', 'depth', 'truth', 'model_prediction']
         if key == 'force_lithology': cols.append('well_id')
         frame = pd.DataFrame({k: np.concatenate([s[k] for s in shards])[order] for k in cols})
+        if key == 'vertical_heat_flux':
+            frame = cohort.select(frame)
         frame.to_csv(folder / f'{key}_predictions.csv', index=False)
         records[key] = frame
         for s in shards: s.close()
@@ -306,7 +316,7 @@ def main():
         folder = args.output / f'fold{fold:02d}'
         folder.mkdir(exist_ok=True)
         sig = signature(fold, args.shards)
-        missing = [i for i in range(args.shards) if not all(valid(folder / f'{k}_shard{i:02d}.npz', sig) for k in KEYS)]
+        missing = [i for i in range(args.shards) if not all(valid(folder / f'{k}_shard{i:02d}.npz', sig, legacy_heat=args.plot_only) for k in KEYS)]
         if missing and args.plot_only: raise RuntimeError(f'Fold {fold} inference incomplete or stale')
         service = None
         processes, streams = [], []

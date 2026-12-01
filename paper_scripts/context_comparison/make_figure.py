@@ -14,7 +14,6 @@ import pandas as pd
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parents[1]
 sys.path.insert(0, str(ROOT))
-from plotting.all_modality_scores import normalized_pmf
 from train import load_config
 
 CACHE = ROOT / "plots/context_comparison"
@@ -33,15 +32,6 @@ def evaluate(policy, devices):
         "--run", str(run), "--output", str(CACHE / policy), "--samples", str(CAP),
         "--seed", str(SEED), "--devices", devices,
     ], cwd=ROOT, check=True)
-
-
-def brier(cache, observations):
-    with np.load(cache.with_suffix(".npz")) as data:
-        probs = normalized_pmf(data["probabilities"])
-        truth = data["truth_class_ids"]
-        np.testing.assert_array_equal(data["categories"][truth], observations.astype(str))
-    probs[np.arange(len(probs)), truth] -= 1
-    return np.square(probs).sum(axis=1)
 
 
 def compare(cache):
@@ -64,22 +54,22 @@ def compare(cache):
             # Includes row IDs when available; external benchmarks carry their
             # query coordinates, depth and observed value in the frame instead.
             cohorts.append(frame.drop(columns="score").reset_index(drop=True))
-            kind = meta["kind"]
-            metric = "Multiclass Brier" if kind == "categorical" else meta["metric"]
-            scores = brier(path, frame.observed_model_units) if kind == "categorical" else frame.score
+            metric = meta["metric"]
+            scores = frame.score
             if not np.isfinite(scores).all() or (scores < 0).any():
                 raise ValueError(f"Invalid {metric} for {policy}/{name}")
             means.append(float(scores.mean()))
         pd.testing.assert_frame_equal(*cohorts, check_exact=True, obj=name)
         local, worldwide = means
+        accuracy = metric == "Accuracy"
         results.append(dict(modality=name, metric=metric, samples=len(frame), local=local,
                             global_score=worldwide, improvement_percent=(
-                                100 * (worldwide-local) / worldwide if worldwide else np.nan)))
+                                100 * (worldwide-local) / worldwide if worldwide and not accuracy else np.nan),
+                            accuracy_gain_pp=local-worldwide if accuracy else np.nan))
     return pd.DataFrame(results)
 
 
-def histogram(ax, frame, title):
-    change = frame.improvement_percent
+def histogram(ax, frame, title, change, higher_is_better=False):
     valid = change.dropna()
     x = valid[valid != 0]
     edges = np.arange(-50, 55, 5)
@@ -87,13 +77,14 @@ def histogram(ax, frame, title):
     heights = np.r_[(x < -50).sum(), np.histogram(x[(x >= -50) & (x < 50)], edges)[0],
                     (x >= 50).sum()]
     centers = np.arange(-52.5, 55, 5)
-    ax.bar(centers, heights, width=5, color=np.where(centers<0, "#ad7553", "#277b76"),
-           edgecolor="white")
-    ax.axvline(0, color="black", lw=1)
+    ax.bar(centers, heights, width=5, color="#148574", edgecolor="white", linewidth=.7)
+    ax.axvline(0, color="#263238", lw=1)
     ax.set_xticks([-52.5, -25, 0, 25, 52.5], ["<−50", "−25", "0", "25", "≥50"])
     ax.set(xlim=(-55,55), ylabel="Modalities")
     local_wins = (frame.local < frame.global_score).sum()
     global_wins = (frame.local > frame.global_score).sum()
+    if higher_is_better:
+        local_wins, global_wins = global_wins, local_wins
     ties = (frame.local == frame.global_score).sum()
     ax.set_title(f"{title}\nLocal better {local_wins}   Global better {global_wins}   Ties {ties}", fontsize=10)
     if change.isna().any():
@@ -109,11 +100,12 @@ def main():
         evaluate(policy, args.devices)
     scores = compare(CACHE)
     scores.to_csv(PAPER / "context_comparison.csv", index=False)
-    fig, axes = plt.subplots(2, figsize=(8, 6.5), sharex=True, layout="constrained")
-    categorical = scores.metric.eq("Multiclass Brier")
-    histogram(axes[0], scores[~categorical], "CRPS and circular CRPS")
-    histogram(axes[1], scores[categorical], "Categorical targets · multiclass Brier")
-    axes[1].set_xlabel("Score reduction with local context relative to global context (%)")
+    fig, axes = plt.subplots(2, figsize=(8, 6.5), sharex=False, layout="constrained")
+    categorical = scores.metric.eq("Accuracy")
+    histogram(axes[0], scores[~categorical], "CRPS and circular CRPS", scores.loc[~categorical, "improvement_percent"])
+    histogram(axes[1], scores[categorical], "Classification accuracy", scores.loc[categorical, "accuracy_gain_pp"], higher_is_better=True)
+    axes[1].set_xlabel("Accuracy with local context minus accuracy with global context (percentage points)")
+    axes[0].set_xlabel("Score reduction with local context relative to global context (%)")
     for ext in ("pdf", "png"):
         fig.savefig(PAPER / f"context_comparison.{ext}", dpi=220)
     plt.close(fig)

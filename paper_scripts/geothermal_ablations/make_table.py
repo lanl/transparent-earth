@@ -186,7 +186,9 @@ def render(rows):
 
 EXTRA_CACHE = ROOT / 'plots/bigbase5/v06_gradient_heat_flow_ablations'
 EXTRA_BACKEND = ROOT / 'plotting/evaluate_thermal_benchmark_ablations.py'
-EXTRA_KEYS = {'gradient': ('geothermal_gradient_colombia', 863), 'heat_flow': ('vertical_heat_flux', 182)}
+sys.path.insert(0, str(ROOT))
+from other_models.heat_flow import cohort
+EXTRA_KEYS = {'gradient': ('geothermal_gradient_colombia', 863), 'heat_flow': ('vertical_heat_flux', cohort.count())}
 
 
 def extra_results(args):
@@ -203,6 +205,8 @@ def extra_results(args):
         protocol = json.loads((destination / 'protocol.json').read_text())
         if protocol['checkpoint'] != expected_checkpoint or protocol['config'] != digest(config_path):
             raise ValueError('Gradient/heat-flow cache checkpoint or config differs')
+        if protocol.get('heat_flow_cohort') != cohort.fingerprint():
+            raise ValueError('Heat-flow scoring cohort differs')
         if protocol['same_well_proxy_m'] != 10:
             raise ValueError('Same-well proxy differs')
         if protocol['code'] != expected_code:

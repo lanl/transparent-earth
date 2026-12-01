@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import argparse,hashlib,inspect,json,subprocess,sys
 import numpy as np
 import pandas as pd
+from other_models.heat_flow import cohort
 from plotting.global_shmax import ROOT,RUN,CONFIG,digest
 from plotting import evaluate_bht_thermal_radius as thermal
 OUT=ROOT/'plots/bigbase5/v06_gradient_heat_flow_ablations'
@@ -13,7 +14,7 @@ PROTOCOL=ROOT/'configs/bigbase5/v05_benchmark_protocol.yaml'
 
 
 def signature():
-    return dict(checkpoint=digest(RUN/'best.pt'),config=digest(CONFIG),protocol=digest(PROTOCOL),code=hashlib.sha256((inspect.getsource(worker)+inspect.getsource(thermal.select_outside)).encode()).hexdigest(),cases=CASES,targets=KEYS,thermal_modalities=['bht_temperature',*thermal.THERMAL],same_well_proxy_m=10,context='32 target train+val or Colombia training subset, 8 other modalities train+val+test; available adds only the benchmark test observations; query and exact duplicates excluded')
+    return dict(heat_flow_cohort=cohort.fingerprint(),checkpoint=digest(RUN/'best.pt'),config=digest(CONFIG),protocol=digest(PROTOCOL),code=hashlib.sha256((inspect.getsource(worker)+inspect.getsource(thermal.select_outside)).encode()).hexdigest(),cases=CASES,targets=KEYS,thermal_modalities=['bht_temperature',*thermal.THERMAL],same_well_proxy_m=10,context='32 target train+val or Colombia training subset, 8 other modalities train+val+test; available adds only the benchmark test observations; query and exact duplicates excluded')
 
 
 def worker(i,device=None):
@@ -111,7 +112,15 @@ def main():
     if args.worker is not None:worker(args.worker,f'cuda:{devices[args.worker%len(devices)]}');return
     from train import load_config
     from spatial_index_service import launch_configured_node_local_service
-    sig=json.loads(json.dumps(signature()));missing=[i for i in range(4) if args.force or not (OUT/f'worker_{i}.npz').exists() or not (OUT/f'worker_{i}.json').exists() or json.loads((OUT/f'worker_{i}.json').read_text())!=sig]
+    sig = json.loads(json.dumps(signature()))
+    missing = []
+    for i in range(4):
+        metadata = OUT / f'worker_{i}.json'
+        saved = json.loads(metadata.read_text()) if metadata.is_file() else {}
+        if i < 2:  # The gradient cohort is independent of the African split.
+            saved['heat_flow_cohort'] = sig['heat_flow_cohort']
+        if args.force or saved != sig or not (OUT / f'worker_{i}.npz').is_file():
+            missing.append(i)
     svc=None;procs=[];logs=[]
     try:
         if missing:
@@ -131,7 +140,7 @@ def main():
     allmetrics=[];overlaps=[]
     for ki,key in enumerate(KEYS):
         shards=[np.load(OUT/f'worker_{i}.npz') for i in [ki*2,ki*2+1]];ids=np.concatenate([s['query_index'] for s in shards]);order=np.argsort(ids)
-        np.testing.assert_array_equal(ids[order],np.arange(863 if ki==0 else 182))
+        np.testing.assert_array_equal(ids[order],np.arange(863 if ki==0 else cohort.count()))
         a={k:np.concatenate([s[k] for s in shards])[order] for k in ['latitude','longitude','depth','truth','prediction','nearest_thermal_m','test_context_count']}
         f=pd.DataFrame({k:a[k] for k in ['latitude','longitude','depth','truth']})
         for j,(name,allow,radius) in enumerate(CASES):

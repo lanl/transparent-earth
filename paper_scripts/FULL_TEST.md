@@ -13,6 +13,8 @@ PNG, PDF where already supported, or LaTeX output. It can also be run individual
 Use `--only lithology_figure` (or another folder name) to select outputs.
 Use `--devices 0,1,2,3,4,5,6,7` to choose GPUs.
 
+African heat-flow results use the same [122 retained queries](../other_models/heat_flow/cohort/retained.csv) for every model. The [exclusion audit](../other_models/heat_flow/cohort/excluded_matches.csv) records each matching train/validation measurement. The AFQ reference is computed offline from [reproducible predictions](../other_models/heat_flow/README.md).
+
 Progress and individual logs are in `plots/paper_full_test/`. The runner continues
 independent outputs after a failure and reports a nonzero final exit status.
 
@@ -25,7 +27,7 @@ independent outputs after a failure and reports a nonzero final exit status.
 | Modality scores | Every configured test observation, with the existing external-cohort fallbacks and FORCE CV substitution. `--samples 0` means no cap and is the default. |
 | Calibration histogram | Same full-test probability caches as modality scores, using the existing nonperiodic, non-raster selection and nonrandomized PIT definition. |
 | Geothermal figure and ablations | Already use complete benchmark cohorts. Existing validated caches are reused. |
-| Context comparison | Paired draws of up to 10,000 test observations per modality (seed 42). The histogram shows 100 × (global − local) / global, using per-modality mean CRPS, circular CRPS for angles, and a separate panel for multiclass Brier scores. Positive values favor local context. Zero divides the bins. Exact ties and undefined ratios are excluded from bars and counted in the figure. The CSV includes all 210 modalities. |
+| Context comparison | Paired draws of up to 10,000 test observations per modality (seed 42). The histogram shows 100 × (global − local) / global, for per-modality mean CRPS and circular CRPS for angles. The classification panel shows local minus global top-1 accuracy in percentage points. Positive values favor local context. Zero divides the bins. Exact ties and undefined ratios are excluded from bars and counted in the figure. The CSV includes all 210 modalities. |
 | Data inventory | All configured source tables, grouped by source. |
 | Stress figure | Already uses all observations meeting its geographic, measurement-type, and quality criteria. The 24-location metadata experiment remains a separate selected case study. |
 

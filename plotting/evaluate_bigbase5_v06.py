@@ -129,6 +129,11 @@ def run_gebco_shards(args):
 
 def plot(args):
     other = yaml.safe_load((args.output / 'other_metrics.yaml').read_text())
+    from other_models.heat_flow import cohort
+    heat = cohort.metric_document(other, args.output)
+    for group in ('benchmarks', 'details'):
+        other[group]['vertical_heat_flux'] = heat[group]['vertical_heat_flux']
+    other['heat_flow_evaluation'] = heat['evaluation']
     bht = yaml.safe_load((args.output / 'bht_metrics.yaml').read_text())
     other['benchmarks'].update(bht['benchmarks'])
     other['details'].update(bht['details'])

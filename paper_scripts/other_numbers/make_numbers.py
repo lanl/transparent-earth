@@ -22,9 +22,10 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
+from other_models.heat_flow import cohort
 from evaluations.evaluate_bath2_paper import PAPER_RESULTS
 from paper_scripts.benchmark_comparison.make_table import evaluate_if_needed, read_evaluation
-from paper_scripts.checkpoint_comparison.make_table import PUBLISHED_SCORES
+from paper_scripts.checkpoint_comparison.make_table import REFERENCE_SCORES, checkpoint_scores
 from paper_scripts.other_numbers.stress_comparison import evaluate as stress_comparison
 from plotting.all_modality_calibration import digest
 from plotting.calibration_figure import RASTER_MODALITIES, REVIEWED_CONTINUOUS
@@ -79,10 +80,12 @@ def verify_figure_checkpoints():
 def benchmarks(r, devices):
     main = read_evaluation(FULL, MAIN)
     cv = load_force_cv_result(cached_only=True)
-    ref = PUBLISHED_SCORES
+    ref = REFERENCE_SCORES
     r.update(bht_mae_c=main['bottom_hole_temperature'],
              gradient_mae_c_per_km=main['geothermal_gradient_colombia'],
              heat_flux_rmse_mw_m2=main['vertical_heat_flux'],
+             afq_heat_flux_rmse_mw_m2=ref['vertical_heat_flux'], heat_flux_test_count=cohort.count(),
+             heat_flux_excluded_count=pd.read_csv(cohort.HERE/'cohort/excluded_matches.csv').source_row.nunique(),
              force_cv_accuracy_pct=cv['accuracy_percent'], force_cv_samples=cv['samples'],
              force_cv_folds=cv['fold_count'], force_test_wells=cv['folds'][0]['well_count'])
     lith_ref = pd.read_csv(ROOT/'paper_scripts/lithology_figure/external_benchmarks.csv')
@@ -91,8 +94,7 @@ def benchmarks(r, devices):
                                          + int(cv['accuracy_percent'] > lith_ref.accuracy_percent.max()))
     folds = [main]
     for fold in range(2, cv['fold_count'] + 1):
-        rows = pd.read_csv(BIG/f'v06_force_cross_validation_target_holdout/fold{fold:02}/metrics.csv')
-        folds.append(rows.set_index('benchmark').score.to_dict())
+        folds.append(checkpoint_scores(fold, devices=devices, cached_only=True))
     r['cv_wins_by_benchmark'] = {k:sum(row[k] < value for row in folds) for k,value in ref.items()}
     for name in ('gebco','seamounts','deeps'):
         r[name+'_p60_m'] = main[name]
@@ -192,8 +194,10 @@ def geothermal(r):
     r['geysers_hot_te_covered_ice_missed'] = hot.rename(columns={'observed':'temperature_c'}).to_dict('records')
     bht = pd.read_csv(BIG/'v06_geothermal_ablations/metrics.csv').set_index('case')
     other = pd.read_csv(BIG/'v06_gradient_heat_flow_ablations/metrics.csv')
-    wins = bht.mae_c <= PUBLISHED_SCORES['bottom_hole_temperature']
-    wins_other = other.table_score <= other.benchmark.map(PUBLISHED_SCORES)
+    wins = bht.mae_c <= REFERENCE_SCORES['bottom_hole_temperature']
+    if not other.loc[other.benchmark.eq('vertical_heat_flux'), 'count'].eq(cohort.count()).all():
+        raise ValueError('Rerun the heat-flow context ablations on the paper cohort')
+    wins_other = other.table_score <= other.benchmark.map(REFERENCE_SCORES)
     r.update(geothermal_settings_per_benchmark=len(bht), geothermal_context_comparisons=len(wins)+len(wins_other),
              geothermal_context_at_or_better=int(wins.sum()+wins_other.sum()),
              bht_exclude_same_well_and_test_mae_c=bht.loc['heldout_10m','mae_c'],
@@ -295,7 +299,7 @@ def collect_numbers(devices):
     r['_notes'] = {
         'geysers_hot_te_covered_ice_missed': 'All observations at or above 200 °C inside the TE central 95% interval and outside the ICE interval, with actual depths; the manuscript does not define a near-2-km bandwidth.',
         'bht_gain_vs_single_pct': 'Main v06 versus a separately trained temperature-only model on identical US queries.',
-        'geothermal_context_at_or_better': 'Uses unrounded scores against the three published references.',
+        'geothermal_context_at_or_better': 'Uses unrounded scores against the two published references and the refitted AFQ heat-flow model.',
         'adaptive_minus_fixed_by_benchmark': 'Signed adaptive minus fixed differences on matched capped cohorts; only FORCE is higher-is-better. Negative error reduction means the error increased.',
         'calibration_other_modalities_median_ks': 'Calibration figure selection (continuous, non-raster), excluding temperature. Also report the figure median including temperature and the nonperiodic median including rasters.',
         'main_gpu_hours': 'Estimated active training cost through stopping: checkpoint world size times the sum of logged wall-time intervals across submissions. Excludes queue time and unlogged startup/teardown. Single-target costs use the same convention.',
