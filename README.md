@@ -40,3 +40,7 @@ The GPU jobs run offline. The evaluation launcher uses the cluster’s high-memo
 Stage 4 also writes the manuscript values to `paper_scripts/other_numbers/numbers.json` after the figures and tables. To regenerate just this report once their caches exist, run `sbatch reproduction/04_paper.slurm --only other_numbers`. Historical fixed-weight comparison fields have values when the v09 checkpoint is available and are `null` otherwise.
 
 Results are written under `paper_scripts/`, with intermediate predictions and logs under `plots/`. The main benchmark table pools five held-out FORCE folds. The [context comparison](paper_scripts/context_comparison/make_figure.py) pairs the main v06 checkpoint with a v06 checkpoint trained and evaluated with 100% random global context. Both use the same adaptive query weighting. The main model uses its original 10% random-global probability per modality during training and local context at paper inference. The global model samples from the eligible context rows for each modality. To regenerate only the comparison after training, run `sbatch reproduction/04_paper.slurm --only context_comparison`. The geothermal and bathymetry context ablations rerun inference with the specified observations withheld. Source groups, preparation notes, attribution and source links are in `paper_scripts/data_inventory/sources.yaml`. See [evaluation cohorts](paper_scripts/FULL_TEST.md) for per-output details.
+
+## License
+
+The LANL O-number for Transparent Earth is **O5108**. The software is distributed under the [MIT License](LICENSE).
