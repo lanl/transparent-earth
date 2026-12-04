@@ -105,8 +105,8 @@ def main():
     categorical = scores.metric.eq("Accuracy")
     histogram(axes[0], scores[~categorical], "CRPS and circular CRPS", scores.loc[~categorical, "improvement_percent"])
     histogram(axes[1], scores[categorical], "Classification accuracy", scores.loc[categorical, "accuracy_gain_pp"], higher_is_better=True)
-    axes[1].set_xlabel("Accuracy with local context minus accuracy with global context (percentage points)")
-    axes[0].set_xlabel("Score reduction with local context relative to global context (%)")
+    axes[1].set_xlabel("Accuracy difference (percentage points)\n← Global context better     |     Local context better →")
+    axes[0].set_xlabel("CRPS difference (% of global-context score)\n← Global context better     |     Local context better →")
     for ext in ("pdf", "png"):
         fig.savefig(PAPER / f"context_comparison.{ext}", dpi=220)
     plt.close(fig)
