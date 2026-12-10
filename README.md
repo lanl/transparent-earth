@@ -1,5 +1,7 @@
 # Transparent Earth
 
+[Demo](https://omalled.com/projects/apps/transparent-earth/) · [Paper](https://arxiv.org/abs/2612.08382) · [Data](https://huggingface.co/datasets/omalled/transparent-earth-data) · [Weights](https://huggingface.co/omalled/transparent-earth-weights)
+
 Train the Transparent Earth v06 models and reproduce the paper’s figures and tables. Run the four commands below in Bash from the root of this checkout on the frontend. Use a shared filesystem for the checkout, Python environment, encoder cache, and run directories.
 
 ## Run everything
